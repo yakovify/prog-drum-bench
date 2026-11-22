@@ -1,0 +1,28 @@
+{
+ "run_id": "20261104-230858_openrouter_google-gemini-4-argon_rep1",
+ "started_utc": "2026-11-04T21:08:58.859277+00:00",
+ "adapter": {
+  "adapter": "openrouter",
+  "model": "google/gemini-4-argon",
+  "temperature": 0.0,
+  "max_tokens": 16000,
+  "reasoning_effort": null,
+  "reasoning_max_tokens": null,
+  "base_url": "https://openrouter.ai/api/v1"
+ },
+ "is_model": true,
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "grader_version": "progdrumbench.grader.v0.2",
+ "git_commit": "38987237dfe7086a73dd9c6164ec11a2ebfdbbe6",
+ "manifest_sha256": "11dcca99b2af2e711877bc09021aa0a5a5214f942bb01f9c1fcdd03bf59abbe9",
+ "python": "3.13.5",
+ "n_items": 20,
+ "finished_utc": "2026-11-04T21:30:11.713694+00:00",
+ "total_cost_usd": 0.45459,
+ "n_items_completed": 20,
+ "stopped": null,
+ "model_versions": [
+  "google/gemini-4-argon"
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "schema_version": "progdrumbench.manifest.v0",
+ "passages": [
+  {
+   "passage_id": "p01_44_basic",
+   "difficulty": "normal",
+   "tempo_bpm": 120,
+   "meters": [
+    "4/4"
+   ],
+   "n_bars": 8,
+   "n_events": 104,
+   "duration_s": 17.5,
+   "gt": "passages/p01_44_basic/gt.json",
+   "gt_sha256": "4f6504ca4ad3a2900d99e689a240691dfdd04a19cc4340f0d590e3be90ebd574",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p01_44_basic/isolated_drums.mid",
+     "midi_sha256": "3005e889cc40cb8c185b0800f5e928070898febc0c02eb5760a126664455e854",
+     "wav": "passages/p01_44_basic/isolated_drums.wav",
+     "wav_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e"
+    },
+    "full_mix": {
+     "midi": "passages/p01_44_basic/full_mix.mid",
+     "midi_sha256": "22ccad2071ccbe91a97c39179218304327f280c0debb278330408005cb8cd531",
+     "wav": "passages/p01_44_basic/full_mix.wav",
+     "wav_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40"
+    }
+   }
+  },
+  {
+   "passage_id": "p02_68",
+   "difficulty": "normal",
+   "tempo_bpm": 150,
+   "meters": [
+    "6/8"
+   ],
+   "n_bars": 12,
+   "n_events": 96,
+   "duration_s": 15.9,
+   "gt": "passages/p02_68/gt.json",
+   "gt_sha256": "c96bee4cbbf271f2e17d39709c72a7498d974951c0040d17d591d7b39eb883de",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p02_68/isolated_drums.mid",
+     "midi_sha256": "b3e462be28e5d2eb16eb137b4d89ba404ed954ee96fd4a5fc766b44037adc987",
+     "wav": "passages/p02_68/isolated_drums.wav",
+     "wav_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780"
+    },
+    "full_mix": {
+     "midi": "passages/p02_68/full_mix.mid",
+     "midi_sha256": "2b640c62c14a0e181ee292b06eee5030f0195e561cca4896a0969d87b5acfe7f",
+     "wav": "passages/p02_68/full_mix.wav",
+     "wav_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e"
+    }
+   }
+  },
+  {
+   "passage_id": "p03_58",
+   "difficulty": "prog",
+   "tempo_bpm": 160,
+   "meters": [
+    "5/8"
+   ],
+   "n_bars": 16,
+   "n_events": 112,
+   "duration_s": 16.5,
+   "gt": "passages/p03_58/gt.json",
+   "gt_sha256": "8e5ba1d439927d1da5b33873363395319b542358ed607dbd7cb0ba9d239a1abb",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p03_58/isolated_drums.mid",
+     "midi_sha256": "32ee54f1ecef0df7dd3e2b0f257b93aac1b6e9ed33753752478998c4d9b0f146",
+     "wav": "passages/p03_58/isolated_drums.wav",
+     "wav_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2"
+    },
+    "full_mix": {
+     "midi": "passages/p03_58/full_mix.mid",
+     "midi_sha256": "3310faafbfac65c435529b20e393e7f4069c07489a0bd1b3fc43e1efb37ee572",
+     "wav": "passages/p03_58/full_mix.wav",
+     "wav_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f"
+    }
+   }
+  },
+  {
+   "passage_id": "p04_78_322",
+   "difficulty": "prog",
+   "tempo_bpm": 125,
+   "meters": [
+    "7/8"
+   ],
+   "n_bars": 10,
+   "n_events": 100,
+   "duration_s": 18.3,
+   "gt": "passages/p04_78_322/gt.json",
+   "gt_sha256": "f76cc9c6a5863b0cb48cabf8a8097b04eb27880db7d12860e3f90dc9e4d71843",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p04_78_322/isolated_drums.mid",
+     "midi_sha256": "610626c68548995d9d13fdf0f8c839ed8ab4359fb61f7b63a8e120b1731398b0",
+     "wav": "passages/p04_78_322/isolated_drums.wav",
+     "wav_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa"
+    },
+    "full_mix": {
+     "midi": "passages/p04_78_322/full_mix.mid",
+     "midi_sha256": "b9e9f37a7b5d7308781f4efe7662b16885462d9050e4a47335d6fccb7845e4a7",
+     "wav": "passages/p04_78_322/full_mix.wav",
+     "wav_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1"
+    }
+   }
+  },
+  {
+   "passage_id": "p05_78_223",
+   "difficulty": "prog",
+   "tempo_bpm": 125,
+   "meters": [
+    "7/8"
+   ],
+   "n_bars": 10,
+   "n_events": 100,
+   "duration_s": 18.3,
+   "gt": "passages/p05_78_223/gt.json",
+   "gt_sha256": "d5bb48a6d2400396235fe46b0742f19dd1712a8e7bb87538aceb8aebac90457b",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p05_78_223/isolated_drums.mid",
+     "midi_sha256": "149d5c214b0fd92459081ed5b204151c31da640dce016b16d5ee5b1e7e1bc830",
+     "wav": "passages/p05_78_223/isolated_drums.wav",
+     "wav_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b"
+    },
+    "full_mix": {
+     "midi": "passages/p05_78_223/full_mix.mid",
+     "midi_sha256": "401170c4f9bb156fdff93eb3f34d23b267b43fd3df82594160b96c14f34621b8",
+     "wav": "passages/p05_78_223/full_mix.wav",
+     "wav_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09"
+    }
+   }
+  },
+  {
+   "passage_id": "p06_alt_78_44",
+   "difficulty": "prog",
+   "tempo_bpm": 120,
+   "meters": [
+    "7/8",
+    "4/4"
+   ],
+   "n_bars": 10,
+   "n_events": 115,
+   "duration_s": 20.25,
+   "gt": "passages/p06_alt_78_44/gt.json",
+   "gt_sha256": "1e188f26d76cee301309ace34728e4b18a2cc0db1871036fe875beeb72133df8",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p06_alt_78_44/isolated_drums.mid",
+     "midi_sha256": "1aa225b20581303944e4455fb6f957ed7ff48b55f0175c85d5a8ea3c30832efc",
+     "wav": "passages/p06_alt_78_44/isolated_drums.wav",
+     "wav_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca"
+    },
+    "full_mix": {
+     "midi": "passages/p06_alt_78_44/full_mix.mid",
+     "midi_sha256": "aec2a7baca72f0bd1c412b4e52f87e0c6975fa2bdd9eb27351962fc3a9d0f237",
+     "wav": "passages/p06_alt_78_44/full_mix.wav",
+     "wav_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3"
+    }
+   }
+  },
+  {
+   "passage_id": "p07_98",
+   "difficulty": "prog",
+   "tempo_bpm": 150,
+   "meters": [
+    "9/8"
+   ],
+   "n_bars": 10,
+   "n_events": 130,
+   "duration_s": 19.5,
+   "gt": "passages/p07_98/gt.json",
+   "gt_sha256": "b0a42539b2a54b6988cda2864401e80c730cade7e68c5f8546e75b4718f4bc37",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p07_98/isolated_drums.mid",
+     "midi_sha256": "0cff465d4da9c3c6c1470c18021531cd905498fde6ba8ce0275e63bea975ec75",
+     "wav": "passages/p07_98/isolated_drums.wav",
+     "wav_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899"
+    },
+    "full_mix": {
+     "midi": "passages/p07_98/full_mix.mid",
+     "midi_sha256": "59fa9062d9c323f73b4b50115aa37c7a1f45471812c33e186e8c986943a8a7c1",
+     "wav": "passages/p07_98/full_mix.wav",
+     "wav_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e"
+    }
+   }
+  },
+  {
+   "passage_id": "p08_118",
+   "difficulty": "nightmare",
+   "tempo_bpm": 160,
+   "meters": [
+    "11/8"
+   ],
+   "n_bars": 9,
+   "n_events": 156,
+   "duration_s": 20.0625,
+   "gt": "passages/p08_118/gt.json",
+   "gt_sha256": "0a51339878bf28af43669e025a653be4f173f06d4a25eb369979f0f29a84f2ab",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p08_118/isolated_drums.mid",
+     "midi_sha256": "8094d2ea197b56fc9280d9f4edc6a2e694e63a7eec61c554229f10c0921d66f8",
+     "wav": "passages/p08_118/isolated_drums.wav",
+     "wav_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709"
+    },
+    "full_mix": {
+     "midi": "passages/p08_118/full_mix.mid",
+     "midi_sha256": "0e75daf2efee9e3fdb3c21b1cbd3e0e12a6bb7890b238171fc957a6c3c41ab08",
+     "wav": "passages/p08_118/full_mix.wav",
+     "wav_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c"
+    }
+   }
+  },
+  {
+   "passage_id": "p09_1516",
+   "difficulty": "nightmare",
+   "tempo_bpm": 100,
+   "meters": [
+    "15/16"
+   ],
+   "n_bars": 8,
+   "n_events": 98,
+   "duration_s": 19.5,
+   "gt": "passages/p09_1516/gt.json",
+   "gt_sha256": "2652f018d4405ee09aaab5d92a71ed1492bb54fb6308f4c3d0db4ba14e8ba0e5",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p09_1516/isolated_drums.mid",
+     "midi_sha256": "062add90bccab61d8f421d26d65243c9340b56953c5d7cd039bcf9a20923b6c5",
+     "wav": "passages/p09_1516/isolated_drums.wav",
+     "wav_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3"
+    },
+    "full_mix": {
+     "midi": "passages/p09_1516/full_mix.mid",
+     "midi_sha256": "5ddbc2df16d9cae88c401c5467a3721494b894fd61fa6a213d3012cc0cc1e478",
+     "wav": "passages/p09_1516/full_mix.wav",
+     "wav_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e"
+    }
+   }
+  },
+  {
+   "passage_id": "p10_prog_changes",
+   "difficulty": "nightmare",
+   "tempo_bpm": 150,
+   "meters": [
+    "4/4",
+    "7/8",
+    "5/8",
+    "15/16",
+    "9/8"
+   ],
+   "n_bars": 12,
+   "n_events": 134,
+   "duration_s": 18.7,
+   "gt": "passages/p10_prog_changes/gt.json",
+   "gt_sha256": "26c3335897f82b361f59a0398d5ad7c5024e01504a6da417bce265fd61bc9542",
+   "conditions": {
+    "isolated_drums": {
+     "midi": "passages/p10_prog_changes/isolated_drums.mid",
+     "midi_sha256": "8aa1b0148c1f0002cf192916dccb56d2a8e2da6bf70a583139c01020f7c4874b",
+     "wav": "passages/p10_prog_changes/isolated_drums.wav",
+     "wav_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb"
+    },
+    "full_mix": {
+     "midi": "passages/p10_prog_changes/full_mix.mid",
+     "midi_sha256": "e806ab05d7353f45bfbbaf9e2188d3e28501fda67d5f8a12fc4b002b0babb208",
+     "wav": "passages/p10_prog_changes/full_mix.wav",
+     "wav_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112"
+    }
+   }
+  }
+ ],
+ "render": {
+  "synth": "fluidsynth",
+  "soundfont": "FluidR3_GM.sf2",
+  "soundfont_sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
+  "sample_rate": 44100,
+  "channels": 1,
+  "subtype": "PCM_16",
+  "reverb": false,
+  "chorus": false,
+  "gain": 0.5,
+  "peak_dbfs": -1.0,
+  "synth_version": "FluidSynth runtime version 2.4.4"
+ }
+}

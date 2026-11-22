@@ -1,0 +1,1041 @@
+{
+ "schema_version": "progdrumbench.gt.v0",
+ "passage_id": "p08_118",
+ "title": "11/8 grouped 3+3+3+2",
+ "difficulty": "nightmare",
+ "description": "Double-kick accents, tom fill in bar 8, ride in the last bar.",
+ "duration_s": 20.0625,
+ "music_end_s": 18.5625,
+ "tempo_bpm": 160,
+ "tempo_note": "quarter",
+ "bars": [
+  {
+   "start": 0.0,
+   "time_signature": "11/8",
+   "grouping": [
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "start": 2.0625,
+   "time_signature": "11/8",
+   "grouping": [
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "start": 4.125,
+   "time_signature": "11/8",
+   "grouping": [
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "start": 6.1875,
+   "time_signature": "11/8",
+   "grouping": [
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "start": 8.25,
+   "time_signature": "11/8",
+   "grouping": [
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "start": 10.3125,
+   "time_signature": "11/8",
+   "grouping": [
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "start": 12.375,
+   "time_signature": "11/8",
+   "grouping": [
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "start": 14.4375,
+   "time_signature": "11/8",
+   "grouping": [
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "start": 16.5,
+   "time_signature": "11/8",
+   "grouping": [
+    3,
+    3,
+    3,
+    2
+   ]
+  }
+ ],
+ "events": [
+  {
+   "time": 0.0,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 0.0,
+   "instrument": "cymbal",
+   "gm_note": 49,
+   "velocity": 115
+  },
+  {
+   "time": 0.09375,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 0.1875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 0.375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 0.5625,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 0.5625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 0.75,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 0.9375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 1.125,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 1.125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 1.21875,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 1.3125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 1.5,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 1.6875,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 1.6875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 1.875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 2.0625,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 2.0625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 2.15625,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 2.25,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 2.4375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 2.625,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 2.625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 2.8125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 3.0,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 3.1875,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 3.1875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 3.28125,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 3.375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 3.5625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 3.75,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 3.75,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 3.9375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 4.125,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 4.125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 4.21875,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 4.3125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 4.5,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 4.6875,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 4.6875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 4.875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 5.0625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 5.25,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 5.25,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 5.34375,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 5.4375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 5.625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 5.8125,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 5.8125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 6.0,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 6.1875,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 6.1875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 6.28125,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 6.375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 6.5625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 6.75,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 6.75,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 6.9375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 7.125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 7.3125,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 7.3125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 7.40625,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 7.5,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 7.6875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 7.875,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 7.875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 8.0625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 8.25,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 8.25,
+   "instrument": "cymbal",
+   "gm_note": 49,
+   "velocity": 115
+  },
+  {
+   "time": 8.34375,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 8.4375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 8.625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 8.8125,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 8.8125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 9.0,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 9.1875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 9.375,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 9.375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 9.46875,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 9.5625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 9.75,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 9.9375,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 9.9375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 10.125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 10.3125,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 10.3125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 10.40625,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 10.5,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 10.6875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 10.875,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 10.875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 11.0625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 11.25,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 11.4375,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 11.4375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 11.53125,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 11.625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 11.8125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 12.0,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 12.0,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 12.1875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 12.375,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 12.375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 12.46875,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 12.5625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 12.75,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 12.9375,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 12.9375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 13.125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 13.3125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 13.5,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 13.5,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 13.59375,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 13.6875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 13.875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 14.0625,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 14.0625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 14.25,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 14.4375,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 14.4375,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 14.53125,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 14.625,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 14.8125,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 15.0,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 15.0,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 100
+  },
+  {
+   "time": 15.1875,
+   "instrument": "hihat",
+   "gm_note": 42,
+   "velocity": 72
+  },
+  {
+   "time": 15.375,
+   "instrument": "tom",
+   "gm_note": 50,
+   "velocity": 105
+  },
+  {
+   "time": 15.46875,
+   "instrument": "tom",
+   "gm_note": 50,
+   "velocity": 105
+  },
+  {
+   "time": 15.5625,
+   "instrument": "tom",
+   "gm_note": 50,
+   "velocity": 105
+  },
+  {
+   "time": 15.65625,
+   "instrument": "tom",
+   "gm_note": 48,
+   "velocity": 105
+  },
+  {
+   "time": 15.75,
+   "instrument": "tom",
+   "gm_note": 48,
+   "velocity": 105
+  },
+  {
+   "time": 15.84375,
+   "instrument": "tom",
+   "gm_note": 45,
+   "velocity": 105
+  },
+  {
+   "time": 15.9375,
+   "instrument": "tom",
+   "gm_note": 45,
+   "velocity": 105
+  },
+  {
+   "time": 16.03125,
+   "instrument": "tom",
+   "gm_note": 45,
+   "velocity": 105
+  },
+  {
+   "time": 16.125,
+   "instrument": "tom",
+   "gm_note": 43,
+   "velocity": 105
+  },
+  {
+   "time": 16.21875,
+   "instrument": "tom",
+   "gm_note": 43,
+   "velocity": 105
+  },
+  {
+   "time": 16.3125,
+   "instrument": "tom",
+   "gm_note": 41,
+   "velocity": 105
+  },
+  {
+   "time": 16.40625,
+   "instrument": "tom",
+   "gm_note": 41,
+   "velocity": 105
+  },
+  {
+   "time": 16.5,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 16.5,
+   "instrument": "cymbal",
+   "gm_note": 49,
+   "velocity": 115
+  },
+  {
+   "time": 16.59375,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 16.6875,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 72
+  },
+  {
+   "time": 16.875,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 72
+  },
+  {
+   "time": 17.0625,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 17.0625,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 100
+  },
+  {
+   "time": 17.25,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 72
+  },
+  {
+   "time": 17.4375,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 72
+  },
+  {
+   "time": 17.625,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 110
+  },
+  {
+   "time": 17.625,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 100
+  },
+  {
+   "time": 17.71875,
+   "instrument": "kick",
+   "gm_note": 36,
+   "velocity": 96
+  },
+  {
+   "time": 17.8125,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 72
+  },
+  {
+   "time": 18.0,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 72
+  },
+  {
+   "time": 18.1875,
+   "instrument": "snare",
+   "gm_note": 38,
+   "velocity": 112
+  },
+  {
+   "time": 18.1875,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 100
+  },
+  {
+   "time": 18.375,
+   "instrument": "cymbal",
+   "gm_note": 51,
+   "velocity": 72
+  }
+ ]
+}

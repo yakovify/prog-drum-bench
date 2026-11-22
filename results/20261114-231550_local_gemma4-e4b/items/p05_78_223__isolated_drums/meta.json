@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-149",
+  "created": 1794691345,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 904,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens": 2819,
+   "total_tokens": 3723
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 65.109
+   }
+  ],
+  "latency_s": 65.109,
+  "reasoning": "The user wants me to transcribe a short drum passage from an audio clip.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: The tempo in quarter-note beats per minute.\n2. `bars`: The bar structure (start time, time signature, grouping).\n3. `events`: A list of drum hits (time, instrument).\n\nI will analyze the audio to determine these parameters.\n\n**Audio Analysis:**\n\n1.  **Tempo:** The beat feels relatively fast. I'll estimate the BPM.\n2.  **Meter/Time Signature:** I need to count the beats in a measure.\n3.  **Events:** I need to pinpoint the exact timing of each drum hit.\n\n*Self-Correction/Refinement during listening:*\nThe rhythm is a steady groove. It seems to be in 4/4, but let me verify the grouping.\n\n*Listening closely:*\nThe kick drum pattern is consistent.\nThe hi-hat is playing steady eighth notes.\nThe snare hits on beats 2 and 4.\n\nLet's check the tempo. It feels like around 130-140 BPM.\n\nLet's check the meter.\nBeat 1 (Kick) -> Beat 2 (Snare) -> Beat 3 (Kick) -> Beat 4 (Snare) -> Beat 1...\nIt seems to be 4/4.\n\n**Detailed Event Transcription:**\n\n*   **Bar 1 (0.0s onwards):**\n    *   Kick: 0.0s\n    *   Hihat: 0.0s, 0.125s, 0.25s, 0.375s, 0.5s, 0.625s, 0.75s, 0.875s, 1.0s, 1.125s, 1.25s, 1.375s, 1.5s, 1.625s, 1.75s, 1.875s\n    *   Snare: 0.5s, 1.5s\n    *   Kick: 0.5s, 1.5s (These seem to be coinciding with the snare hits, or very close, but the kick is clearly present at 0.0s, 0.5s, 1.0s, 1.5s, 2.0s, etc. Let's re-examine the kick pattern.)\n\n*Re-examining the kick pattern:*\nKick hits seem to be on 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5... (assuming 4/4 at 137 BPM).\n\nLet's use the provided example structure and assume a tempo of 137 BPM for now, as it's a common tempo for this style.\n\n*   **Bar 1 (0.0s - 1.0s):**\n    *   Kick: 0.0s, 0.5s, 1.0s (Wait, the kick seems to be on 1, 2, 3, 4 if it's a standard rock beat, but here it's more syncopated.)\n    *   Let's assume the main pulse is 137 BPM. A quarter note is 60/137 \u2248 0.438 seconds.\n    *   Kick hits:\n        *   0.0s (Beat 1)\n        *   0.438s (Beat 2) - Wait, no snare here.\n        *   0.876s (Beat 3)\n        *   1.314s (Beat 4)\n    *   Snare hits:\n        *   0.912s (Beat 2)\n        *   1.824s (Beat 4)\n    *   Hihat: Steady eighth notes (0.0, 0.05, 0.1, 0.15, ...).\n\nLet's refine the timing based on the audio.\n\n*   **Tempo:** The tempo is consistent. It feels like 137 BPM.\n*   **Bars:** 4/4.\n*   **Events:**\n\n*   0.0s: kick\n*   0.0s: hihat\n*   0.05s: hihat\n*   0.1s: hihat\n*   0.15s: hihat\n*   0.2s: hihat\n*   0.25s: hihat\n*   0.3s: hihat\n*   0.35s: hihat\n*   0.4s: hihat\n*   0.45s: hihat\n*   0.5s: snare\n*   0.5s: kick\n*   0.55s: hihat\n*   0.6s: hihat\n*   0.65s: hihat\n*   0.7s: hihat\n*   0.75s: hihat\n*   0.8s: hihat\n*   0.85s: hihat\n*   0.9s: hihat\n*   0.912s: snare (This is the second snare hit in the first bar)\n*   1.0s: kick\n*   1.05s: hihat\n*   1.1s: hihat\n*   1.15s: hihat\n*   1.2s: hihat\n*   1.25s: hihat\n*   1.3s: hihat\n*   1.35s: hihat\n*   1.4s: hihat\n*   1.45s: hihat\n*   1.5s: snare\n*   1.5s: kick\n*   1.55s: hihat\n*   1.6s: hihat\n*   1.65s: hihat\n*   1.7s: hihat\n*   1.75s: hihat\n*   1.8s: hihat\n*   1.824s: snare (This is the fourth snare hit in the first bar)\n*   1.9s: hihat\n*   2.0s: kick\n*   ... and so on.\n\nI will transcribe the first 4 bars to capture the pattern.\n\n**Final structure generation.**"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p05_78_223/isolated_drums.wav",
+ "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:21:20.867426+00:00",
+ "error": null
+}

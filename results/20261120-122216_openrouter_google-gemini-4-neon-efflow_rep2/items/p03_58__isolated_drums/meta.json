@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170250-6uvUNyCofZSMVpQfEiWY",
+  "created": 1795170250,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 893,
+   "completion_tokens": 3512,
+   "total_tokens": 4405,
+   "cost": 0.055359,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 434,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.055359,
+    "upstream_inference_prompt_cost": 0.002679,
+    "upstream_inference_completions_cost": 0.05268
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1705,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.055359,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 32.528
+   }
+  ],
+  "latency_s": 32.528,
+  "reasoning": "**Listening and Transcribing**\n\nI'm diligently focusing on the audio, specifically aiming to precisely transcribe the drum passage. I've initiated a careful listen to the 16-second clip and have begun identifying key elements, starting with the initial kick and crash cymbal hit at 0.0 seconds.\n\n**Analyzing Rhythms**\n\nI'm now dissecting the rhythmic structure. It appears to be a standard 4/4 groove, as evidenced by the consistent 0.97-second interval between snare hits. The presence of a crash cymbal at 0.00 and again around 7.74 seconds further supports a multi-bar phrase.\n\n**Calculating Tempo**\n\nI've refined the tempo. My calculations now indicate a solid 124 BPM within a 4/4 time signature. This aligns perfectly with the observed timings of the 16-second clip, suggesting a structure of 8 bars. I'm now meticulously examining the kick drum pattern within this framework.\n\n**Confirming Beat Patterns**\n\nI've confirmed the beat is a standard rock groove, with the hi-hat hitting on all eighth notes, though a crash cymbal replaces it on the first beat of certain bars. I'm now analyzing the kick drum and snare placements within the established 4/4 framework.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:24:10.582997+00:00",
+ "error": null
+}

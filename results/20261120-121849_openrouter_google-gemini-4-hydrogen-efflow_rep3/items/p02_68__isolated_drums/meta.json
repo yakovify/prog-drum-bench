@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795169963-xlkwXXJMfyKDIAf9dqtY",
+  "created": 1795169963,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 961,
+   "completion_tokens": 3084,
+   "total_tokens": 4045,
+   "cost": 0.0245715,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0245715,
+    "upstream_inference_prompt_cost": 0.0014415,
+    "upstream_inference_completions_cost": 0.02313
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1798,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0245715,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 25.747
+   }
+  ],
+  "latency_s": 25.747,
+  "reasoning": "**Analyzing Audio Tempo**\n\nI'm currently focused on transcribing an audio clip, and have identified that it's about 14.5 seconds long. I've noted a crash cymbal and kick drum at the beginning, followed by what appears to be hi-hat eighth notes. I'm now actively counting the beats and attempting to determine the tempo and meter.\n\n\n**Refining Tempo Calculation**\n\nI've been meticulously timing and analyzing the audio, noting the positions of key hits. I've re-evaluated my initial 120 BPM estimate, now suspecting a potential tempo adjustment. I'm focusing on the discrepancy around the crash cymbal at 9 seconds, which might suggest a variable tempo or an odd bar. I'm actively verifying the calculations, and I'm going to determine a more accurate BPM.\n\n\n**Confirming Tempo and Transcription**\n\nI've nailed down the tempo as 107 BPM after verifying calculations against the audio's structure. Four bars hit exactly 9.0s and six bars hit 13.5s. I'm now confidently transcribing the drum pattern in 4/4 time, noting the precise timing of each hit, from the initial kick and crash to the hi-hat and snare.\n\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:19:23.696117+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793828678-K0ptGQnCK2aOrRP2E8OY",
+  "created": 1793828678,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 891,
+   "completion_tokens": 4666,
+   "total_tokens": 5557,
+   "cost": 0.057774,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 468,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.057774,
+    "upstream_inference_prompt_cost": 0.001782,
+    "upstream_inference_completions_cost": 0.055992
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1985,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.057774,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 201.269
+   }
+  ],
+  "latency_s": 201.27,
+  "reasoning": "**Finding Drum Tempo**\n\nI'm currently focused on analyzing the drum track to extract its core elements. My immediate priority is to pinpoint the tempo in BPM. This will be crucial for accurately mapping out the subsequent structural and event data.\n\n**Confirming Beat Structure**\n\nI've confirmed the 180 BPM tempo and 4/4 time signature. My analysis now shows a consistent kick-snare pattern on beats 1 and 3, with snare hits also appearing on beats 2 and 4. Hi-hats are present on every eighth note.\n\n**Tracking Percussion Patterns**\n\nI'm now detailing specific instrument hits within bars, noting the interplay of kick, snare, hi-hat, and cymbal. This granular analysis is revealing distinct rhythmic figures across the sampled segments.\n\n**Listing Drum Events**\n\nI'm now precisely mapping individual drum hits to their timestamps within bars. This involves detailing kick, snare, hi-hat, and cymbal occurrences, noting variations like the tom fills in bar 11 and the audio's early termination. I'm preparing to structure this as JSON, defining the core rhythmic pattern.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p10_prog_changes/isolated_drums.wav",
+ "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:44:38.157858+00:00",
+ "error": null
+}

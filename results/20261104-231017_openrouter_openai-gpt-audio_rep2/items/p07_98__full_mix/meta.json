@@ -1,0 +1,65 @@
+{
+ "model_id": "openai/gpt-audio",
+ "model_version": "openai/gpt-audio",
+ "request": {
+  "model": "openai/gpt-audio",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826665-W5QaENJrlNSa4YSz04pw",
+  "created": 1793826665,
+  "provider": "OpenAI",
+  "system_fingerprint": "fp_10c132697f",
+  "finish_reason": "stop",
+  "native_finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 618,
+   "completion_tokens": 154,
+   "total_tokens": 772,
+   "cost": 0.0088375,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 195,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0088375,
+    "upstream_inference_prompt_cost": 0.0072975,
+    "upstream_inference_completions_cost": 0.00154
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0088375,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 2.627
+   }
+  ],
+  "latency_s": 2.627,
+  "reasoning": null
+ },
+ "passage_id": "p07_98",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p07_98/full_mix.wav",
+ "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:11:05.157539+00:00",
+ "error": null
+}

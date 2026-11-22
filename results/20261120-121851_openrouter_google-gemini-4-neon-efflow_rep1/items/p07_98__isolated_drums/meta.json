@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170323-Iu6xT9tQiLQwRyJznsqq",
+  "created": 1795170323,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 4158,
+   "total_tokens": 5125,
+   "cost": 0.065271,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.065271,
+    "upstream_inference_prompt_cost": 0.002901,
+    "upstream_inference_completions_cost": 0.06237
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2348,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.065271,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 39.389
+   }
+  ],
+  "latency_s": 39.389,
+  "reasoning": "**Analyzing Rhythmic Patterns**\n\nI'm intently dissecting this drum clip, focusing on its core rhythmic elements. My current efforts are centered on identifying the precise tempo and time signature by meticulously counting the beats and noting the interplay between kick, snare, and hi-hat. I'm paying close attention to the initial kick and cymbal strike at 0.0, then moving through the subsequent hi-hat and snare accents to build a clear sonic picture.\n\n**Investigating Time Signatures**\n\nI'm refining my analysis of this drum track. My latest steps involve carefully assessing the bar duration between crashes and the repeating kick-snare patterns. I'm trying to confirm if it's a standard 4/4 or something more complex like 7/8 or 5/4, by counting eighth notes in each cycle.\n\n**Confirming Beat Placement**\n\nI'm zeroing in on the precise tempo and subdivision. My latest findings suggest the snare hits are occurring every 1.1 seconds, strongly indicating a 109 BPM tempo with a standard 4/4 time signature, where snares fall on beats 2 and 4.\n\n**Calculating Tempo Precisely**\n\nI've identified that the second crash occurs around 00:08.7. This leads me to believe there are 8 bars within this duration, suggesting a tempo of approximately 220 BPM, or 110 BPM in 4/4. I'm now focusing on confirming this by listening closely to the snare patterns.\n\n**Confirming Drum Pattern**\n\nI've identified a classic rock beat at 110 BPM in 4/4 time. My detailed analysis of kick, snare, and hi-hat placement confirms this interpretation, with a clear pattern emerging for beats 1, 2, and 4. I'm now meticulously verifying the kick drum's position on beat 3 and the off-beats.\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:25:23.407590+00:00",
+ "error": null
+}

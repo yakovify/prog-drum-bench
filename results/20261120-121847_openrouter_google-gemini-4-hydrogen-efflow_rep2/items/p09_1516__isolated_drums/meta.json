@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170253-ceickHPQi95bez8HtKiY",
+  "created": 1795170253,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 3550,
+   "total_tokens": 4517,
+   "cost": 0.0280755,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0280755,
+    "upstream_inference_prompt_cost": 0.0014505,
+    "upstream_inference_completions_cost": 0.026625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1634,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0280755,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 24.665
+   }
+  ],
+  "latency_s": 24.665,
+  "reasoning": "**Listening To Audio**\n\nI'm currently focusing on transcribing the audio clip. My immediate task is to carefully listen and identify the tempo and meter. I've noted the clip's approximate duration and have begun counting the beats, starting with the initial crash cymbal and kick drum at the 0.0-second mark.\n\n**Confirming Tempo and Meter**\n\nI've confirmed the audio is at 120 BPM in 4/4 time. I've mapped out the first two bars, detailing the kick, snare, hi-hat, and crash cymbal hits with precise timings, which align with this confirmed tempo and meter.\n\n**Detailing Drum Patterns**\n\nI've progressed to meticulously detailing the drum patterns bar by bar. My current focus is on mapping out the precise timing and interplay of kick, snare, hi-hat, and cymbal hits, extending beyond the initial two bars to capture the full sequence.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p09_1516/isolated_drums.wav",
+ "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:24:12.813649+00:00",
+ "error": null
+}

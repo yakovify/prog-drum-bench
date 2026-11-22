@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170242-bh2lxkxlmUsEQqT8W0mv",
+  "created": 1795170242,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 3695,
+   "total_tokens": 4662,
+   "cost": 0.029163,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.029163,
+    "upstream_inference_prompt_cost": 0.0014505,
+    "upstream_inference_completions_cost": 0.0277125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1779,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.029163,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 23.747
+   }
+  ],
+  "latency_s": 23.747,
+  "reasoning": "**Listening to the Clip**\n\nI'm currently focused on accurately transcribing the audio clip. My initial assessment points to a rock/funk drum beat, enhanced by bass and synth/keyboard elements, with a duration of approximately 19 seconds. I'm now proceeding to determine its tempo and meter.\n\n**Verifying the Tempo**\n\nI've confirmed the clip's pulse. It's a solid 120 BPM in 4/4 time. I'm now meticulously detailing the drum pattern bar by bar, starting with the initial kick.\n\n**Detailing the Beat**\n\nI've begun dissecting the drum pattern bar by bar. Bars one through six reveal a consistent structure with kick and snare on beats two and four, and hi-hats filling the off-beats, punctuated by a crash cymbal at the start of bar five.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p09_1516/isolated_drums.wav",
+ "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:24:02.804587+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793831979-uY1HTvNLQhSuX3yg68pu",
+  "created": 1793831979,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 953,
+   "completion_tokens": 2827,
+   "total_tokens": 3780,
+   "cost": 0.02946125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 529,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.02946125,
+    "upstream_inference_prompt_cost": 0.00119125,
+    "upstream_inference_completions_cost": 0.02827
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1016,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.02946125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.777
+   }
+  ],
+  "latency_s": 22.778,
+  "reasoning": "**Analyzing the Request**\n\nI'm focusing on the transcription request. First, I'll listen carefully to the audio to grasp the tempo, meter, and instruments involved. Then, I plan to determine the tempo by tapping along to the quarter note pulse and using a metronome. This will allow me to capture the basic feel of the piece before transcribing the rhythmic and melodic elements.\n\n\n**Defining the Rhythms**\n\nI've determined the drums are in an odd meter, likely 7/8. I'm focusing on identifying individual drum hits now. The kick hits on the 1, and the snare is on 4 and 7. I'm focusing on the offbeat kick hits. I can hear a closed hi-hat but no toms or cymbals. I'm parsing the audio and transcribing the drum hits. I'm ready to begin constructing the JSON object.\n\n\n**Calculating the Tempo**\n\nI've determined the audio's tempo. After tapping and analysis, I calculated it as approximately 137 BPM, focusing on quarter note beats even in an odd meter. I've considered that the clip's 7/8 time signature requires an adjustment to fit the tempo into the proper format. I'm moving toward formatting the output as a JSON object, now that the tempo is known.\n\n\n**Calculating the Tempo**\n\nI've determined the tempo to be approximately 137 BPM, focusing on quarter note beats even in an odd meter like 7/8. I've considered that the clip's 7/8 time signature requires an adjustment to fit the tempo into the proper format. I'm moving toward formatting the output as a JSON object, now that the tempo is known.\n\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p03_58/full_mix.wav",
+ "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:39:39.505457+00:00",
+ "error": null
+}

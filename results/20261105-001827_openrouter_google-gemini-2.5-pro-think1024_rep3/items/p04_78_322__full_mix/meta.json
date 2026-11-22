@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793832035-VxmHgayrT8lgEQx7YXQq",
+  "created": 1793832035,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1010,
+   "completion_tokens": 3677,
+   "total_tokens": 4687,
+   "cost": 0.0380325,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 586,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0380325,
+    "upstream_inference_prompt_cost": 0.0012625,
+    "upstream_inference_completions_cost": 0.03677
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1203,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0380325,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 30.769
+   }
+  ],
+  "latency_s": 30.769,
+  "reasoning": "**Defining the transcription format**\n\nI'm solidifying the data structure for the drum passage transcription. It will be a JSON object with keys for `tempo_bpm`, `bars` (with start time, time signature, and pulse grouping). I'm carefully considering how best to represent the rhythmic information in a clear and usable format.\n\n\n**Determining the audio's structure**\n\nI've determined that the audio clip is in 7/8 time, with the kick on the first beat and the snare on the fourth. The hi-hat plays straight eighth notes. The synth chords change every 1.5 seconds, suggesting a bar length of that duration. The pattern feels much more natural when I count in eighth notes.\n\n\n**Calculating the tempo**\n\nI've determined the audio's tempo to be approximately 137 BPM, derived from analyzing the 7/8 time signature and bar length confirmed by the synth chord changes. I've also verified this through timing various points in the audio. I've established the tempo as a key for the JSON. My current focus involves organizing the rhythmic structure using the `bars` key.\n\n\n**Defining the Rhythm Section**\n\nI'm now detailing the rhythmic structure within the JSON. The audio's constant 7/8 meter seems to necessitate pulse groupings. The kick falls on the first beat and the snare on the fourth, with eighth note hi-hats. I'm focusing on effectively representing these elements within the `bars` structure, considering start times, time signatures, and the appropriate pulse grouping for the compound meter.\n\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p04_78_322/full_mix.wav",
+ "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:40:35.033663+00:00",
+ "error": null
+}

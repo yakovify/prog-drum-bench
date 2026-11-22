@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793831191-wBjyVJ86tATlHFMBZHVZ",
+  "created": 1793831191,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 930,
+   "completion_tokens": 4266,
+   "total_tokens": 5196,
+   "cost": 0.053052,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 507,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.053052,
+    "upstream_inference_prompt_cost": 0.00186,
+    "upstream_inference_completions_cost": 0.051192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2238,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.053052,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 41.328
+   }
+  ],
+  "latency_s": 41.328,
+  "reasoning": "**Analyzing Audio Data**\n\nI'm currently working on extracting the essential structural elements of the drum track. My focus is on pinpointing the tempo, defining the bar structure including time signatures and groupings, and identifying individual rhythmic events with their corresponding instruments. The audio analysis is underway, and I've begun by focusing on the hi-hat patterns to establish a rhythmic baseline.\n\n**Refining Meter Detection**\n\nI'm double-checking the rhythmic divisions. While the initial observation suggested steady 8th notes, a closer look at kick drum intervals (0.000 to 1.250 seconds) indicates a potential for a different meter than previously assumed. I'm re-evaluating the bar structure based on these more precise measurements.\n\n**Revising Bar Structure**\n\nMy initial assumptions about the meter are being refined. The precise timings of kick drum hits, especially the recurring pattern of four quarter-note intervals followed by a kick at 4.0 seconds, suggest a 4/4 time signature. I'm now calculating the tempo based on this 4.0-second cycle.\n\n**Verifying Rhythmic Pattern**\n\nI'm re-evaluating the rhythmic intervals based on a precise listen. The accents at 0.0, 0.75, 1.25, 1.75, 2.25, 2.75, 3.25, 3.75, and 4.0 seconds indicate a complex pattern summing to 16 eighth notes, suggesting two bars of 4/4 at 120 BPM.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p06_alt_78_44/isolated_drums.wav",
+ "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:26:31.565771+00:00",
+ "error": null
+}

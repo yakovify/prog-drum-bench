@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170203-may5cbPISm1IgWLr2RGB",
+  "created": 1795170203,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 877,
+   "completion_tokens": 3287,
+   "total_tokens": 4164,
+   "cost": 0.051936,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 418,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.051936,
+    "upstream_inference_prompt_cost": 0.002631,
+    "upstream_inference_completions_cost": 0.049305
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2155,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.051936,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 29.936
+   }
+  ],
+  "latency_s": 29.937,
+  "reasoning": "**Analyzing Audio Beat**\n\nI'm dissecting the audio, focusing on rhythm and tempo. My current analysis pinpoints a strong kick and crash cymbal at the start, followed by what appears to be a hi-hat pattern and a snare hit around the 0.5-second mark.\n\n**Recalibrating Beat**\n\nI'm refining my tempo estimation. Initial observations suggested 125 BPM, but the crash at ~9.6 seconds, potentially marking the end of an 8-bar phrase, implies a faster tempo, possibly around 200 BPM. I'm cross-referencing snare and kick timings to confirm.\n\n**Confirming Beat Pattern**\n\nI've refined my beat analysis, identifying a consistent K-h-S-h pattern. Counting eight K-S pairs leading up to the second crash at ~9.6 seconds suggests 16 beats, aligning with four bars of 4/4 time, and indicating a steady 100 BPM.\n\n**Revising Beat Accuracy**\n\nI'm scrutinizing the precise timing of the second crash cymbal. My latest measurements place it around 9.6 seconds. This aligns with a 100 BPM tempo, suggesting 4 bars of 4/4 time, with the final hits concluding around 14.4 seconds.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:23:23.635927+00:00",
+ "error": null
+}

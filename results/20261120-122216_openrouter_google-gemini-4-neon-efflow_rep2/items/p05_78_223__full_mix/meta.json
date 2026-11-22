@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170424-Gj7Hf9plQ5tzso69G5z3",
+  "created": 1795170424,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 3612,
+   "total_tokens": 4549,
+   "cost": 0.056991,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.056991,
+    "upstream_inference_prompt_cost": 0.002811,
+    "upstream_inference_completions_cost": 0.05418
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2392,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.056991,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 33.104
+   }
+  ],
+  "latency_s": 33.104,
+  "reasoning": "**Analyzing Rhythmic Structure**\n\nI'm currently immersed in dissecting the audio, focusing intently on its tempo, meter, bar structure, and the precise timing of drum events. My initial analysis reveals the clip is approximately 17 seconds long, and I'm now actively listening to the harmonic elements to ascertain the underlying bar structure.\n\n**Calculating Precise Tempo**\n\nI've identified a repeating chord progression with each lasting approximately 3.43 seconds. By counting the snare and kick hits within these segments, I've determined a consistent beat structure, leading to a precise tempo calculation of 140 BPM.\n\n**Confirming Beat Structure**\n\nI'm digging deeper into the rhythmic framework. The initial assumption of 4/4 at 140 BPM seems to hold, but I'm scrutinizing the snare placement and hi-hat patterns to definitively confirm the underlying beat division and feel.\n\n**Confirming 4/4 Structure**\n\nMy analysis has confirmed the track is in 4/4 time at 70 BPM. The hi-hats at 0.429s intervals and snares at 0.857s, 2.571s, etc., precisely align with this. Each chord progression, lasting 3.429s, perfectly matches one bar. This confirms a standard rock beat with no apparent fills in the analyzed bars.\n\n**Refining Beat Details**\n\nI've been carefully re-examining the beat. While 4/4 at 70 BPM appears solid, I'm now meticulously mapping each snare and kick placement within bars 2 through 4 to ensure absolute precision in the rhythmic structure.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p05_78_223/full_mix.wav",
+ "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:27:04.627858+00:00",
+ "error": null
+}

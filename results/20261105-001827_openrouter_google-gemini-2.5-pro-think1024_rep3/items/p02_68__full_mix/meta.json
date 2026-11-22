@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793831238-4p95Y6WHO8YmSYID3Jbo",
+  "created": 1793831238,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 933,
+   "completion_tokens": 3412,
+   "total_tokens": 4345,
+   "cost": 0.03528625,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 509,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03528625,
+    "upstream_inference_prompt_cost": 0.00116625,
+    "upstream_inference_completions_cost": 0.03412
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1263,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03528625,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 111.651
+   }
+  ],
+  "latency_s": 111.651,
+  "reasoning": "**Beginning Transcription Analysis**\n\nI've started transcribing a short drum passage. My initial approach involves getting a feel for the tempo, meter, and instrumentation by carefully listening to the audio. Next, I'll focus on determining the tempo. I plan to tap along to the quarter note pulse, using a metronome or BPM counter to get an accurate reading.\n\n\n**Analyzing Rhythm and Structure**\n\nI'm now diving into the meter and bar structure. Listening closely, I've identified the downbeat and the cyclic rhythm, focusing on the interplay of the drums, bass, and synth. It appears to be an odd meter, so I'm paying careful attention to each beat in the bar. I'm counting beats in each bar; it feels like 7 eighth notes. The kick aligns with the start and various points.\n\n\n**Confirming Drum Transcription**\n\nI've determined the meter is 7/8 and the tempo is 137 BPM. Now I'm focused on transcribing the drum events. I'm noting the exact time of each hit \u2013 kick, snare, hi-hat, and any cymbal hits \u2013 within the repeating pattern. So far, the kick is on the ONE, the snare on FOUR and SIX, with a straight hi-hat pattern.\n\n\n**Finalizing Beat Transcription**\n\nI've finished transcribing the full drum pattern, which has a 7/8 time signature at 137 BPM, as described previously. Each beat is recorded with an accurate timestamp, including the kick, snare, and hi-hat hits. The timestamps are finely tuned using the audio waveform. This detailed transcription is now complete and ready for further analysis.\n\n\n**Refining Event Timings**\n\nI've meticulously listened to the clip, transcribing each drum event, and have a solid foundation for the kick, snare, and hi-hat. I've noted down the corresponding timestamps. The timestamps have been further refined using the audio waveform, and the pattern is consistent throughout. Now, the drum transcription is complete.\n\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p02_68/full_mix.wav",
+ "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:27:18.078391+00:00",
+ "error": null
+}

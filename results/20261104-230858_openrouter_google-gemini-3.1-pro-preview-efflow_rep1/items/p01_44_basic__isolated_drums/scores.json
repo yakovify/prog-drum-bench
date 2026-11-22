@@ -1,0 +1,149 @@
+{
+ "grader_version": "progdrumbench.grader.v0.3",
+ "parse_ok": true,
+ "headline": {
+  "tempo_acc1": 0.0,
+  "tempo_acc2": 0.0,
+  "meter_time_acc": 1.0,
+  "meter_seq_exact": 1.0,
+  "meter_change_f1": null,
+  "meter_false_change": 0.0,
+  "downbeat_f1": 0.22222222222222224,
+  "grouping_exact": null,
+  "hits_macro_f1": 0.1986512888384698,
+  "hits_micro_f1": 0.31683168316831684,
+  "hits_strict4_micro_f1": 0.30693069306930687,
+  "v0_score": 0.3995504296128232
+ },
+ "tempo": {
+  "pred_bpm": 140.0,
+  "abs_err": 20.0,
+  "rel_err": 0.16666666666666666,
+  "acc1": 0.0,
+  "acc2": 0.0,
+  "metrical_factor": null
+ },
+ "meter": {
+  "time_acc": 1.0,
+  "bar_length_acc": 1.0,
+  "sequence_exact": 1.0,
+  "gt_sequence": [
+   "4/4"
+  ],
+  "pred_sequence": [
+   "4/4"
+  ],
+  "change": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "n_gt": 0,
+   "n_pred": 0
+  },
+  "downbeat": {
+   "precision": 0.2,
+   "recall": 0.25,
+   "f1": 0.22222222222222224,
+   "tp": 2,
+   "fp": 8,
+   "fn": 6
+  },
+  "grouping": {
+   "scored": false,
+   "n_bars": 0,
+   "exact": null,
+   "edit_distance": null
+  }
+ },
+ "hits": {
+  "primary": {
+   "per_class": {
+    "kick": {
+     "precision": 0.17647058823529413,
+     "recall": 0.125,
+     "f1": 0.14634146341463414,
+     "tp": 3,
+     "fp": 14,
+     "fn": 21
+    },
+    "snare": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "tp": 0,
+     "fp": 16,
+     "fn": 16
+    },
+    "cymbal": {
+     "precision": 0.4461538461538462,
+     "recall": 0.453125,
+     "f1": 0.4496124031007752,
+     "tp": 29,
+     "fp": 36,
+     "fn": 35
+    }
+   },
+   "micro": {
+    "precision": 0.32653061224489793,
+    "recall": 0.3076923076923077,
+    "f1": 0.31683168316831684,
+    "tp": 32,
+    "fp": 66,
+    "fn": 72
+   },
+   "macro_f1": 0.1986512888384698,
+   "timing": {
+    "mean_abs_ms": 21.374999999999826,
+    "median_offset_ms": 0.0
+   }
+  },
+  "strict_4class": {
+   "micro": {
+    "precision": 0.3163265306122449,
+    "recall": 0.2980769230769231,
+    "f1": 0.30693069306930687,
+    "tp": 31,
+    "fp": 67,
+    "fn": 73
+   },
+   "macro_f1": 0.24545633359559402,
+   "per_class": {
+    "kick": {
+     "precision": 0.17647058823529413,
+     "recall": 0.125,
+     "f1": 0.14634146341463414,
+     "tp": 3,
+     "fp": 14,
+     "fn": 21
+    },
+    "snare": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "tp": 0,
+     "fp": 16,
+     "fn": 16
+    },
+    "hihat": {
+     "precision": 0.43548387096774194,
+     "recall": 0.43548387096774194,
+     "f1": 0.43548387096774194,
+     "tp": 27,
+     "fp": 35,
+     "fn": 35
+    },
+    "cymbal": {
+     "precision": 0.3333333333333333,
+     "recall": 0.5,
+     "f1": 0.4,
+     "tp": 1,
+     "fp": 2,
+     "fn": 1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"tempo_bpm": 137, "bars": [{"start": 0.0, "time_signature": "7/8", "grouping": null}], "events": [{"time": 0.0, "instrument": "kick"}, {"time": 0.219, "instrument": "snare"}, {"time": 0.438, "instrument": "kick"}, {"time": 0.657, "instrument": "hihat"}, {"time": 0.876, "instrument": "hihat"}, {"time": 1.095, "instrument": "hihat"}, {"time": 1.314, "instrument": "hihat"}]}

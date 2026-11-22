@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826654-7O6rJpISxMsBEWQaERC0",
+  "created": 1793826654,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 836,
+   "completion_tokens": 3921,
+   "total_tokens": 4757,
+   "cost": 0.048724,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 413,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.048724,
+    "upstream_inference_prompt_cost": 0.001672,
+    "upstream_inference_completions_cost": 0.047052
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2050,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.048724,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 35.901
+   }
+  ],
+  "latency_s": 35.901,
+  "reasoning": "**Analyzing Percussion Patterns**\n\nI'm currently focused on deciphering the rhythmic structure of the audio. Initial analysis suggests a steady hi-hat pattern, and I'm working on quantifying its hits to confirm the perceived 4/4 meter. The standard kick-snare placement on beats 1, 2, 3, and 4 also seems to be present.\n\n**Confirming Beat Structure**\n\nI've precisely mapped out the beats and bars, confirming a steady 4/4 rock pattern. The tempo is definitively 140 BPM, with each beat occurring at 0.4285-second intervals. This detailed event breakdown is now complete.\n\n**Auditing Cymbal Accents**\n\nI've identified a cymbal crash occurring at the start of bar 5. Further listening confirms a consistent kick on beats 1 and 3, and snare on beats 2 and 4, establishing a solid groove.\n\n**Validating Drum Pattern**\n\nI've now confirmed the complete structure, noting the simple but effective combination of eighth-note hi-hats with the established kick and snare pattern. The JSON representation is ready for finalization.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:10:54.249436+00:00",
+ "error": null
+}

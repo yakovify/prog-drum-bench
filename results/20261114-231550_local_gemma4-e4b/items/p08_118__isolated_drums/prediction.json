@@ -1,0 +1,44 @@
+{
+ "tempo_bpm": 137.0,
+ "bars": [
+  {
+   "start": 0.0,
+   "time_signature": "4/4",
+   "grouping": null
+  }
+ ],
+ "events": [
+  {
+   "time": 0.0,
+   "instrument": "kick"
+  },
+  {
+   "time": 0.438,
+   "instrument": "snare"
+  },
+  {
+   "time": 0.876,
+   "instrument": "kick"
+  },
+  {
+   "time": 1.314,
+   "instrument": "snare"
+  },
+  {
+   "time": 1.752,
+   "instrument": "kick"
+  },
+  {
+   "time": 2.19,
+   "instrument": "snare"
+  },
+  {
+   "time": 2.628,
+   "instrument": "kick"
+  },
+  {
+   "time": 3.066,
+   "instrument": "snare"
+  }
+ ]
+}

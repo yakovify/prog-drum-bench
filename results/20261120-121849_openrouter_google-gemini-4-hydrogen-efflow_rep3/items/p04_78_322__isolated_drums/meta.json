@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170046-q76u9VselvXmnO7OcWKo",
+  "created": 1795170046,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 2696,
+   "total_tokens": 3633,
+   "cost": 0.0216255,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0216255,
+    "upstream_inference_prompt_cost": 0.0014055,
+    "upstream_inference_completions_cost": 0.02022
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1161,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0216255,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 18.146
+   }
+  ],
+  "latency_s": 18.146,
+  "reasoning": "**Analyzing Audio Elements**\n\nI'm currently focused on dissecting the provided audio, paying close attention to its tempo, meter, and the precise timing of drum hits. My initial steps involve identifying the tempo and meter, and I've noted the presence of a crash cymbal and kick drum at the very beginning of the 16-second clip.\n\n**Confirming Rhythmic Structure**\n\nI've confirmed a 4/4 time signature and a tempo of 120 BPM. The drum pattern, particularly the hi-hat, appears to be playing consistent eighth notes throughout the bars, with kick and snare hits aligning to the expected beat positions.\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p04_78_322/isolated_drums.wav",
+ "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:20:46.441458+00:00",
+ "error": null
+}

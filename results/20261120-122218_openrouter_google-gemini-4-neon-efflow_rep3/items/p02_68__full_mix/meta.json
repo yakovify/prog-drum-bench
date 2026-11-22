@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170233-usXWcG3lFm2rTklGLumy",
+  "created": 1795170233,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 877,
+   "completion_tokens": 2495,
+   "total_tokens": 3372,
+   "cost": 0.040056,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 418,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.040056,
+    "upstream_inference_prompt_cost": 0.002631,
+    "upstream_inference_completions_cost": 0.037425
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1363,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.040056,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 23.693
+   }
+  ],
+  "latency_s": 23.693,
+  "reasoning": "**Analyzing Audio Structure**\n\nI'm currently focused on dissecting the provided audio clip, aiming to identify its rhythmic framework. My initial steps involve discerning the tempo, meter, bar divisions, and the precise timing of all drum events within the roughly 15-second duration.\n\n**Calculating Beat Structure**\n\nI've refined the tempo to 100 BPM and confirmed a 4/4 meter. The analysis now delves into precise beat subdivisions and their corresponding drum hits, mapping out the first two bars in detail.\n\n**Detailing Drum Patterns**\n\nI've now meticulously charted the drum hits across bars 3 through 6. It appears a consistent pattern repeats, with a crash cymbal marking the start of bar 5. My focus now shifts to completing the analysis of the remaining bars and identifying any further variations.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p02_68/full_mix.wav",
+ "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:23:53.589153+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793829334-xQzWHKeqg8k3C60wwmeA",
+  "created": 1793829334,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 821,
+   "completion_tokens": 3203,
+   "total_tokens": 4024,
+   "cost": 0.040078,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 398,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.040078,
+    "upstream_inference_prompt_cost": 0.001642,
+    "upstream_inference_completions_cost": 0.038436
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1427,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.040078,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 28.223
+   }
+  ],
+  "latency_s": 28.223,
+  "reasoning": "**Analyzing Rhythmic Structure**\n\nI'm currently dissecting the rhythmic foundation. My initial perception points to a straightforward 4/4 time signature, driven by a consistent kick and snare pattern. I'm refining my analysis of the exact placement and feel of these percussive elements.\n\n**Confirming Time Signature**\n\nI've confirmed the 4/4 time signature and calculated the tempo at approximately 140 BPM. My latest findings indicate the hi-hats are consistently playing quarter notes on every beat, not eighths as initially suspected.\n\n**Detailing Percussion Patterns**\n\nI've been meticulously charting the percussive events. It seems the hi-hat isn't on every quarter note as I thought; there are gaps. Also, I've noted crash cymbals at specific points, replacing hi-hats.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p02_68/full_mix.wav",
+ "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:55:34.885863+00:00",
+ "error": null
+}

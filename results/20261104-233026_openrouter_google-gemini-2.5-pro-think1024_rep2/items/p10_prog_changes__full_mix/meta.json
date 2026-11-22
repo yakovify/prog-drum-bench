@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793830434-tkpkiKnD4aRrMqV49PI3",
+  "created": 1793830434,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1023,
+   "completion_tokens": 3680,
+   "total_tokens": 4703,
+   "cost": 0.03807875,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 599,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03807875,
+    "upstream_inference_prompt_cost": 0.00127875,
+    "upstream_inference_completions_cost": 0.0368
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1272,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03807875,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 272.484
+   }
+  ],
+  "latency_s": 272.484,
+  "reasoning": "**Beginning Transcription Process**\n\nOkay, I've started by listening to the audio to get the feel of the passage. I'm focusing on the general rhythm and how the different drum components interact. I'll be working towards determining the tempo, by tapping along, and I'll use a metronome for verification.\n\n\n**Analyzing Rhythmic Structure**\n\nI've moved on from the initial listen and am now diving into rhythmic analysis. I'm focusing on the meter, identifying downbeats, and interpreting the overall rhythmic feel. I'm leveraging the synth and bass lines to get a grasp of harmonic rhythm. It appears the meter is likely 7/8, making this an unusual rhythmic structure. I'm paying extra attention to the drum parts.\n\n\n**Calculating Tempo and Meter**\n\nI'm now zeroing in on the tempo and meter. Initial estimates suggest 7/8, confirmed by the rhythmic feel and synth patterns. I've calculated the quarter note pulse, measuring the 7/8 bar length as 1.28 seconds, yielding approximately 164 BPM. I'll continue refining this value. I'm focusing on aligning the drum events with this calculated tempo.\n\n\n**Confirming Tempo and Meter**\n\nI've just finished solidifying my understanding of the tempo and meter, confirming 164 BPM in 7/8 time. I'm focusing on the downbeats and rhythmic groupings within the unusual structure. I've also mapped out the bar start times based on the determined tempo. Now I will move to the transcription of each drum event.\n\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:13:54.699663+00:00",
+ "error": null
+}

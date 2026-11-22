@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795169929-3ZY6r1wcOw1hRMU9gUSc",
+  "created": 1795169929,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 917,
+   "completion_tokens": 2689,
+   "total_tokens": 3606,
+   "cost": 0.021543,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.021543,
+    "upstream_inference_prompt_cost": 0.0013755,
+    "upstream_inference_completions_cost": 0.0201675
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1001,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.021543,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 18.931
+   }
+  ],
+  "latency_s": 18.931,
+  "reasoning": "**Listening to the Audio**\n\nI'm actively analyzing the audio segment, focusing on a precise transcription. My current priority is discerning the tempo, meter, and identifying specific drum hits, starting with the initial crash cymbal and kick drum at 0.0 seconds.\n\n**Confirming the Rhythm**\n\nI've confirmed the track is a steady 4/4 at 120 BPM, with a clear pattern of kick on beats 1 and 3, and snare on beats 2 and 4. I'm now focusing on the finer subdivisions, particularly around beat 3.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:18:49.247957+00:00",
+ "error": null
+}

@@ -1,0 +1,18 @@
+{
+ "model_id": "hihat_spam",
+ "model_version": "hihat_spam.v1",
+ "request": {
+  "params": {
+   "step_s": 0.1
+  }
+ },
+ "response_meta": {},
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-10T20:17:58.990049+00:00",
+ "error": null
+}

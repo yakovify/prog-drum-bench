@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793829350-IKOGNKuzGd5nHtDWMotg",
+  "created": 1793829350,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1049,
+   "completion_tokens": 3813,
+   "total_tokens": 4862,
+   "cost": 0.03944125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 625,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03944125,
+    "upstream_inference_prompt_cost": 0.00131125,
+    "upstream_inference_completions_cost": 0.03813
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1688,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03944125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 30.658
+   }
+  ],
+  "latency_s": 30.658,
+  "reasoning": "**Analyzing the Request**\n\nI'm focusing on the transcription request. First, I'll need to listen to the audio to grasp the tempo, meter, and instruments involved. Then, I will establish the tempo, possibly with a metronome. I will analyze the rhythmic patterns and structure of the passage, noting any key rhythmic elements that will inform my notation.\n\n\n**Assessing the Instrumentation**\n\nI've listened to the audio and now understand the general feel. I noticed drums, bass, and synth. The drum part repeats. It's fast, with a slightly unusual groove which may mean an odd meter. I identified the instrumentation: kick, snare, hi-hat, and a crash cymbal at the beginning. I'll now determine the tempo by tapping and counting beats. The synth chords change on the downbeat. I'll count the eighth notes.\n\n\n**Refining the Tempo**\n\nI'm now refining the tempo. I've determined it's roughly 140 BPM, focusing on quarter notes, though the meter feels like 7/8. I'm cross-checking with a metronome and counting eighth notes to verify. It appears accurate. I'm focusing on ensuring precision before moving to meter and event identification.\n\n\n**Confirming Tempo and Meter**\n\nI've nailed down the tempo at 140 BPM, using the synth chord changes as a guide. Counting eighth notes, and cross-referencing with a metronome confirmed this. I've also solidified the meter as 7/8, further analyzing the drum pattern which feels like a [3,2,2] pattern. I'm now ready to start transcribing drum hits!\n\n\n**Finalizing Drum Event Transcription**\n\nI've determined the tempo, time signature, and bar structure. Now, I'm working through the drum audio, second by second, mapping out the drum hits, and creating a time-stamped list. I will ensure accuracy of placement for each kick, snare, and hi-hat. I am also making sure the crash cymbal is at the start of the first beat. Finally, I will format the output into the specified JSON structure.\n\n\n**Refining Drum Transcription**\n\nI'm now refining the drum transcription with precise timings. Using the confirmed tempo of 140 BPM and 7/8 meter, I'm working through each bar and identifying individual drum hits. I'm focusing on the kick, snare, and hi-hats, ensuring accurate timing. I will ensure the final JSON object accurately represents the timings.\n\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p07_98/full_mix.wav",
+ "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:55:49.979646+00:00",
+ "error": null
+}

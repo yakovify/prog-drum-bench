@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826877-QfvviANVqhdR5uFMz11P",
+  "created": 1793826877,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1049,
+   "completion_tokens": 4804,
+   "total_tokens": 5853,
+   "cost": 0.04935125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 625,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04935125,
+    "upstream_inference_prompt_cost": 0.00131125,
+    "upstream_inference_completions_cost": 0.04804
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1510,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04935125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 37.156
+   }
+  ],
+  "latency_s": 37.156,
+  "reasoning": "**Beginning Transcription: Drums**\n\nI'm starting the process by familiarizing myself with the audio. My initial step is to listen carefully to grasp the overall feel, focusing on tempo, meter, and instrumentation. I'll then move on to pinpointing the exact tempo, using tapping and a BPM counter to be precise.\n\n\n**Analyzing the Rock Beat**\n\nI've got a solid plan for transcribing this drum passage. First, I'm listening to the audio to establish tempo, meter, and instrumentation. I'm tapping along to determine the tempo. Next, I'll identify the downbeat and the overall rhythmic pattern. Finally, I'll transcribe each drum event, noting its timestamp. The clip starts with a crash cymbal and kick, and the instrumentation seems to be kick, snare, hi-hat, and a crash cymbal at the beginning. It sounds like a straightforward rock beat.\n\n\n**Confirming Tempo and Structure**\n\nI've determined the tempo to be 137 BPM after careful measurement, aligning perfectly with the snare hits. The meter is straightforward 4/4. I'm now preparing to transcribe each drum event within the established structure, noting timestamps accurately. The beat is a standard rock feel.\n\n\n**Defining Events: Timestamping**\n\nI'm now diving into the meticulous task of transcribing the drum events. I'm focusing on pinpointing each hit's precise timestamp using the established tempo of 137 BPM. I'm noting the kick, snare, and hi-hats, and any cymbals and placing each event on the timeline. My aim is accurate, detailed, time-based transcription. So far, the first bar looks like this:\n\n- 0.0s: Kick, Cymbal (crash), Hi-hat\n- 0.219s: Hi-hat\n- 0.438s: Snare, Hi-hat\n- 0.657s: Hi-hat\n- 0.876s: Kick, Hi-hat\n- 1.095s: Hi-hat\n- 1.314s: Snare, Hi-hat\n- 1.533s: Hi-hat\n\nI'm working my way through the rest of the clip.\n\n\n**Pinpointing the Structure**\n\nI'm now zeroing in on the rhythmic events. I'm building on the established tempo of 137 BPM to construct a time-based transcription, taking into account the drum events. I'm focusing on identifying the start of each bar. I'm also carefully listening for any deviations from the standard rock beat, but so far it is mostly the same. I'm using eighth notes to build the timeline, and now I'm ready to move on.\n\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:14:37.114721+00:00",
+ "error": null
+}

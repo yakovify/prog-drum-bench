@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793831213-05uzecplU7icv8nnnvUE",
+  "created": 1793831213,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 933,
+   "completion_tokens": 2820,
+   "total_tokens": 3753,
+   "cost": 0.02936625,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 509,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.02936625,
+    "upstream_inference_prompt_cost": 0.00116625,
+    "upstream_inference_completions_cost": 0.0282
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 974,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.02936625,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 24.224
+   }
+  ],
+  "latency_s": 24.224,
+  "reasoning": "**Pinpointing the Tempo**\n\nI'm focusing on finding the tempo by tapping along to the quarter notes. The hi-hat's eighth notes are helpful for counting. They are steady. I'm tapping now to get a precise BPM.\n\n\n**Calculating the Tempo**\n\nI've determined the meter is 7/8 by listening and counting the beats. I've noted the kick and snare placements within the measure, which seems like a 3+2+2 grouping. Now, I'm measuring the duration of a bar to calculate the tempo. It seems the duration of one bar is about 3.06 seconds long. From that, I can determine the BPM.\n\n\n**Transcribing the Drum Passage**\n\nI'm now diving into transcribing the drum passage, starting by focusing on the tempo. I'm listening carefully and tapping along to discern the BPM. I've confirmed a 7/8 meter, with the kick drum on beat 1 and snare on beat 4, creating a 3+2+2 grouping. The eighth note pulse feels right. My current BPM is roughly 137 based on the eighth note.\n\n\n**Analyzing the Beat**\n\nI'm now grappling with how to express the tempo. I've calculated the eighth-note BPM as 137, which feels accurate. Translating that to a quarter-note BPM (68.5) feels slow, though. I'm considering whether the prompt means the perceived tempo if it *felt* like a quarter-note pulse, which is complex due to the 7/8 meter. I'm leaning toward reporting the eighth-note pulse, even if that isn't conventional.\n\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:26:53.839879+00:00",
+ "error": null
+}

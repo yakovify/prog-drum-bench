@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170199-p367cd6VOfOX9HatySHm",
+  "created": 1795170199,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 877,
+   "completion_tokens": 3012,
+   "total_tokens": 3889,
+   "cost": 0.047811,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 418,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.047811,
+    "upstream_inference_prompt_cost": 0.002631,
+    "upstream_inference_completions_cost": 0.04518
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1849,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.047811,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 28.149
+   }
+  ],
+  "latency_s": 28.149,
+  "reasoning": "**Analyzing Audio Rhythm**\n\nI'm currently listening to the audio clip, aiming to pinpoint its tempo and meter. My initial taps suggest a rhythmic pattern starting with a kick and cymbal at 0.0 seconds, followed by a hi-hat at 0.250, a snare and hi-hat at 0.500, and another hi-hat at 0.750, possibly leading into a kick and hi-hat at 1.000.\n\n**Refining Beat Counts**\n\nI'm recalibrating my beat estimations. The initial assessment of four beats per cycle seems off; I'm now hearing eight distinct rhythmic events per perceived \"boom-ts-ka-ts\" cycle, which suggests a much faster tempo than initially calculated. I'm meticulously re-listening to confirm the exact placement of each element.\n\n**Confirming BPM Rate**\n\nI've confirmed the audio is precisely 100 BPM, structured in 4/4 time. This means four bars span 9.6 seconds, with the second crash landing exactly at this point. The subsequent bars also align perfectly, culminating in a final crash at 14.4 seconds.\n\n**Validating Drum Patterns**\n\nI've completed a bar-by-bar analysis of the entire clip, confirming the consistent 4/4 rock beat at 100 BPM. No deviations or fills were detected; the pattern remains steady throughout, with eighth notes on the hi-hat, kick on beats 1 and 3, and snare on beats 2 and 4.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:23:19.640475+00:00",
+ "error": null
+}

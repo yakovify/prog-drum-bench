@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170184-0wqyhsIViFo5Fy7KrRZZ",
+  "created": 1795170184,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 3326,
+   "total_tokens": 4263,
+   "cost": 0.052701,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.052701,
+    "upstream_inference_prompt_cost": 0.002811,
+    "upstream_inference_completions_cost": 0.04989
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1516,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.052701,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 29.617
+   }
+  ],
+  "latency_s": 29.617,
+  "reasoning": "**Analyzing Drum Beat**\n\nI'm currently focusing on dissecting the audio, specifically identifying the core drum beat. My recent efforts have been dedicated to pinpointing the meter and tempo, and I'm observing a 16.5-second duration with crash cymbals at the beginning and around the 8-second mark.\n\n**Confirming Beat Pattern**\n\nI'm actively refining my analysis of the drum beat. My focus is now on precisely counting the bars and snare hits leading up to the second crash cymbal, questioning the initial 4/4 assumption. I'm exploring potential 7/8 or 5/8 meters based on the rhythmic interplay.\n\n**Validating Tempo and Meter**\n\nI've confirmed 116 BPM aligns perfectly, placing the second crash at 8.276 seconds within an 8-bar, 4/4 structure. My initial skepticism about 4/4 is being re-evaluated as I analyze the steady snare and kick pattern.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p05_78_223/isolated_drums.wav",
+ "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:23:04.634640+00:00",
+ "error": null
+}

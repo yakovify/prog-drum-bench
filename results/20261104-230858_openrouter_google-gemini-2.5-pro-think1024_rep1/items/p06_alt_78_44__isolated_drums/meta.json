@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826818-YeLlmNu8NCxUDCX2gcC4",
+  "created": 1793826818,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1073,
+   "completion_tokens": 3120,
+   "total_tokens": 4193,
+   "cost": 0.03254125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 649,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03254125,
+    "upstream_inference_prompt_cost": 0.00134125,
+    "upstream_inference_completions_cost": 0.0312
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1368,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03254125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 24.788
+   }
+  ],
+  "latency_s": 24.788,
+  "reasoning": "**Begin Transcribing Rhythms**\n\nI've started with the initial listen, getting the overall feel for the passage. Now I'm working to nail down the tempo. I'm tapping along to the quarter note pulse and will use a metronome to determine the beats per minute. I'm focusing on accuracy, so I can start to transcribe the passage!\n\n\n**Analyzing the Pulse**\n\nI'm working on the tempo, as requested. Counting the eighth notes doesn't immediately give a clear quarter note pulse due to the odd meter. It feels like the passage is based on a 7/8 rhythm, which is challenging. The snare is on backbeats. After tapping along, I will determine an appropriate time signature and estimate BPM, even if it is an approximate value.\n\n\n**Calculating the Tempo**\n\nI've determined the time signature is 7/8. I've calculated an eighth note duration of approximately 0.2918 seconds. From that, I calculated the eighth note BPM to be around 205. Now I'm refining the quarter note BPM, to be around 102.5, through a more precise measurement and calculation. The metronome confirms this as a suitable tempo for the passage.\n\n\n**Defining the Time**\n\nNow, I'm analyzing the audio. I've determined that the time signature is 7/8. My calculations put the tempo at approximately 103 BPM for the quarter note pulse. I'm focusing on the kick pattern now, it's more complex than initially thought, but I'm confident I can define the complete pattern!\n\n\n**Defining the Plan**\n\nNow I'm focusing on organizing the transcription process. I'll listen, tap, and analyze to determine the tempo, meter, and structure. My plan includes identifying each drum event by instrument and time, then outputting a JSON object with `tempo_bpm`, `bars`, and `events`. I'll start with the tempo in quarter notes.\n\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p06_alt_78_44/isolated_drums.wav",
+ "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:13:38.282435+00:00",
+ "error": null
+}

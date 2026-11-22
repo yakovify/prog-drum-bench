@@ -1,0 +1,8 @@
+{
+ "parse_ok": false,
+ "errors": [
+  "JSONDecodeError: Expecting ',' delimiter: line 1 column 1522 (char 1521)"
+ ],
+ "warnings": [],
+ "dropped_events": 0
+}

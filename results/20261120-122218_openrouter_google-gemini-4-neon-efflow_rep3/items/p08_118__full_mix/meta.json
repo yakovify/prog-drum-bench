@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170667-id861uj7qeg2rM1NOaKk",
+  "created": 1795170667,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 988,
+   "completion_tokens": 3584,
+   "total_tokens": 4572,
+   "cost": 0.056724,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 527,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.056724,
+    "upstream_inference_prompt_cost": 0.002964,
+    "upstream_inference_completions_cost": 0.05376
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1393,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.056724,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 33.338
+   }
+  ],
+  "latency_s": 33.338,
+  "reasoning": "**Analyzing Audio Details**\n\nI'm currently breaking down this 20-second audio clip, paying close attention to its rhythmic and metric characteristics. My focus is on discerning the tempo and meter by analyzing the drum events, starting with the initial crash/cymbal and kick pattern.\n\n**Refining Tempo Estimates**\n\nI'm honing in on the tempo, now exploring the slight variations between 116, 117, and 118 BPM. My analysis of the snare and kick drum placements confirms a consistent 4/4 meter within each chord progression.\n\n**Confirming Tempo Accuracy**\n\nI've further refined the tempo to a precise 117 BPM, finding it aligns perfectly with the timing of the major hits at 16.41s and 18.46s. This confirms the structure spans ten bars, with the final bar featuring only the downbeat.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:31:07.032276+00:00",
+ "error": null
+}

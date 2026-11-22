@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170285-LTjJIM5F25ObCEIE2Zne",
+  "created": 1795170285,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 893,
+   "completion_tokens": 3174,
+   "total_tokens": 4067,
+   "cost": 0.050289,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 434,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.050289,
+    "upstream_inference_prompt_cost": 0.002679,
+    "upstream_inference_completions_cost": 0.04761
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1336,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.050289,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 26.985
+   }
+  ],
+  "latency_s": 26.985,
+  "reasoning": "**Listening to Audio Clip**\n\nI'm currently analyzing a ~16-second rock/synth-pop track, focusing on its tempo and time signature. The repeating synth and bass progression is my primary focus right now, with the first bar spanning approximately 1.8 seconds.\n\n**Confirming Time Signature**\n\nI've confirmed the track is in 4/4. My BPM calculation is solid at approximately 130, derived from consistent 1.85-second bar lengths. The drum pattern is now the focus, specifically the placement of the crash cymbal.\n\n**Detailing Drum Pattern**\n\nI've confirmed the hi-hats are playing steady eighth notes. My analysis now focuses on the kick and snare. It appears the kick hits on beats 1, 2.5, and 3, with the snare on 2 and 4, consistently across the bars examined so far.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p03_58/full_mix.wav",
+ "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:24:45.752100+00:00",
+ "error": null
+}

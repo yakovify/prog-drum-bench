@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170498-U0MgLzY6pogTsbvvkgDC",
+  "created": 1795170498,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 4651,
+   "total_tokens": 5618,
+   "cost": 0.072666,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.072666,
+    "upstream_inference_prompt_cost": 0.002901,
+    "upstream_inference_completions_cost": 0.069765
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2684,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.072666,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 43.212
+   }
+  ],
+  "latency_s": 43.212,
+  "reasoning": "**Analyzing Audio Clip**\n\nI'm currently dissecting an audio clip, approximately 18-19 seconds in duration. My focus is on its rhythmic and structural elements, specifically tempo, meter, bar divisions, and drum patterns. I've noted four distinct chord changes so far, starting with an E chord.\n\n**Investigating Chord Changes**\n\nI'm meticulously tracking chord progressions, currently identifying a pattern where each chord spans roughly 4.5 seconds. My current hypothesis leans towards a 9/8 meter, suggesting a tempo around 120 BPM, based on the observed pulse and snare hits.\n\n**Refining Rhythmic Structure**\n\nI've now pinpointed the exact start of each beat, confirming a 120 BPM tempo. The initial chord progression, E-E-G-G-A-A-D-D, repeats within the 18-second clip, suggesting a consistent 9/8 meter with bars lasting 2.25 seconds.\n\n**Confirming Drum Pattern**\n\nI've definitively confirmed the drum pattern within each bar, discovering a consistent grouping of [2, 2, 2, 3] beats. This translates to a 9/8 meter, with specific placements of kick, snare, and hihat clearly identified for each beat subdivision.\n\n**Detailing Drum Hits**\n\nI've refined my analysis to pinpoint individual drum hits within each bar. The specific timing and type of kick, snare, hihat, and even crash cymbal occurrences are now logged, confirming the previously identified 9/8 meter and 120 BPM tempo.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p09_1516/full_mix.wav",
+ "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:28:18.481299+00:00",
+ "error": null
+}

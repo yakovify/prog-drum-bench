@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-905",
+  "created": 1794691460,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 952,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens": 1031,
+   "total_tokens": 1983
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 27.238
+   }
+  ],
+  "latency_s": 27.238,
+  "reasoning": "The user wants me to transcribe a short drum passage from an audio clip.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: The tempo in quarter-note beats per minute.\n2. `bars`: The bar structure (start time, time signature, grouping).\n3. `events`: A list of drum hits (time, instrument).\n\nI will analyze the audio to determine these parameters.\n\n**Audio Analysis:**\nThe audio is a drum loop.\n\n**1. Tempo (BPM):**\nI need to count the beats. The rhythm seems to be a steady groove.\nLet's identify the pulse. It sounds like a moderate tempo.\nCounting the beats in a measure:\nThe pattern seems to be 7 beats per measure.\nIf I assume a common tempo for this style, I'll try to calculate it based on the duration of the loop.\n\nLet's look at the rhythm structure. It's a 7/8 feel.\nThe main kick pattern is: 1, 2, 3, 4, 5, 6, 7.\nThe hi-hats are steady eighth notes.\n\nLet's estimate the duration of one measure.\nIf I assume a tempo of around 130-140 BPM, 7/8 would be roughly 1.5 seconds per measure.\n\nLet's try to pinpoint the tempo more accurately.\nThe groove feels relatively fast.\n\n*Self-Correction/Refinement:* I will use the provided audio to measure the duration of a full measure (7 beats).\n\n**2. Bars (Time Signature and Grouping):**\nThe meter is clearly 7/8.\nThe grouping seems to be 3+2+2.\n\n**3. Events (Drum Hits):**\nI need to transcribe all hits: kick, snare, hihat, cymbal.\n\n*Execution of transcription based on listening to the audio.*\n\n*Initial assessment of the audio:*\nThe tempo is around 137 BPM.\nThe time signature is 7/8.\nThe grouping is 3+2+2.\n\n*Transcribing events:*\nI will list the events with millisecond precision.\n\n(Self-Correction: I must ensure the JSON structure is exact and contains only the required data.)"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:23:53.313645+00:00",
+ "error": null
+}

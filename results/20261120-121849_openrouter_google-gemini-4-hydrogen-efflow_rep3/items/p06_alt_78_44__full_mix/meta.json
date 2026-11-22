@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170140-jBfpUWv7LnI9a8ZY8pch",
+  "created": 1795170140,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 994,
+   "completion_tokens": 3159,
+   "total_tokens": 4153,
+   "cost": 0.0251835,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 533,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0251835,
+    "upstream_inference_prompt_cost": 0.001491,
+    "upstream_inference_completions_cost": 0.0236925
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1081,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0251835,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 21.529
+   }
+  ],
+  "latency_s": 21.529,
+  "reasoning": "**Analyzing the Audio**\n\nI'm currently dissecting a 20-second audio segment. My focus is on its rhythmic and harmonic elements, specifically noting the initial kick, crash cymbal, and synth chord, which appears to be E minor. I'm now proceeding to count the beats.\n\n**Refining Tempo and Meter**\n\nI've confirmed the tempo at a brisk 120 BPM and established a clear 4/4 meter. This allows me to precisely delineate each bar and the bar changes. My next step is to meticulously transcribe the drum pattern, paying close attention to every hi-hat hit within each bar.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:22:20.681890+00:00",
+ "error": null
+}

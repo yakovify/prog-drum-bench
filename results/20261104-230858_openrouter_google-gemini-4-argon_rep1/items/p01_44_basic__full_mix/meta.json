@@ -1,0 +1,65 @@
+{
+ "model_id": "google/gemini-4-argon",
+ "model_version": "google/gemini-4-argon",
+ "request": {
+  "model": "google/gemini-4-argon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826570-SsbJEc0DeKBYtw6zzrhl",
+  "created": 1793826570,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 917,
+   "completion_tokens": 1986,
+   "total_tokens": 2903,
+   "cost": 0.021694,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.021694,
+    "upstream_inference_prompt_cost": 0.001834,
+    "upstream_inference_completions_cost": 0.01986
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.021694,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 27.213
+   }
+  ],
+  "latency_s": 27.213,
+  "reasoning": null
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:09:30.215843+00:00",
+ "error": null
+}

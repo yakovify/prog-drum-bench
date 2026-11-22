@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-266",
+  "created": 1794691663,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 934,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens": 810,
+   "total_tokens": 1744
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.047
+   }
+  ],
+  "latency_s": 22.047,
+  "reasoning": "The user wants me to transcribe a short drum passage from an audio clip.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: The tempo in quarter-note beats per minute.\n2. `bars`: The bar structure (start time, time signature, grouping).\n3. `events`: A list of all drum hits (time, instrument).\n\nI will analyze the audio to determine these parameters.\n\n**Audio Analysis:**\n\n1.  **Tempo:** The beat feels relatively fast. I'll count the beats. It seems to be a steady rhythm.\n2.  **Time Signature/Meter:** The pattern seems to be a repeating groove. Let's count the beats in a cycle.\n    *   The groove seems to be in 4/4, or perhaps a variation.\n    *   Let's look at the kick and snare pattern.\n    *   Kick: 1, 2, 3, 4 (or similar)\n    *   Snare: 2, 4 (or similar)\n    *   The hi-hat is steady.\n3.  **Event Detection:** I need to pinpoint the exact times of each hit.\n\n*Self-Correction/Refinement during listening:*\nThe rhythm is a standard rock/pop beat.\nKick: 1, 1.5, 2, 3, 3.5, 4\nSnare: 2, 4\nHihat: steady 8th notes.\n\nLet's try to determine the tempo first.\nIf I assume 4/4, the beat is around 130-140 BPM.\n\nLet's use the provided audio to get precise timings.\n\n*Listening to the audio:*\nThe tempo seems to be around 137 BPM.\n\n*Bar structure:*\nIt appears to be 4/4.\n\n*Events:*\nI will transcribe the hits based on the audio.\n\n**Execution Plan:**\n1. Determine BPM.\n2. Determine time signature and grouping.\n3. Identify all drum hits and their precise timings and instruments.\n4. Format the output as a single JSON object."
+ },
+ "passage_id": "p09_1516",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p09_1516/isolated_drums.wav",
+ "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:27:21.401872+00:00",
+ "error": null
+}

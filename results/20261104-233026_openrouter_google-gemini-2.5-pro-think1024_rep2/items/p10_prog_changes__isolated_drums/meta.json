@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793830411-LbVo2aWWWpSnx8nRjHJX",
+  "created": 1793830411,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1023,
+   "completion_tokens": 3283,
+   "total_tokens": 4306,
+   "cost": 0.03410875,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 599,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03410875,
+    "upstream_inference_prompt_cost": 0.00127875,
+    "upstream_inference_completions_cost": 0.03283
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1429,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03410875,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 23.226
+   }
+  ],
+  "latency_s": 23.226,
+  "reasoning": "**Initiating Transcription Project**\n\nI'm starting a new project. My immediate goal is to analyze a drum audio clip and create a detailed transcription in JSON. I'll need to extract the tempo in BPM and define the bar structure, including start times, time signatures, and pulse groupings within each bar. I'm focusing on structuring the JSON output correctly.\n\n\n**Calculating Tempo and Meter**\n\nI've determined the audio clip's tempo and meter. Initial tapping indicated a fast tempo, which was confirmed by analyzing hi-hat patterns. I quickly realized it wasn't a standard 4/4. After careful listening, the main groove led to the conclusion of a 7/8 time signature. The pulse grouping is [3, 2, 2]. I've pinpointed a clear downbeat at 0.0s and another at approximately 1.53s, confirming the bar duration. Now I need to calculate the tempo.\n\n\n**Calculating Drum Events**\n\nI'm now diving into transcribing the individual drum hits. I'm focusing on pinpointing the exact time of each hit, referencing the eighth-note grid I've established. My aim is to be meticulously accurate with the timing of each drum event for an exhaustive JSON output.\n\n\n**Defining JSON Keys**\n\nI am now focusing on the JSON structure. I'll need `tempo_bpm`, `bars`, and `events` keys. My latest thoughts involve precisely capturing the tempo and bar structure, before moving on to individual drum hits. The `bars` key requires a nested structure for start times, time signatures, and pulse groupings.\n\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p10_prog_changes/isolated_drums.wav",
+ "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:13:31.460397+00:00",
+ "error": null
+}

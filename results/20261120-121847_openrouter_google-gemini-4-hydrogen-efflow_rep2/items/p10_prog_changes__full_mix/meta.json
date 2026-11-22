@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170321-KOazxgGkKkkY4C0o6u28",
+  "created": 1795170321,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 947,
+   "completion_tokens": 3304,
+   "total_tokens": 4251,
+   "cost": 0.0262005,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0262005,
+    "upstream_inference_prompt_cost": 0.0014205,
+    "upstream_inference_completions_cost": 0.02478
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1422,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0262005,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.972
+   }
+  ],
+  "latency_s": 22.972,
+  "reasoning": "**Analyzing Groove Tempo**\n\nI'm currently zeroing in on the precise tempo of this ~19-second rock/pop-rock track. My focus is on the steady drum and bass rhythm, which I've started counting from the beginning of Bar 1 at 0.0 seconds.\n\n**Confirming Tempo and Time**\n\nI've confirmed the track is at a steady 120 BPM in 4/4 time. The initial count from bar one at 0.0 seconds holds true, with each bar lasting exactly 2.0 seconds. I'm now meticulously transcribing the drum pattern.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:25:21.579226+00:00",
+ "error": null
+}

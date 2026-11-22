@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170669-6HvEfUHIj5IuWRD6h7Bq",
+  "created": 1795170669,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 988,
+   "completion_tokens": 4393,
+   "total_tokens": 5381,
+   "cost": 0.068859,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 527,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.068859,
+    "upstream_inference_prompt_cost": 0.002964,
+    "upstream_inference_completions_cost": 0.065895
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2283,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.068859,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 37.184
+   }
+  ],
+  "latency_s": 37.184,
+  "reasoning": "**Analyzing Audio Now**\n\nI'm currently focused on dissecting the provided audio, aiming to accurately capture the drum passage. My immediate steps involve identifying the tempo and meter, crucial for the subsequent JSON transcription.\n\n**Refining Beat Estimation**\n\nI'm zeroing in on the precise tempo by analyzing chord durations. The observed ~4.2-second intervals between chord changes, when factoring in potential 2-bar phrases in 4/4, suggest a BPM around 114. I am now cross-referencing this with the drum hits to confirm.\n\n**Confirming Tempo Range**\n\nI've meticulously tapped along to the snare, observing a consistent 0.52-second interval between hits, strongly suggesting 114 BPM. This aligns perfectly with the calculated 4.21 seconds for 8 beats and the overall track duration. I'm now cross-validating this against 113 and 115 BPM to ensure absolute precision.\n\n**Validating Tempo Now**\n\nMy calculations confirm 114 BPM, precisely matching the final crash and audio endpoint. I am now meticulously transcribing the drum pattern bar by bar, focusing on identifying the kick, snare, and hi-hat placements within each beat.\n\n**Transcribing Drum Pattern**\n\nI've confirmed 114 BPM and am now meticulously transcribing the drum pattern bar by bar. My current focus is identifying kick, snare, and hi-hat placements, paying close attention to crash cymbals on beat 1 of chord changes and discerning fills, like the sixteenth-note tom fill in bar 8.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:31:08.813133+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793832242-023wTamc9PX4gTOQx7cx",
+  "created": 1793832242,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 891,
+   "completion_tokens": 5271,
+   "total_tokens": 6162,
+   "cost": 0.065034,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 468,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.065034,
+    "upstream_inference_prompt_cost": 0.001782,
+    "upstream_inference_completions_cost": 0.063252
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2956,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.065034,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 44.489
+   }
+  ],
+  "latency_s": 44.489,
+  "reasoning": "**Analyzing Drum Beat**\n\nI'm currently working on transcribing the drum track from the audio. My focus is on extracting the tempo, bar structure (including time signatures and groupings), and individual drum events with their timestamps and instrument identification. I'm also noting the presence of synth and bass elements.\n\n**Confirming Tempo**\n\nI've locked in the tempo at 140 bpm based on initial event timings. I'm now verifying the beat and bar structure, specifically looking at the 4/4 time signature and identifying the start of each bar to confirm the rhythmic pulse.\n\n**Updating Beat Structure**\n\nI've identified a repeating 8-beat pattern for the chords, which seems to span two 4/4 bars. I'm now analyzing the drum events within these 8-beat segments to pinpoint how they align with the chord changes and refine the overall bar structure.\n\n**Refining Drum Patterns**\n\nI've noticed subtle variations in the kick and cymbal placements that indicate a more complex pattern than initially assumed within the established 4/4 time. I'm now focusing on precisely mapping these unique occurrences to better define the overarching rhythmic structure and its variations.\n\n**Identifying Accents**\n\nI'm continuing to refine my understanding of the drum beat. The initial 8-beat pattern seems solid, but I'm now noting specific accents, particularly a kick and cymbal combination occurring at regular intervals, which suggests a deliberate rhythmic emphasis within the 4/4 structure.\n\n**Confirming Time Signature**\n\nI've confirmed the time signature is indeed 4/4. My analysis now involves meticulously cataloging the exact timing of each drum hit, paying close attention to any deviations or fills that might occur within the consistent beat, ensuring an accurate representation of the groove.\n\n**Listening to Drum Events**\n\nI'm reviewing the specific timing of kick, snare, and hi-hat hits. The initial assumptions about their placement within the 4/4, 140 bpm framework don't quite match the actual audio, so I'm meticulously mapping each event to capture the nuanced rhythmic reality.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:44:02.694308+00:00",
+ "error": null
+}

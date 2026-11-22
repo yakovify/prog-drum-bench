@@ -1,0 +1,38 @@
+{
+ "model_id": "onset",
+ "model_version": "onset.v1",
+ "request": {
+  "params": {
+   "bands": {
+    "kick": [
+     30,
+     150
+    ],
+    "snare": [
+     150,
+     2500
+    ],
+    "hihat": [
+     6000,
+     11000
+    ]
+   },
+   "delta": {
+    "kick": 0.25,
+    "snare": 0.25,
+    "hihat": 0.2
+   },
+   "sr": 22050,
+   "hop": 128
+  }
+ },
+ "response_meta": {},
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T16:35:39.616614+00:00",
+ "error": null
+}

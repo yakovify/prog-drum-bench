@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-795",
+  "created": 1794691641,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 948,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens": 1128,
+   "total_tokens": 2076
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 33.113
+   }
+  ],
+  "latency_s": 33.113,
+  "reasoning": "The user wants me to transcribe a short drum passage from an audio clip.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: The tempo in quarter-note beats per minute.\n2. `bars`: The bar structure (start time, time signature, grouping).\n3. `events`: A list of drum hits (time, instrument).\n\nI will analyze the audio to determine these parameters.\n\n**Audio Analysis:**\n\n1.  **Tempo:** The beat feels relatively fast. I'll count the beats. It seems to be a steady rhythm.\n2.  **Time Signature/Meter:** The rhythm pattern suggests a specific meter.\n3.  **Events:** I need to pinpoint the exact timing of each drum hit.\n\n*Self-Correction/Refinement during listening:*\nThe rhythm is a driving, somewhat complex groove.\nLet's look at the kick pattern. It seems to be on the downbeats and offbeats.\nThe hi-hat is playing a steady eighth-note pattern.\n\n*Detailed timing analysis:*\n\n*   **Tempo estimation:** Counting the beats (assuming a standard 4/4 feel initially, then adjusting if needed). The pace seems around 130-140 BPM.\n*   **Meter analysis:** The pattern seems to be 7/8. Let's verify the grouping.\n    *   The groove feels like a triplet feel, perhaps 3+2+2.\n\n*Event transcription:*\n\n*   **Bar 1 (0.0s onwards):**\n    *   Kick: 0.0s\n    *   Hihat: Steady eighth notes.\n    *   Snare/Other: No obvious snare/tom hits in the initial pattern, just the kick and hihat.\n\n*Let's refine the tempo and meter based on the provided audio.*\n\nThe audio is a continuous loop of a groove.\n\n**Tempo Calculation:**\nI'll use the perceived pulse. If I assume 7/8, and the groove is fast, let's estimate the BPM.\nA typical 7/8 groove at this speed is around 130-140 BPM.\n\n**Bar Structure:**\nThe groove repeats every 7 eighth notes.\nTime signature: 7/8.\nGrouping: It feels like 3+2+2.\n\n**Event Transcription (Focusing on the first few bars):**\n\n*   0.0s: Kick\n*   0.125s: Hihat (eighth note)\n*   0.25s: Hihat\n*   0.375s: Hihat\n*   0.5s: Kick\n*   0.625s: Hihat\n*   0.75s: Hihat\n*   0.875s: Hihat\n*   1.0s: Kick\n*   ... and so on.\n\nI need to capture all audible drum hits.\n\nLet's assume the tempo is 137 BPM (a common tempo for this style).\nIn 7/8 at 137 BPM, the duration of a quarter note is 60 / 137 \u2248 0.438 seconds.\nAn eighth note is 0.219 seconds.\n\n*Re-evaluating the events based on the perceived rhythm:*\n\nThe kick pattern is: 1, 3.5, 5.5 (in eighth notes).\nThe hihat is constant eighth notes.\n\nLet's transcribe the events accurately.\n\n*   0.0s: Kick\n*   0.214s: Hihat\n*   0.428s: Hihat\n*   0.642s: Hihat\n*   0.856s: Hihat\n*   1.070s: Kick\n*   1.284s: Hihat\n*   1.498s: Hihat\n*   1.712s: Hihat\n*   1.926s: Hihat\n*   2.140s: Kick\n\nI will structure the JSON output now."
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:26:48.273714+00:00",
+ "error": null
+}

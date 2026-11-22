@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795169927-WEECwgWG2S2jY6ng25lb",
+  "created": 1795169927,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 917,
+   "completion_tokens": 2772,
+   "total_tokens": 3689,
+   "cost": 0.0221655,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0221655,
+    "upstream_inference_prompt_cost": 0.0013755,
+    "upstream_inference_completions_cost": 0.02079
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1237,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0221655,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 17.997
+   }
+  ],
+  "latency_s": 17.997,
+  "reasoning": "**Analyzing Rhythmic Elements**\n\nI'm currently immersed in dissecting this audio segment, meticulously focusing on its temporal characteristics. My initial steps involve identifying the tempo and meter, and I'm carefully observing the drum patterns, paying close attention to the precise timing of each event.\n\n**Confirming Meter and Tempo**\n\nI've confirmed a 4/4 meter and a tempo of 120 BPM. The initial analysis aligns with crash cymbal placements at 0.0s and 8.0s, and the overall clip duration fits neatly into 8 bars. I'm now fine-tuning the specific rhythmic figures within each bar.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:18:47.240284+00:00",
+ "error": null
+}

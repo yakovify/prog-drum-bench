@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793832231-ybVgS7ydaqHID9qmGw2X",
+  "created": 1793832231,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1067,
+   "completion_tokens": 4845,
+   "total_tokens": 5912,
+   "cost": 0.04978375,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 643,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04978375,
+    "upstream_inference_prompt_cost": 0.00133375,
+    "upstream_inference_completions_cost": 0.04845
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1554,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04978375,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 34.526
+   }
+  ],
+  "latency_s": 34.526,
+  "reasoning": "**Pinpointing The Tempo**\n\nI'm starting by zeroing in on the tempo. I'm tapping along to identify the quarter note pulse and will measure the BPM with a metronome. I will now determine the time signature to help identify a reliable time base. I am listening for the phrasing, kick drum, and snare to determine the meter. I'll need to figure out the note lengths, too.\n\n\n**Analyzing The Time**\n\nI've been working on determining the time signature. It feels like 7/8. I'm tapping out the eighth notes to confirm and trying to feel the quarter note pulse. The kick seems to be on 1, and the snare on 3, so I am going to see if the quarter is felt on 1 and 3, in a 7/8 time. I'll continue to refine the feel for the quarter note, so I can establish a reliable time base. I will now try to transcribe the drum hits to get a feel for this.\n\n\n**Confirming The Structure**\n\nNow I'm focusing on transcribing a drum passage. I'm confirming a 7/8 time signature. I've listened for the tempo, figuring out a BPM of 137 for the quarter note, or 274 for the eighth note. The meter's pattern is kick on 1, snare on 3, kick on 4, snare on 6, and a final kick on 7. Accents seem to group as 3 + 2 + 2. I hear a consistent pattern and have identified the start time and events.\n\n\n**Mapping The Details**\n\nI've been working on transcribing the drum passage, and have figured out the tempo and time signature. The eighth note BPM is around 274, and the quarter note BPM is 137, in 7/8 time with a 3+2+2 grouping. I've also calculated the bar structure, and it seems to repeat, with each bar lasting about 1.533 seconds. Now, I will identify the drum hits and their precise timestamps.\n\n\n**Defining The Events**\n\nI've determined the time signature is 7/8 with a 3+2+2 grouping, and the tempo is 137 BPM for the quarter note, or 274 for the eighth note. The bar structure is also clear; each 7/8 bar lasts about 1.533 seconds, and the pattern repeats until the fill. I'm now focusing on precisely transcribing the drum hits, using the eighth note duration to map the events and their timestamps to identify each drum instrument accurately.\n\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p08_118/isolated_drums.wav",
+ "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:43:51.474822+00:00",
+ "error": null
+}

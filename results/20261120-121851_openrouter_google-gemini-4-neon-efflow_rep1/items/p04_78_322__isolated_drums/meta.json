@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170110-84HzSmDeqHWMxRnLg55T",
+  "created": 1795170110,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 3712,
+   "total_tokens": 4649,
+   "cost": 0.058491,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.058491,
+    "upstream_inference_prompt_cost": 0.002811,
+    "upstream_inference_completions_cost": 0.05568
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1903,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.058491,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 32.371
+   }
+  ],
+  "latency_s": 32.371,
+  "reasoning": "**Analyzing Audio Data**\n\nI'm currently dissecting a 16-second drum loop, focusing on its rhythmic structure and tempo. My initial observation at 0.000 seconds reveals a crash cymbal and a kick drum, and I'm now meticulously counting subdivisions to pinpoint the beat.\n\n**Confirming Tempo and Meter**\n\nI've successfully confirmed the tempo at 128 BPM and the meter as 4/4. The initial observation of a crash at 7.5 seconds aligned perfectly with my calculation of 4 bars, solidifying the rhythmic framework.\n\n**Detailing Rhythmic Patterns**\n\nI'm now mapping the snare and kick drum placements within each 1.875-second bar. I've identified a core pattern with a snare on beats 2 and 4, and a kick on beats 1, 2.5, and 3.5, with slight variations in the third beat of the first bar.\n\n**Mapping Drum Hits**\n\nI'm now detailing the hi-hat patterns, observing its consistent presence on every eighth note. The kick and snare placements are also being meticulously logged, revealing minor variations from the established pattern in bars 3 and 5.\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p04_78_322/isolated_drums.wav",
+ "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:21:50.173714+00:00",
+ "error": null
+}

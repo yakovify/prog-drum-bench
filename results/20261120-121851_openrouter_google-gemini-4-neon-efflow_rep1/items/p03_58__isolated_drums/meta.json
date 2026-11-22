@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170046-GHnptx78bbBlRvf0er1f",
+  "created": 1795170046,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 893,
+   "completion_tokens": 4262,
+   "total_tokens": 5155,
+   "cost": 0.066609,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 434,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.066609,
+    "upstream_inference_prompt_cost": 0.002679,
+    "upstream_inference_completions_cost": 0.06393
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2453,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.066609,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 37.045
+   }
+  ],
+  "latency_s": 37.045,
+  "reasoning": "**Analyzing Drum Passage**\n\nI'm currently dissecting a 15.5-second audio clip, focusing on its drum sequence. My initial steps involve meticulously listening to the beat and tempo, noting the interplay of kick, snare, and crash cymbal at the outset. My next objective is to precisely count the beats to establish the tempo.\n\n**Measuring Beat Intervals**\n\nI've identified a cymbal crash at approximately 7.5 seconds, and by counting the beats between the initial kick/crash and this second one, I've determined the tempo. It appears to be 128 BPM, with the segment spanning 8 bars of 4/4 time.\n\n**Refining Kick Pattern**\n\nI'm now meticulously examining the kick drum's placement within each 4/4 bar. My analysis reveals a distinct pattern: kick on beats 1 and 3, snare on 2 and 4, with an additional kick on the \"and\" of beat 2, and another kick on beat 3.\n\n**Capturing Hi-Hat Details**\n\nI'm now logging the hi-hat pattern: steady eighth notes throughout, except for crash cymbals on beat one of bars one and five. I've also confirmed no fills or variations across the eight bars.\n\n**Verifying Beat Timings**\n\nI've computed the precise onset times for each instrument across the identified bars. My current focus is on confirming the consistency of the kick and hi-hat patterns within each 4/4 measure, cross-referencing the temporal data with the established 128 BPM tempo.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:20:46.244861+00:00",
+ "error": null
+}

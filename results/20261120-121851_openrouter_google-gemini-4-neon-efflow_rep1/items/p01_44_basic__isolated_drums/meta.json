@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795169931-v9oVrr17anjYuZjBLdSL",
+  "created": 1795169931,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 917,
+   "completion_tokens": 3189,
+   "total_tokens": 4106,
+   "cost": 0.050586,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.050586,
+    "upstream_inference_prompt_cost": 0.002751,
+    "upstream_inference_completions_cost": 0.047835
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1531,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.050586,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 30.078
+   }
+  ],
+  "latency_s": 30.079,
+  "reasoning": "**Listening to audio clip**\n\nI'm currently focusing on dissecting this audio sample, aiming to precisely identify its tempo and meter. My initial analysis has pinpointed a kick and crash cymbal at the very beginning. I'm now working to discern the rhythmic pattern that follows this opening.\n\n**Verifying the tempo**\n\nI've refined my beat detection, confirming a steady 120 BPM. My analysis now points to the kick drum landing precisely on beats 1 and 3, with the snare hitting on beats 2 and 4, establishing a clear 4/4 meter.\n\n**Confirming tempo and pattern**\n\nThe 120 BPM is precise; 8 bars equate exactly to 16 seconds. I've detailed each beat's percussive events, confirming the kick on 1 and 3, snare on 2 and 4, and a consistent hi-hat pattern. I'm now scrutinizing the beat 1 events in bars 1 and 5.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:18:51.247007+00:00",
+ "error": null
+}

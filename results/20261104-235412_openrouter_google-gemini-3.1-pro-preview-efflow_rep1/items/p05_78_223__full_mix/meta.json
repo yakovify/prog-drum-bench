@@ -1,0 +1,74 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793831158-ZJBdbzRY1YzOU0uyTAH1",
+  "created": 1793831158,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 881,
+   "completion_tokens": 3324,
+   "total_tokens": 4205,
+   "cost": 0.04165,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04165,
+    "upstream_inference_prompt_cost": 0.001762,
+    "upstream_inference_completions_cost": 0.039888
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2243,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04165,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": null,
+    "error_code": null,
+    "latency_s": 448.866
+   },
+   {
+    "attempt": 2,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 33.49
+   }
+  ],
+  "latency_s": 484.356,
+  "reasoning": "**Analyzing Audio Data**\n\nI'm currently immersed in dissecting the provided audio, aiming to precisely capture the drum transcription. My focus is on identifying tempo, bar structures, and individual drum events.\n\n**Confirming Time Signature**\n\nI've refined my analysis and confirmed a 7/4 time signature. The tempo is steady at 137 BPM, with chord changes occurring precisely every seven beats. I'm now meticulously detailing the drum hits within each bar.\n\n**Refining Cymbal Transcriptions**\n\nI'm meticulously re-listening to identify specific cymbal accents, distinguishing between those occurring with kicks and those that don't. This detailed approach is crucial for accurate bar mapping and the overall transcription.\n\n**Detailing Drum Hits**\n\nI'm now systematically listing each drum event by its precise timestamp. This detailed data capture is essential for solidifying the transcription of individual hits within the established rhythmic framework.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p05_78_223/full_mix.wav",
+ "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:18:27.188140+00:00",
+ "error": null
+}

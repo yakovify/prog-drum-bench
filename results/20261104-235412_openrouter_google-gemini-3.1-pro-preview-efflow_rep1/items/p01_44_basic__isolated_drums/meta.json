@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793829252-WsdeSPPp8DbXFMiR2ylC",
+  "created": 1793829252,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 861,
+   "completion_tokens": 4060,
+   "total_tokens": 4921,
+   "cost": 0.050442,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 438,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.050442,
+    "upstream_inference_prompt_cost": 0.001722,
+    "upstream_inference_completions_cost": 0.04872
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2198,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.050442,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 35.169
+   }
+  ],
+  "latency_s": 35.169,
+  "reasoning": "**Listening to Drums**\n\nI'm currently analyzing the provided audio to extract the drum passage. My focus is on identifying the tempo and then breaking down the musical structure into bars, noting time signatures and groupings. Finally, I'll meticulously log each drum hit with its precise timing and instrument.\n\n**Verifying the Beat**\n\nI've confirmed the simple 4/4 rhythm, establishing a solid 140 BPM. My analysis now meticulously logs each hit within the bar structure, aligning the hi-hat patterns with the kick and snare.\n\n**Documenting Drum Patterns**\n\nI've completed the detailed logging of drum hits, noting each strike within its bar and timestamp. The analysis confirms a consistent rhythmic structure throughout, with subtle variations in cymbal placement. This data is now fully compiled.\n\n**Revising Drum Data**\n\nI'm double-checking the transcribed drum events for accuracy against the audio. My focus now is on refining the precise timestamps and instrument assignments within each bar, especially for the cymbal placements.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:54:12.655344+00:00",
+ "error": null
+}

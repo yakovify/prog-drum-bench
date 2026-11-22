@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793829404-gDIlnXIM4HZx3ggak6yP",
+  "created": 1793829404,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1067,
+   "completion_tokens": 4318,
+   "total_tokens": 5385,
+   "cost": 0.04451375,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 643,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04451375,
+    "upstream_inference_prompt_cost": 0.00133375,
+    "upstream_inference_completions_cost": 0.04318
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1372,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04451375,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 140.908
+   }
+  ],
+  "latency_s": 140.908,
+  "reasoning": "**Analyzing the Audio**\n\nI'm working on transcribing a drum passage with bass and synth. My initial focus is determining the tempo by tapping along to find the BPM. Next, I need to analyze the time signature and bar structure by listening to the rhythmic patterns. This should give me a foundational understanding of the track's structure.\n\n\n**Pinpointing the Beats**\n\nI've determined the audio clip is likely in 7/8 time. I'm focusing on the rhythmic grouping (3+2+2) of the eighth notes, with the snare hitting on the 4th and 7th eighth notes. I'm tapping out the eighth notes and plan to derive the quarter note BPM. I am also identifying the placement of the kick drum, which appears on the first beat and occasionally other beats, and the consistent hi-hat eighth note pattern.\n\n\n**Calculating the Tempo**\n\nI've been analyzing the audio clip and I've tried multiple methods. Initially, I calculated the BPM by measuring the time of bars and snare hits, arriving at approximately 128 BPM. However, tapping along, I'm now leaning towards a 4/4 time signature, with the snare landing on the second beat and the \"and\" of the third beat. I'm going to continue to analyze, as the pulse is still elusive.\n\n\n**Determining the Time**\n\nMy analysis now confirms a 7/8 time signature with a 137 BPM tempo. I'm focusing on bar structure, calculating bar start times, and verifying the chord changes occur at regular intervals. I've also determined the rhythmic grouping (3+2+2) with the snare on beats 4 and 7. The consistent structure now helps me approach the transcription.\n\n\n**Determining the Meter**\n\nI've determined the audio clip is in 7/8 time at 137 BPM. My main method was counting bars and snare hits, and a metronome. I've focused on the rhythmic patterns and the feel of the track. The bar starts are roughly at 0.0s, ~1.53s, ~3.06s, ~4.6s. The drums now feel like they fall into a 3+2+2 grouping, with the snare landing on the first beat of the two groups. Next, I will begin to transcribe the drum events in detail.\n\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:56:44.455915+00:00",
+ "error": null
+}

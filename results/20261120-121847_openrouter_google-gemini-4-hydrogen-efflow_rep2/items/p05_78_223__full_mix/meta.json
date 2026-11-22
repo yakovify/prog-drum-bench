@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170104-GVBtIWiH6KbgdPwKBHGh",
+  "created": 1795170104,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 2968,
+   "total_tokens": 3905,
+   "cost": 0.0236655,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0236655,
+    "upstream_inference_prompt_cost": 0.0014055,
+    "upstream_inference_completions_cost": 0.02226
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1024,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0236655,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 19.398
+   }
+  ],
+  "latency_s": 19.398,
+  "reasoning": "**Listening to Audio**\n\nI'm currently focusing on dissecting the provided audio. My initial steps involve determining its tempo and meter, and I've begun by noting the presence of a kick and crash cymbal around the 0.000-second mark, with a potential hi-hat or snare appearing at 0.5 seconds.\n\n**Analyzing Harmonic Progression**\n\nI've refined my timing analysis, confirming a 150 BPM tempo and 4/4 meter. My current focus is mapping the chord changes precisely to the beat, noting distinct harmonic shifts that align with the established rhythmic structure.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p05_78_223/full_mix.wav",
+ "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:21:44.459255+00:00",
+ "error": null
+}

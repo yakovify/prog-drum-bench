@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170136-KRfCoHfdO8HXmMVANlIW",
+  "created": 1795170136,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 917,
+   "completion_tokens": 3561,
+   "total_tokens": 4478,
+   "cost": 0.056166,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.056166,
+    "upstream_inference_prompt_cost": 0.002751,
+    "upstream_inference_completions_cost": 0.053415
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1864,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.056166,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 34.161
+   }
+  ],
+  "latency_s": 34.161,
+  "reasoning": "**Analyzing Rhythmic Structure**\n\nI'm currently focusing on dissecting the rhythmic intricacies of the audio. My primary steps involve transcribing the sound and precisely identifying its tempo and meter. I've noted the initial beat at 0.0 seconds, marked by a crash cymbal and kick drum, followed by a recurring pattern of hi-hat, snare, kick, and hi-hat.\n\n**Refining Tempo and Meter**\n\nI've confirmed the initial crash at 0.0 seconds. My detailed beat counting suggests a tempo around 120 BPM in 4/4, with a quarter note lasting approximately 0.5 seconds. I'm now closely re-examining the snare and hi-hat timings to precisely validate this.\n\n**Validating Beat Placement**\n\nI'm recalibrating my perception of the snare timing. It appears my initial count was off; I'm now noticing approximately 8 snares within the first 5 seconds, suggesting a tempo closer to 240 BPM or a different subdivision. The second crash is also earlier than initially marked, around 7.6 seconds.\n\n**Confirming Rhythmic Framework**\n\nI've now solidified the tempo at 125 BPM within a 4/4 meter. My analysis indicates an approximate bar length of 1.92 seconds, aligning with my 8-bar and 4-bar segment timings. I am precisely mapping the kick and snare patterns, identifying a classic rock beat structure.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:22:16.188161+00:00",
+ "error": null
+}

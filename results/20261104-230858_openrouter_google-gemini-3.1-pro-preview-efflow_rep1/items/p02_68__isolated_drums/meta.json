@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826599-V9IG3ZiaOlOlme2tdIqM",
+  "created": 1793826599,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 821,
+   "completion_tokens": 3456,
+   "total_tokens": 4277,
+   "cost": 0.043114,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 398,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.043114,
+    "upstream_inference_prompt_cost": 0.001642,
+    "upstream_inference_completions_cost": 0.041472
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1526,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.043114,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 31.544
+   }
+  ],
+  "latency_s": 31.544,
+  "reasoning": "**Analyzing Rhythmic Structure**\n\nI'm currently dissecting the audio, focusing on identifying its underlying tempo and meter. My initial assessment points towards a common 4/4 rock beat, with kick drums on beats one and three, snares on two and four, and a steady eighth-note hi-hat pattern. I'm now fine-tuning this by meticulously measuring the time intervals between these percussive elements.\n\n**Confirming Beat Structure**\n\nI've precisely calculated the tempo at 137 BPM and confirmed the 4/4 meter. The timing of the kick, snare, and hi-hat patterns aligns perfectly with a standard rock beat, with the first bar commencing at 0.000 seconds and subsequent bars starting at intervals of approximately 1.752 seconds.\n\n**Detailing Drum Patterns**\n\nI've further refined the rhythmic analysis, meticulously timing each drum hit within the 4/4 framework. The data confirms a consistent pattern of kick on beats 1 and 3, snares on 2 and 4, and a ubiquitous eighth-note hi-hat subdivision, occasionally replaced by a cymbal on beat 1 of specific bars.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:09:59.073018+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170744-GNZtQMXFBTA7BU1khzsz",
+  "created": 1795170744,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 3771,
+   "total_tokens": 4738,
+   "cost": 0.059466,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.059466,
+    "upstream_inference_prompt_cost": 0.002901,
+    "upstream_inference_completions_cost": 0.056565
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1971,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.059466,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 36.159
+   }
+  ],
+  "latency_s": 36.159,
+  "reasoning": "**Analyzing Rhythmic Structure**\n\nI'm currently focused on meticulously transcribing the tempo, bar structure, and drum events from the audio. My initial step involves accurately determining the tempo and meter of the clip. I'm also commencing the process of identifying the chord changes and the overall bar structure.\n\n**Discovering Rhythmic Patterns**\n\nI've confirmed a consistent 105 BPM tempo, revealing each chord change aligns with exactly two 4/4 bars. The initial drum pattern, \"DUM - da - DUM - da - DUM - da - da - DUM\", precisely fits this eight-beat structure.\n\n**Refining Drum Patterns**\n\nI've precisely charted the drum hits within the initial bars. The bass and guitar provide a consistent rhythmic pulse, with kick drums landing on beats 1 and 3, and snares on beats 2 and 4. Hi-hats fill most of the off-beats.\n\n**Mapping Drum Fills**\n\nI'm now meticulously detailing the specific hi-hat placements and fills that occur between the primary kick and snare hits, observing their precise timing within each bar and noting variations in cymbal use.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p09_1516/full_mix.wav",
+ "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:32:24.180844+00:00",
+ "error": null
+}

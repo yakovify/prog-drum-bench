@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795169988-WHL3KwT7aYsXfVdfWKBR",
+  "created": 1795169988,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 877,
+   "completion_tokens": 3481,
+   "total_tokens": 4358,
+   "cost": 0.054846,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 418,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.054846,
+    "upstream_inference_prompt_cost": 0.002631,
+    "upstream_inference_completions_cost": 0.052215
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2215,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.054846,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 32.751
+   }
+  ],
+  "latency_s": 32.751,
+  "reasoning": "**Analyzing Rhythmic Patterns**\n\nI'm zeroing in on the pulse of this drum track, meticulously counting beats and identifying the underlying meter. The steady kick and cymbal at the outset, followed by the consistent hi-hat, are providing a clear rhythmic foundation for further dissection.\n\n**Confirming Tempo Calculation**\n\nI've been focusing on refining the tempo estimate. The interval between snare hits, correlating them to bars of 4/4 time, has led me to a precise BPM calculation of 102. This feels solid and aligns with the overall groove.\n\n**Validating Beat Structure**\n\nI've precisely measured the duration of six bars, confirming 14.118 seconds as the total length. This strongly validates the 102 BPM calculation, as each beat aligns perfectly with the detected drum hits, including the final hi-hat.\n\n**Confirming Rock Beat**\n\nI've listened meticulously and confirmed it's a straightforward 8th-note rock beat, with no unexpected syncopations or fills in the initial bars. The kick and crash at beat 1, and the hi-hat on the off-beats, are consistent.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:19:48.134078+00:00",
+ "error": null
+}

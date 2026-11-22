@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170342-chr6h5OkaO7CnM7R83Ef",
+  "created": 1795170342,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 3586,
+   "total_tokens": 4523,
+   "cost": 0.056601,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.056601,
+    "upstream_inference_prompt_cost": 0.002811,
+    "upstream_inference_completions_cost": 0.05379
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1639,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.056601,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 33.56
+   }
+  ],
+  "latency_s": 33.561,
+  "reasoning": "**Analyzing Audio Clip**\n\nI'm currently examining the audio clip, focusing on its duration and overall structure. Initial listening suggests it's around 17.5 seconds. I'm beginning to map out the bar structure, identifying the first bar as containing an E chord.\n\n**Confirming Rhythm and Tempo**\n\nMy analysis solidifies: the clip is indeed in 7/4 time at a brisk 120 BPM, with each of the five bars lasting precisely 3.5 seconds. The chord progressions are clearly defined, aligning perfectly with this structure.\n\n**Auditing Rhythmic Accents**\n\nI'm refining my understanding of the bar's internal pulse. While it's undeniably 7/4 at 120 BPM, the placement of snare and kick drums, alongside synth accents, suggests a dominant 4+3 grouping within each bar, though some subtle 2+2+3 elements might be present.\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p04_78_322/full_mix.wav",
+ "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:25:42.420633+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795169962-skHekBc83JoCwzs89e5c",
+  "created": 1795169962,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 961,
+   "completion_tokens": 2418,
+   "total_tokens": 3379,
+   "cost": 0.0195765,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0195765,
+    "upstream_inference_prompt_cost": 0.0014415,
+    "upstream_inference_completions_cost": 0.018135
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1048,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0195765,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 24.562
+   }
+  ],
+  "latency_s": 24.563,
+  "reasoning": "**Analyzing Audio Elements**\n\nI've started by carefully listening to the audio, which is roughly 14-15 seconds long. My focus is now on identifying the tempo, time signature, and drum hits. I'm focusing on feeling the beat, noting a crash cymbal and kick at the beginning, followed by potential hi-hat eighth notes. I'm starting to count.\n\n\n**Calculating the Tempo**\n\nI've determined a potential tempo of 107 BPM. I arrived at this number by analyzing the timing of a second crash cymbal which occurs after sixteen beats. I've rechecked the timings, landing on 107 BPM being the closest approximation to the pattern's duration.\n\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:19:22.728845+00:00",
+ "error": null
+}

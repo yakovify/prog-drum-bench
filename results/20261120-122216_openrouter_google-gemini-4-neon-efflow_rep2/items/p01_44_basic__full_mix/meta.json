@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170170-JfrYpzzBjvSvNy16TKcz",
+  "created": 1795170170,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 917,
+   "completion_tokens": 3082,
+   "total_tokens": 3999,
+   "cost": 0.048981,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.048981,
+    "upstream_inference_prompt_cost": 0.002751,
+    "upstream_inference_completions_cost": 0.04623
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1265,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.048981,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 29.256
+   }
+  ],
+  "latency_s": 29.256,
+  "reasoning": "**Listening and Transcribing**\n\nI'm currently immersed in the audio, meticulously identifying the tempo and meter. My focus is on isolating the drum passage and simultaneously noting the bass and synth accompaniment. I'm about to pinpoint the chord changes to begin the transcription process.\n\n**Confirming BPM and Meter**\n\nI've confirmed the tempo is 114 BPM with 4/4 time, observing consistent eighth notes on the hi-hat and a clear 8-bar structure ending around 16.8 seconds. The chord changes align precisely with this rhythmic framework.\n\n**Analyzing Drum Patterns**\n\nI'm meticulously re-examining the kick drum hits, focusing on deviations from the presumed beats 1 and 3. My current analysis indicates a recurring pattern of kicks on 1, 3, and the \"and\" of 3 within each bar, consistent across all analyzed bars.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:22:50.368973+00:00",
+ "error": null
+}

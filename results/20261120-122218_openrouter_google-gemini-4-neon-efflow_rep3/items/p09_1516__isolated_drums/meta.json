@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170700-QNXfovgA8E5lDIADcoAG",
+  "created": 1795170700,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 4773,
+   "total_tokens": 5740,
+   "cost": 0.074496,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.074496,
+    "upstream_inference_prompt_cost": 0.002901,
+    "upstream_inference_completions_cost": 0.071595
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2437,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.074496,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 43.787
+   }
+  ],
+  "latency_s": 43.787,
+  "reasoning": "**Analyzing Audio Input**\n\nI'm currently meticulously transcribing the audio, focusing on identifying its core rhythmic elements. My immediate goal is to establish the tempo and meter by carefully counting beats, starting from the initial kick and cymbal strike at 0.000 seconds.\n\n**Calculating Tempo and Meter**\n\nI've established a precise tempo of 134 BPM based on the bar lengths derived from the kick and snare placements. My next step is to verify these calculations against the full rhythmic structure of the track.\n\n**Verifying Bar Length**\n\nI'm scrutinizing the bar lengths, suspecting a deviation from a standard 4/4. My current analysis of snare counts before a crash at approximately 9 seconds indicates 10 snares, which suggests 5 bars, not the expected 4. I'm re-evaluating the timestamps to confirm this discrepancy and its implications for the overall meter.\n\n**Confirming Rhythmic Pattern**\n\nI've confirmed a consistent 8th-note hi-hat pattern throughout, aligning with a 4/4 meter and 134 BPM. My focus now shifts to analyzing the tom fill in bar 9, specifically determining whether it's comprised of 8th or 16th notes.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p09_1516/isolated_drums.wav",
+ "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:31:40.385714+00:00",
+ "error": null
+}

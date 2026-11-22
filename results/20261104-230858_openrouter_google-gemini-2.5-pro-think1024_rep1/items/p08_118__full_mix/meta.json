@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826967-xLzJjI53dX4tLdNOFQT3",
+  "created": 1793826967,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1067,
+   "completion_tokens": 4275,
+   "total_tokens": 5342,
+   "cost": 0.04408375,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 643,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04408375,
+    "upstream_inference_prompt_cost": 0.00133375,
+    "upstream_inference_completions_cost": 0.04275
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1728,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04408375,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 34.692
+   }
+  ],
+  "latency_s": 34.692,
+  "reasoning": "**Begin Transcription Process**\n\nOkay, I've started by listening to the audio to get the feel of the music. Now, I'm focusing on pinpointing the tempo. I'm tapping along to the quarter notes, which I'll measure and determine if there are any tempo fluctuations.\n\n\n**Analyzing the Beat Structure**\n\nI've got a plan to transcribe this drum passage. First, I'm listening to the audio to get a feel for it, and it includes drums, bass, and a synth. It seems to be a rock/pop beat at a pretty fast tempo. I'm tapping along with the eighth notes played by the hi-hats. I'm counting the beats, and the synth chords change every four beats. My initial BPM estimate, based on tapping the quarter note pulse, is around 170 BPM. This calculation lines up with the timing of the synth chord changes, which occur in multiples of 2 bars.\n\n\n**Confirming Tempo and Time**\n\nI've verified the tempo at 170 BPM through both tapping and analyzing synth chord changes. The time signature is definitely 4/4, with a classic backbeat feel. I'm focusing on the 2-bar drum pattern that seems consistent throughout. This will be the base for transcription.\n\n\n**Determining Rhythmic Structure**\n\nI've got the tempo locked in at 170 BPM in 4/4 time. I'm now focused on transcribing the drum hits. The repeating 2-bar pattern is consistent. I'm meticulously charting each drum event within the pattern, noting down the exact time of each instrument hit. I'm focusing on the first two bars to establish the core pattern, and then I can extrapolate from that.\n\n\n**Refining Rhythmic Details**\n\nI've meticulously charted the standard 2-bar drum pattern, noting down each hit with its corresponding time. I'm double-checking the timings for accuracy, particularly around the fills and variations, as the pattern repeats. So far I have found the fill at the end of bar 8 and checked bar 9. I am focusing on precision within the framework of the established beat.\n\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:16:07.890819+00:00",
+ "error": null
+}

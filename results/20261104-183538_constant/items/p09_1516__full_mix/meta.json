@@ -1,0 +1,18 @@
+{
+ "model_id": "constant",
+ "model_version": "constant.v1",
+ "request": {
+  "params": {
+   "bpm": 120.0
+  }
+ },
+ "response_meta": {},
+ "passage_id": "p09_1516",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p09_1516/full_mix.wav",
+ "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T16:35:38.807792+00:00",
+ "error": null
+}

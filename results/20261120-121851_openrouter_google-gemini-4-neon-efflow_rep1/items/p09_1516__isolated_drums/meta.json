@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170464-SL575jldH8mcUIsw60nu",
+  "created": 1795170464,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 3897,
+   "total_tokens": 4864,
+   "cost": 0.061356,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.061356,
+    "upstream_inference_prompt_cost": 0.002901,
+    "upstream_inference_completions_cost": 0.058455
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1975,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.061356,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 33.962
+   }
+  ],
+  "latency_s": 33.962,
+  "reasoning": "**Listening and Transcribing Audio**\n\nI'm starting by meticulously listening to the audio clip. My immediate focus is on transcribing the content accurately and identifying key rhythmic elements like tempo and meter, noting the initial kick and cymbal at 0.000s as beat one.\n\n**Refining the Tempo**\n\nI've confirmed the initial beat and am now rigorously verifying the tempo. It appears to be precisely 120 BPM, as the bar lengths consistently measure around 2 seconds, aligning with the detected crashes and fills.\n\n**Verifying Drum Patterns**\n\nI've confirmed the 120 BPM and 18-second duration for the first 9 bars. I'm now meticulously dissecting each bar, focusing on the exact placement of kick, snare, and hi-hat hits to precisely map the drum pattern.\n\n**Confirming Beat Structure**\n\nI've validated the standard rock beat across the initial bars. I'm now detailing the specific placement of kick, snare, and hi-hat, and am currently examining the nuanced 16th-note pattern within the fill in bar 8.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p09_1516/isolated_drums.wav",
+ "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:27:44.500116+00:00",
+ "error": null
+}

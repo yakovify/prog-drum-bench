@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793833343-Gf2Qn58O5jCGDZGI2DB2",
+  "created": 1793833343,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1023,
+   "completion_tokens": 5308,
+   "total_tokens": 6331,
+   "cost": 0.05435875,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 599,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.05435875,
+    "upstream_inference_prompt_cost": 0.00127875,
+    "upstream_inference_completions_cost": 0.05308
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1884,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.05435875,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 40.386
+   }
+  ],
+  "latency_s": 40.386,
+  "reasoning": "**Begin Transcribing Audio**\n\nI've started by familiarizing myself with the audio clip to understand its overall feel. Next, I'm focusing on pinpointing the tempo. I'm tapping along to the quarter note pulse to get a precise BPM reading, using a metronome.\n\n\n**Analyzing the Sonic Landscape**\n\nOkay, I've got a grasp of the basic instrumentation: drums, bass, and synth. The drum pattern is definitely driving, with a rock or punk feel. The meter seems a little unusual; I'm leaning toward something other than straight 4/4. I'm focusing on the snare hits to get a feel for the tempo, and the synth melody cycle is an odd length, I'm detecting every 7 eighth notes. I am now beginning to tap along and count the main pulse.\n\n\n**Defining the Tempo, Meter**\n\nI've determined the tempo to be approximately 137 BPM for the quarter note pulse, or 274 BPM for the eighth note pulse. The 7/8 meter is confirmed. The bass and drum patterns clearly align with this rhythmic structure, and the synth melody cycle also fits. I am now proceeding to transcribe drum events.\n\n\n**Defining Rhythmic Framework**\n\nI'm now confident with the tempo at 137 BPM (quarter note) and 274 BPM (eighth note), solidifying the 7/8 meter. I can pinpoint the bass and drum patterns aligning with the established rhythmic structure, and confirming the repeating 7/8 cycle of the synth melody. I am about to transcribe drum events.\n\n\n**Refining Beat Grouping**\n\nI've been meticulously transcribing the drum events. I'm focusing on the kick and snare placement within the 7/8 meter at 137 BPM. After multiple listens, the initial 3+2+2 grouping of the rhythm seemed right, but felt off, so I'm trying to fine-tune the kick and snare pattern. I'm double checking and triple checking, and I'm homing in on the correct placements. The kick is clearly on the one, and the snare accents are on beat four and six.\n\n\n**Refining Meter, Rhythm**\n\nI've been working through the drum track, which confirmed the tempo at 137 BPM and a 7/8 meter. Initially, I felt the 3+2+2 subdivision was right. On multiple listens, I now believe the kick falls on beat one, and the snare accents are most definitely on beats four and six, with other drums playing across the cycle. I am certain I have clarified the kick and snare pattern.\n\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T23:02:23.714868+00:00",
+ "error": null
+}

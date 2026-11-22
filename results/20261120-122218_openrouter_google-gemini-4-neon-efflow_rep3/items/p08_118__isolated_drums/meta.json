@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170609-kCNgAsEMUE0WCMoIhowj",
+  "created": 1795170609,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 988,
+   "completion_tokens": 6288,
+   "total_tokens": 7276,
+   "cost": 0.097284,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 527,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.097284,
+    "upstream_inference_prompt_cost": 0.002964,
+    "upstream_inference_completions_cost": 0.09432
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3436,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.097284,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 57.695
+   }
+  ],
+  "latency_s": 57.695,
+  "reasoning": "**Analyzing Audio Segment**\n\nI'm currently immersed in dissecting a roughly 20-second drum passage. My focus is on meticulously identifying the groove, tempo, time signature, and the precise timing of each drum hit. I've begun by noting the initial crash and kick at 0:00 and am now tapping along to establish the tempo and beat count.\n\n**Analyzing Drum Patterns**\n\nI'm currently focusing on discerning the time signature. Initial analysis suggested a potential 7/8 or 4/4, but I've identified eight distinct cycles within the 8.45-second segment containing two crashes. This points towards a faster tempo and I'm now investigating subdivisions within each cycle to confirm the meter.\n\n**Refining Tempo and Meter**\n\nMy analysis has pinpointed the tempo at approximately 114 BPM. I'm currently focusing on the precise subdivisions and snare placement within each cycle, cross-referencing with potential 4/4 and compound meters to confirm the underlying rhythmic structure.\n\n**Confirming Meter and Tempo**\n\nI've successfully isolated a repeating 1.05-second cycle. Analyzing the spacing between snare hits, I've identified a pattern of two eighth notes followed by three eighth notes, strongly suggesting a 5/8 time signature. This implies a tempo of approximately 142 BPM.\n\n**Verifying Rhythmic Structure**\n\nI've confirmed a 5/8 time signature with a tempo of 142 BPM. My latest findings meticulously map out the bar structure, including the final fill and subsequent crashes, aligning perfectly with the calculated 1.05-second cycle duration.\n\n**Confirming Beat Placement**\n\nI've validated the 142 BPM and 5/8 meter. My current focus is on precisely mapping the sixteenth-note placement of double kicks within bars 1-8, specifically whether they fall on beats 4 and 4.5, confirming the intricate rhythmic subdivisions.\n\n**Mapping Rhythmic Details**\n\nI've confirmed the 5/8 meter and 142 BPM. My current analysis scrutinizes the fill at bar 16, detailing the snare and tom sequence, noting a descending pattern across the bar's sixteenth notes. I'm now examining the subsequent bars for any further rhythmic variations.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p08_118/isolated_drums.wav",
+ "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:30:09.319782+00:00",
+ "error": null
+}

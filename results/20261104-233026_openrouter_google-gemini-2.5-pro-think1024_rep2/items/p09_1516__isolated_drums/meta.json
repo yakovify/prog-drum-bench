@@ -1,0 +1,74 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793830359-AswCW7oXaHfxVgxPVEsm",
+  "created": 1793830359,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1049,
+   "completion_tokens": 4729,
+   "total_tokens": 5778,
+   "cost": 0.04860125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 625,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04860125,
+    "upstream_inference_prompt_cost": 0.00131125,
+    "upstream_inference_completions_cost": 0.04729
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1511,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04860125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": null,
+    "error_code": null,
+    "latency_s": 812.462
+   },
+   {
+    "attempt": 2,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 31.43
+   }
+  ],
+  "latency_s": 845.893,
+  "reasoning": "**Analyzing the Passage**\n\nI'm currently focused on transcribing a drum passage. I've started by listening to the audio to grasp the groove, tempo, and meter. Next, I plan to determine the tempo in beats per minute (BPM) by using a metronome.\n\n\n**Calculating the Tempo**\n\nI've determined the time signature is 7/8. I'm focusing on calculating the BPM by tapping eighth notes, since the user wants the tempo represented in quarter-note BPM even in a compound meter. The feel is a rock/pop groove with a strong 3+2+2 beat structure. I'm using the eighth note pulse for an accurate BPM calculation.\n\n\n**Defining the Time Signature**\n\nNow, I've confirmed a steady 7/8 time signature with a 3+2+2 feel. I'm focusing on dissecting the initial bar and its drum events, meticulously noting their precise timings in relation to the calculated 137 BPM. This will include kick, snare, hi-hat, and any accents, aiming for accuracy and clarity.\n\n\n**Defining the Beats**\n\nI've now fully transcribed the drum events across nine bars. I've focused on precisely timing each hit in relation to the calculated BPM, identifying kicks, snares, hi-hats, and cymbal strikes. I've also noted that some bars are the same as each other, and some change. I'm ready to move toward formatting the data.\n\n\n**Finalizing the Transcription**\n\nNow, I'm formatting the output into a JSON object. I've included the tempo (137 BPM), bar structure (7/8 with a 3+2+2 feel), and the transcribed drum events with their precise timings. The structure includes kick, snare, hi-hat, and cymbal strikes in each bar, focusing on accuracy and clarity. I've noted any variances in the bars throughout the passage. I have finished the transcription and output.\n\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p09_1516/isolated_drums.wav",
+ "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:59:05.415016+00:00",
+ "error": null
+}

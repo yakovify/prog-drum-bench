@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170376-HlFq6YTEYw7inDhGCdYr",
+  "created": 1795170376,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 3590,
+   "total_tokens": 4527,
+   "cost": 0.056661,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.056661,
+    "upstream_inference_prompt_cost": 0.002811,
+    "upstream_inference_completions_cost": 0.05385
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1784,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.056661,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 35.214
+   }
+  ],
+  "latency_s": 35.214,
+  "reasoning": "**Analyzing Audio Details**\n\nI'm currently dissecting a 16.5-second drum recording, focusing on its rhythmic foundation. My immediate task is to accurately determine the tempo and meter by carefully counting the beats within the passage.\n\n**Finding Tempo Precisely**\n\nI've been meticulously analyzing the drum track, confirming the snare hits and their periodicity. My latest focus is on the precise timing of the crash cymbal to solidify the tempo and bar count. I've identified a consistent 1.04-second cycle between snare hits, strongly suggesting a tempo around 115 BPM. This aligns with the crash's reappearance, indicating roughly 8 bars. My next step is to confirm this against the total clip length.\n\n**Confirming Tempo Precisely**\n\nI've double-checked the tempo calculation and confirmed that 115 BPM yields 32 beats aligning almost exactly with the 16.696s recording duration. My analysis of the kick and snare pattern within a bar also strongly supports a 4/4 meter, with kick on beats 1, the 'and' of 2, and 3.\n\n**Defining Rhythmic Patterns**\n\nI've meticulously detailed the kick, snare, and hi-hat placements, noting the distinct crash cymbal occurrences at the start of bars 1 and 5. My current focus is generating the precise millisecond timings for all eight bars, confirming the 115 BPM tempo and 4/4 meter.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p05_78_223/isolated_drums.wav",
+ "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:26:16.002058+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793828625-TXW8N6B4z35Ul70xf83Z",
+  "created": 1793828625,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 953,
+   "completion_tokens": 3439,
+   "total_tokens": 4392,
+   "cost": 0.03558125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 529,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03558125,
+    "upstream_inference_prompt_cost": 0.00119125,
+    "upstream_inference_completions_cost": 0.03439
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2203,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03558125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 28.443
+   }
+  ],
+  "latency_s": 28.443,
+  "reasoning": "**Determining Tempo & Rhythm**\n\nI'm currently focused on transcribing a short drum passage. My first step is determining the tempo by tapping along with the quarter note pulse, aiming to get the beats per minute. The hi-hat appears to be playing eighth notes, so I'm listening carefully and counting to determine the rhythm.\n\n\n**Analyzing Meter & Structure**\n\nI've revised my approach to meter identification, moving from simple counting to analyzing accent patterns. It seems I misjudged it before. I've switched to a 7/8 time signature. It appears that the kick drum is on beat 1, and the snare hits on the 'and' of 2 and on beat 4, with hi-hats in continuous eighth notes. The bar structure feels like a 3+2+2 grouping. I've also begun to calculate the tempo in quarter notes based on measuring bar durations.\n\n\n**Confirming Tempo & Rhythm**\n\nI've refined the tempo calculation and landed on 96 BPM. My approach uses both direct eighth-note tapping and bar duration measurement, yielding consistent results. The rhythmic values align precisely with my transcribed bar timings.\n\n\n**Refining Transcriptions**\n\nI'm now detailing each drum event with precise timings, accounting for the 96 BPM tempo and 7/8 meter I've established. I am calculating eighth note durations to transcribe the drum pattern into an event list, where each event has a time, which is expressed in seconds.\n\nI have just begun transcribing Bar 3 and have not yet finished listing the details for Bar 3.\n\n\n**Refining Rhythmic Transcription**\n\nI've just finished transcribing the drum pattern into an event list, which provides the timings of the snare and kick hits, and hi-hat. I have created events for the first six bars and started to create Bar 7. My calculations show a 7/8 meter at 96 BPM with an eighth note duration of 0.3125s. The events list provides the timings of each snare and kick hit, and hi-hat value.\n\n\n**Finalizing Timings & Structure**\n\nI've carefully transcribed and listed all drum events for the first seven bars, meticulously calculating each hit's precise timing based on the established 96 BPM and 7/8 meter. This complete event list, detailing the snare, kick, and hi-hat hits, forms the full rhythmic transcription, which accurately depicts each drum event within the sample.\n\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:43:45.555056+00:00",
+ "error": null
+}

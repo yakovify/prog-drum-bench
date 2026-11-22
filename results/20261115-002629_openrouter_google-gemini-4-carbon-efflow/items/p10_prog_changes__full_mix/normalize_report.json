@@ -1,0 +1,13 @@
+{
+ "parse_ok": true,
+ "errors": [],
+ "warnings": [
+  "grouping [2, 2, 2, 2] does not sum to numerator of 4/4; set to null",
+  "grouping [3, 2, 3, 2] does not sum to numerator of 5/4; set to null",
+  "grouping [3, 3, 2] does not sum to numerator of 4/4; set to null",
+  "grouping [2, 2, 3, 3] does not sum to numerator of 5/4; set to null",
+  "grouping [2, 2, 2, 2] does not sum to numerator of 4/4; set to null",
+  "grouping [2, 2, 2, 2] does not sum to numerator of 4/4; set to null"
+ ],
+ "dropped_events": 0
+}

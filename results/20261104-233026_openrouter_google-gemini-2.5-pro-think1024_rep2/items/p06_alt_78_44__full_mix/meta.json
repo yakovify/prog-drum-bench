@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793829301-DotSeROFCtDyC9l87j78",
+  "created": 1793829301,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1073,
+   "completion_tokens": 3352,
+   "total_tokens": 4425,
+   "cost": 0.03486125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 649,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03486125,
+    "upstream_inference_prompt_cost": 0.00134125,
+    "upstream_inference_completions_cost": 0.03352
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1261,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03486125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 25.79
+   }
+  ],
+  "latency_s": 25.79,
+  "reasoning": "**Pinpointing the Tempo**\n\nI'm focusing on finding the tempo by tapping along to the quarter notes. I suspect the synth is playing eighth notes, but I need to confirm. The drum beat seems to be a straightforward backbeat, and I'm zeroing in on tapping the snare hits.\n\n\n**Analyzing the Tempo**\n\nI've made progress refining the tempo calculation. Initial calculations based on snare hits were off, resulting in an implausibly high BPM. Now, I'm focusing on the synth chord changes, which seem to occur every two bars in 4/4. I calculated a quarter note duration, and estimated a tempo of 137 BPM.\n\n\n**Refining the Transcription**\n\nMy focus has shifted to transcribing a short drum passage, starting with tempo identification via tapping quarter notes. I re-evaluated my approach. The synth's eighth notes and the simple drum backbeat (snare on 4) initially led to an incorrect tempo. I'm now leveraging synth chord changes, occurring every two bars, to derive a more accurate quarter note duration, and estimated a tempo of 137 BPM. I'm now working to refine the timing with a 7/8 meter.\n\n\n**Confirming the Meter**\n\nI've re-evaluated the meter to confirm it. The initial snare hit analysis led to an overly fast tempo, so I switched tactics. Leveraging chord changes every 2 bars of 4/4 revealed a tempo of 137 BPM. Now I believe the meter is actually 7/8. I'm focusing on deriving a good approximation of the bar start times to confirm it.\n\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:55:01.354905+00:00",
+ "error": null
+}

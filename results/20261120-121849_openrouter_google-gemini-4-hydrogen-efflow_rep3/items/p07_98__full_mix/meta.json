@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170180-8bK1KD8Xvr4QJ6xn18Eb",
+  "created": 1795170180,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 2230,
+   "total_tokens": 3197,
+   "cost": 0.0181755,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0181755,
+    "upstream_inference_prompt_cost": 0.0014505,
+    "upstream_inference_completions_cost": 0.016725
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 695,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0181755,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 15.83
+   }
+  ],
+  "latency_s": 15.83,
+  "reasoning": "**Analyzing the Audio**\n\nI'm currently breaking down the audio clip, noting its 16-second duration. My focus is on identifying the tempo and meter. I've confirmed a very steady 4/4 rock beat and am beginning to count the beats, starting with the kick and crash at 0.0.\n\n**Confirming the Rhythm**\n\nI've nailed down the tempo and meter. It's a solid 120 BPM in 4/4 time. I've verified this by aligning the snare hits with a consistent 0.5-second interval, and the kick and chord changes align perfectly with the downbeats. I'm now proceeding to transcribe the precise drum events.\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p07_98/full_mix.wav",
+ "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:23:00.150112+00:00",
+ "error": null
+}

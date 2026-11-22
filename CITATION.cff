@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use ProgDrumBench, please cite it as below."
+title: "ProgDrumBench: a MIDI-grounded benchmark of audio models on progressive-metal drumming"
+type: software
+authors:
+  - family-names: Rakhamimov
+    given-names: Yakov
+repository-code: "https://github.com/yakovify/prog-drum-bench"
+license: MIT
+version: 0.1.0
+date-released: 2026-11-21

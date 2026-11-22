@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-546",
+  "created": 1794691280,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 904,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens": 1092,
+   "total_tokens": 1996
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 28.9
+   }
+  ],
+  "latency_s": 28.9,
+  "reasoning": "The user wants me to transcribe a short drum passage from an audio clip.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: The tempo in quarter-note beats per minute.\n2. `bars`: The bar structure (start time, time signature, grouping).\n3. `events`: A list of drum hits (time, instrument).\n\nI will analyze the audio to determine these parameters.\n\n**Audio Analysis:**\nThe audio is a drum loop.\n\n**1. Tempo (BPM):**\nI need to count the beats. The rhythm seems to be a steady groove.\nLet's identify the pulse. It sounds like a common rock/pop beat.\nThe hi-hats are playing consistently.\nIf I count the beats, it seems to be around 137 BPM.\n\n**2. Bar Structure:**\nThe pattern repeats.\nThe hi-hats are playing eighth notes.\nThe kick and snare pattern suggests a specific meter.\nIt sounds like 4/4, but let's verify the grouping.\n\nKick pattern: 1, 2, 3, 4 (or similar)\nSnare pattern: 2, 4 (or similar)\n\nLet's look closely at the groove.\nIt seems to be a standard 4/4 time signature.\n\n**3. Events (Drum Hits):**\nI need to pinpoint the exact times for each hit.\n\n*   **Bar 1:**\n    *   Kick: ~0.0s\n    *   Hihat: ~0.0s, ~0.125s, ~0.25s, ~0.375s, ~0.5s, ~0.625s, ~0.75s, ~0.875s, ~1.0s (and so on)\n    *   Snare: ~0.5s (or slightly after)\n    *   Kick: ~1.0s\n\n*   **Refining the timing and meter:**\n    The tempo is approximately 137 BPM.\n    A quarter note at 137 BPM is 60 / 137 \u2248 0.438 seconds.\n    An eighth note is 0.219 seconds.\n\nLet's re-examine the groove.\nThe kick hits are on 1 and 3.\nThe snare hits are on 2 and 4.\nThe hi-hats are playing steady eighth notes.\n\nThis is a standard 4/4 rock beat.\n\n**Detailed Event Transcription:**\n\n*   **Bar 1 (0.0s to 1.0s):**\n    *   Kick: 0.0s\n    *   Hihat: 0.0s, 0.125s, 0.25s, 0.375s, 0.5s, 0.625s, 0.75s, 0.875s, 1.0s (Wait, the loop is short, let's focus on the visible part.)\n\nLet's use the provided audio clip.\n\n*   **0.0s:** Kick, Hihat\n*   **0.125s:** Hihat\n*   **0.25s:** Hihat\n*   **0.375s:** Hihat\n*   **0.5s:** Snare, Hihat\n*   **0.625s:** Hihat\n*   **0.75s:** Hihat\n*   **0.875s:** Hihat\n*   **1.0s:** Kick, Hihat\n\nThe clip seems to be a short segment of a continuous loop.\n\n**Finalizing the structure:**\nTempo: 137 BPM\nBars: 4/4\nEvents: List of hits.\n\nI will ensure the JSON structure is correct and only output the JSON."
+ },
+ "passage_id": "p04_78_322",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p04_78_322/full_mix.wav",
+ "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:20:51.928808+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170537-YXtG7lbFfFAkg54uWid0",
+  "created": 1795170537,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 4688,
+   "total_tokens": 5655,
+   "cost": 0.073221,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.073221,
+    "upstream_inference_prompt_cost": 0.002901,
+    "upstream_inference_completions_cost": 0.07032
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3007,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.073221,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 41.928
+   }
+  ],
+  "latency_s": 41.928,
+  "reasoning": "**Analyzing Drum Patterns**\n\nI'm currently immersed in dissecting the provided drum audio. My immediate focus is on meticulously identifying the tempo and time signature. I've begun by carefully listening to the initial sounds, noting the crash cymbal and kick drum at the very start.\n\n**Finding the Beat**\n\nI'm focusing on pinpointing the tempo and time signature. I've identified two distinct crash cymbal occurrences around 0 and 8.7 seconds, which might delineate larger sections. My initial calculation suggests a tempo around 110 BPM, but I need to confirm the meter as 4/4 is starting to feel questionable.\n\n**Estimating Drum Tempo**\n\nI'm recalculating the tempo based on snare hit frequency. Previously I considered crashes, but the rapid snare pattern is more indicative. I've counted nine snare hits in roughly five seconds, suggesting a tempo closer to 110 BPM with snares on every beat, or perhaps a faster tempo with a different snare placement.\n\n**Refining Drum Tempo**\n\nI'm revisiting the tempo, re-evaluating the snare and kick relationship. My latest analysis suggests 16 snare hits occurred within 8.7 seconds, leading to a precise calculation. This has prompted a re-examination of potential meters beyond a simple 4/4.\n\n**Confirming Drum Meter**\n\nI've pinpointed the exact tempo at 110 BPM by analyzing the snare and kick drum pattern within the initial seconds, confirming four beats per second. This confirms 4/4 time and that the initial crash cymbal and kick mark the start of bar one.\n\n**Verifying Drum Tempo**\n\nI've confirmed the tempo is precisely 110 BPM by aligning bar durations with audio markers. The 8.73-second mark aligns perfectly with four bars, solidifying this as the correct speed. I'm now meticulously transcribing the distinct eighth-note rock beat, noting the kick on beats 1 and 3, snare on 2 and 4, and hi-hats on every eighth note.\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:28:57.256067+00:00",
+ "error": null
+}

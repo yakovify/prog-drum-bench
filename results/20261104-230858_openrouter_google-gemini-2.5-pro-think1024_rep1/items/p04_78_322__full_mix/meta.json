@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826745-g2QSdzo4B594cnyBpye7",
+  "created": 1793826745,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1010,
+   "completion_tokens": 3854,
+   "total_tokens": 4864,
+   "cost": 0.0398025,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 586,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0398025,
+    "upstream_inference_prompt_cost": 0.0012625,
+    "upstream_inference_completions_cost": 0.03854
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1373,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0398025,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 29.194
+   }
+  ],
+  "latency_s": 29.194,
+  "reasoning": "**Defining the transcription format**\n\nI'm solidifying the data structure for the drum passage transcription. It will be a JSON object with keys for `tempo_bpm`, `bars` (with start time, time signature, and pulse grouping). I'm carefully considering how best to represent the rhythmic information in a clear and usable format.\n\n\n**Calculating the tempo**\n\nI've determined the time signature is likely 7/8 based on the audio's rhythmic structure. I identified the kick on the first beat and the snare on the fourth. The hi-hats are playing straight eighth notes. By tapping along, I found an eighth-note pulse around 276 BPM. Since the tempo needs to be in quarter notes per minute, I need to divide this value by two.\n\n\n**Calculating the bar structure**\n\nI've determined the likely tempo, approximately 138 BPM in quarter notes, and can now precisely calculate the bar structure. I've considered that the audio is comprised of a 7/8 time signature. The eighth note pulse feels accurate. The first beat is the kick drum, and the snare drum occurs on the fourth. The hi-hats are playing straight eighth notes. I'm now verifying the bar start times.\n\n\n**Determining the audio's structure**\n\nI've determined that 138.25 BPM provides a strong fit for the eighth note pulse, giving a time signature of 7/8. The quarter note duration confirms this. I can calculate bar start times precisely now. I confirmed a crash cymbal on bars 5 and 9 to verify my structure.\n\n\n**Refining the tempo further**\n\nI've determined a strong candidate for the tempo, 138.25 BPM in quarter notes, after refining my calculations based on crash cymbal placement. The time signature remains 7/8. I'm now fine-tuning the bar structure, considering discrepancies in crash cymbal hit times, to achieve a consistently precise rhythm. I am aiming to represent this in the \"bars\" field.\n\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p04_78_322/full_mix.wav",
+ "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:12:25.612857+00:00",
+ "error": null
+}

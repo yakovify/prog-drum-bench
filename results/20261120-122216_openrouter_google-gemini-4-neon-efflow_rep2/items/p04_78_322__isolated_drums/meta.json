@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170312-y3iBWENmq3ou3xgYhEuM",
+  "created": 1795170312,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 5222,
+   "total_tokens": 6159,
+   "cost": 0.081141,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.081141,
+    "upstream_inference_prompt_cost": 0.002811,
+    "upstream_inference_completions_cost": 0.07833
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3000,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.081141,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 43.556
+   }
+  ],
+  "latency_s": 43.556,
+  "reasoning": "**Analyzing Drum Pattern**\n\nI'm currently breaking down the provided drum clip, meticulously identifying each kick and snare hit. My focus is on accurately mapping their timing within the bar structure and determining the overall tempo, aiming to represent these elements precisely in the JSON output.\n\n**Deducing Meter**\n\nI'm actively working to pinpoint the exact meter by analyzing the spacing of the kick and cymbal hits. My initial assumption of 4/4 seems incorrect given the rhythmic density. I'm now focusing on the 8-second mark where the second crash occurs to refine bar length estimation.\n\n**Refining Meter**\n\nI've re-evaluated the tempo, settling on approximately 105 BPM. My recent focus has been on the hi-hat pattern within perceived bars, which seems to contain eight distinct hits. This suggests a 7/8 meter might be a more accurate representation than initially thought.\n\n**Testing 5/8 Meter**\n\nI'm now zeroing in on a 5/8 meter. My analysis suggests a pattern of kick, hi-hat, snare, kick, hi-hat per bar. This differs from my previous 7/8 hypothesis and aligns with the observed snare placement and rhythmic feel.\n\n**Confirming Meter and Tempo**\n\nI've now confidently established a 5/8 meter, driven by the consistent placement of snare hits and the overall rhythmic feel. My analysis points to a tempo of approximately 145 BPM, which precisely aligns with the timing of the second crash and the clip's conclusion.\n\n**Generating Music Events**\n\nI'm now mapping the identified 5/8 meter and 145 BPM tempo to specific musical events. I'm detailing the placement of kicks, snares, and hi-hats for each bar, noting the consistent pattern and checking for any variations or fills, particularly around the crash cymbal occurrences.\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p04_78_322/isolated_drums.wav",
+ "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:25:12.214577+00:00",
+ "error": null
+}

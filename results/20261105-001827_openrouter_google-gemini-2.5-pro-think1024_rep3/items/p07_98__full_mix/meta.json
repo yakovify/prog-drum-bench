@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793832191-zSRKHy4ClorVHRi2yBWQ",
+  "created": 1793832191,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1049,
+   "completion_tokens": 5531,
+   "total_tokens": 6580,
+   "cost": 0.05662125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 625,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.05662125,
+    "upstream_inference_prompt_cost": 0.00131125,
+    "upstream_inference_completions_cost": 0.05531
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1618,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.05662125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 41.053
+   }
+  ],
+  "latency_s": 41.053,
+  "reasoning": "**Begin Transcribing Rhythms**\n\nI've started with the initial audio assessment. My current focus is establishing the foundational tempo; I'm manually syncing with the music to define the tempo. I'll use that as a guide, and refine it with other tools.\n\n\n**Refining Tempo Assessment**\n\nI'm now refining the tempo assessment; I'm tapping along and will correlate the eighth-note hi-hats with changes in the synth chords, which appear to hit every bar. It's a fast 4/4; I'm confirming by counting beats and cross-referencing.\n\n\n**Confirming Tempo and Time**\n\nI've determined the time signature is 4/4 and locked in the tempo at 176 BPM; the math checks out perfectly. The first chord change confirms this. I can feel the consistent pulse.\n\n\n**Analyzing Drum Events**\n\nI've now transcribed the first nine bars, meticulously timing each drum hit. The initial rock/punk feel is evident, with consistent kick, snare, and hi-hat patterns. I've noted a crash cymbal on the downbeat of certain phrases; these cymbal hits appear to act as markers for phrase beginnings. I'll maintain accuracy in this step-by-step transcription.\n\n\n**Finalizing Drum Transcription**\n\nI'm now generating the final event list with precise timings, using my refined BPM and the consistent rock/punk pattern I've identified. I've also verified the crash cymbal placements for the overall feel. My focus is on absolute precision.\n\nI have completed the drum transcription based on the preceding analysis.\n\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p07_98/full_mix.wav",
+ "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:43:10.407005+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826569-lG4smiQ1WgiKwFQj9Oza",
+  "created": 1793826569,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 985,
+   "completion_tokens": 3155,
+   "total_tokens": 4140,
+   "cost": 0.03278125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 561,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03278125,
+    "upstream_inference_prompt_cost": 0.00123125,
+    "upstream_inference_completions_cost": 0.03155
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1114,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03278125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 23.744
+   }
+  ],
+  "latency_s": 23.744,
+  "reasoning": "**Defining the Tempo & Meter**\n\nI'm starting by listening to the drum passage. My initial approach is to tap along to the quarter note pulse to grasp the BPM. Next, I will focus on the phrasing of the drums and instruments to identify the time signature, hoping that will give me enough information to get started transcribing.\n\n\n**Analyzing the Rhythmic Structure**\n\nI've determined I need to transcribe a drum passage and I'm on my way. I began by tapping along to pinpoint the tempo, and after some listening, I've got a rhythm. I've narrowed down the time signature to 7/8, focusing on the hi-hats, kick, and snare. The synth chords change every 4 bars, which is helpful context. I'm now certain of the drum part: kick on beat 1, snare on beat 4, and hi-hats on all eighth notes. I'm analyzing second-by-second to make note of all drum events with precise timestamps.\n\n\n**Refining the Time Signature**\n\nI'm now focusing on the drum part, listening closely to the hi-hats, kick, and snare. I was initially confident with 7/8, but the varying chord changes threw me off. Now, I'm concentrating solely on the rhythmic structure. I'm re-evaluating the tempo to ensure accuracy, and I'll keep the timestamps I collected previously in mind as I re-listen to the entire piece.\n\n\n**Calculating the Tempo**\n\nI'm now focusing on determining the tempo. I'm tapping along with the steady eighth-note hi-hats, and I'm estimating the time it takes to play one bar in 7/8. I'm focusing on finding the duration of one eighth note. It feels like one bar is approximately 0.61 seconds, which means one eighth note is about 0.087 seconds. I'm currently stuck at the BPM conversion.\n\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:09:29.751312+00:00",
+ "error": null
+}

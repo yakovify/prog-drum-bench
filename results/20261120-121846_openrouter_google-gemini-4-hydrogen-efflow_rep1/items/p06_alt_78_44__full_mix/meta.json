@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170135-ixQhPGF2TDHNIBGhEatq",
+  "created": 1795170135,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 994,
+   "completion_tokens": 2475,
+   "total_tokens": 3469,
+   "cost": 0.0200535,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 533,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0200535,
+    "upstream_inference_prompt_cost": 0.001491,
+    "upstream_inference_completions_cost": 0.0185625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 854,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0200535,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 17.953
+   }
+  ],
+  "latency_s": 17.953,
+  "reasoning": "**Listening to Tempo**\n\nI'm currently focused on dissecting the initial 20 seconds of the audio. My attention is on identifying the tempo, meter, and precise locations of drum hits. I've begun counting the beats, noting a potential crash cymbal and kick on the first beat at 0.0, followed by hi-hats around 0.5 and 1.0.\n\n**Confirming Tempo and Chords**\n\nI've refined the tempo to a solid 120 BPM in 4/4 time. My focus has shifted to precisely mapping the drum pattern, particularly the hi-hats, and verifying the chord progressions from 0.0 to 20.0 seconds. I'm currently dissecting the finer rhythmic details within each bar.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:22:15.201596+00:00",
+ "error": null
+}

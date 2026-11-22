@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170496-8ZUrPjz5ZOwuU77HBLk2",
+  "created": 1795170496,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 994,
+   "completion_tokens": 4462,
+   "total_tokens": 5456,
+   "cost": 0.069912,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 533,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.069912,
+    "upstream_inference_prompt_cost": 0.002982,
+    "upstream_inference_completions_cost": 0.06693
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2169,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.069912,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 39.258
+   }
+  ],
+  "latency_s": 39.258,
+  "reasoning": "**Analyzing Rhythmic Structure**\n\nI'm currently focused on dissecting the audio's rhythmic core. My initial steps involve pinpointing the tempo and identifying the bar structure. I've started by estimating the overall duration and am now counting the bars, beginning with the first one at approximately 0.0 seconds.\n\n**Measuring Tempo Precisely**\n\nI've confirmed the tempo is 130 BPM. Each chord change aligns perfectly with 8 beats, which equates to exactly 3.692 seconds. This rhythm holds consistently across the first five chords.\n\n**Refining Beat Alignment**\n\nI'm revisiting the beat structure, cross-referencing snare and kick placements against the established tempo. It seems my previous assumption about snare timing was off; I'm now confirming exact beat counts for each percussive event within the current measure.\n\n**Confirming Time Signature**\n\nI've confirmed the time signature is indeed 4/4. The previous calculation of 8 beats per chord was slightly off; it's two bars of 4/4, with each bar lasting 1.846 seconds at 130 BPM. The snare pattern on beats 2 and 4 solidifies this.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:28:16.212046+00:00",
+ "error": null
+}

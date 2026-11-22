@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826615-ordpLwCfE9aZA6mN1N24",
+  "created": 1793826615,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 933,
+   "completion_tokens": 4716,
+   "total_tokens": 5649,
+   "cost": 0.04832625,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 509,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04832625,
+    "upstream_inference_prompt_cost": 0.00116625,
+    "upstream_inference_completions_cost": 0.04716
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2535,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04832625,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 38.83
+   }
+  ],
+  "latency_s": 38.83,
+  "reasoning": "**Defining the Tempo and Meter**\n\nI'm currently focused on the initial steps for transcription. I'm actively listening to the drum passage and tapping along to discern the tempo in BPM. Simultaneously, I'm analyzing the rhythmic phrasing of the drums and accompanying instruments to accurately determine the time signature and overall structure.\n\n\n**Pinpointing the Meter**\n\nI've determined the time signature is 7/8, feeling a 7-beat loop. The kick lands on beat one, snare on four, and hi-hats hit eighth notes throughout. The chord progression also plays every fourteen beats (two bars). It seems I can now move to the next phase of the process.\n\n\n**Calculating the Tempo**\n\nI've determined the time signature to be 7/8 and am ready to pinpoint the tempo. Using several methods, I've calculated the tempo to be roughly 137 BPM when considering the quarter note pulse. This is more accurate, and I'm ready to move on.\n\n\n**Analyzing the Structure and Tempo**\n\nI've determined the time signature is 7/8 and the tempo to be approximately 137 BPM using multiple calculation methods. My focus now is on defining the rhythmic structure within the 7/8 time signature and, subsequently, transcribing the individual drum events, and defining the structure for the complete clip. The drum pattern is simple, and the overall structure is consistent throughout the drum passage.\n\n\n**Calculating the Transcription**\n\nMy next step is to generate the drum events. I've broken down the pattern into three steps: tempo, time signature/grouping, and drum events for each beat in the 7/8 time signature. I've calculated the eighth-note duration to 0.219 seconds. I will now generate the events, including the precise timing and instrument for each drum hit across the entire clip.\n\n\n**Generating the Drum Events**\n\nI've determined the complete structure and am now generating the drum events. I calculated the precise timing for each drum hit across all nine bars of the passage. The timing and instruments have been calculated to 3 decimal places. Each drum hit has now been assigned to a precise time. I'll test the accuracy.\n\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p02_68/full_mix.wav",
+ "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:10:15.913358+00:00",
+ "error": null
+}

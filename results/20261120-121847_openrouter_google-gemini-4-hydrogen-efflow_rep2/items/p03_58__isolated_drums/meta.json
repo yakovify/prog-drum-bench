@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170006-4ZV3pVaNWVIHUMEVnWWx",
+  "created": 1795170006,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 893,
+   "completion_tokens": 2481,
+   "total_tokens": 3374,
+   "cost": 0.019947,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 434,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.019947,
+    "upstream_inference_prompt_cost": 0.0013395,
+    "upstream_inference_completions_cost": 0.0186075
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 946,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.019947,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 23.858
+   }
+  ],
+  "latency_s": 23.858,
+  "reasoning": "**Listening to Audio Clip**\n\nI'm currently analyzing a short audio segment, focusing on its rhythmic structure. My initial assessment suggests a tempo and meter are identifiable within the first few seconds, with prominent percussive elements.\n\n**Confirming Tempo and Meter**\n\nMy detailed analysis confirms a steady 120 BPM tempo and a 4/4 time signature. I've pinpointed the start of bar 2 at 2.000 seconds, and the significant crash cymbal at the start of bar 5 (8.000 seconds) further solidifies these findings. The hi-hat pattern is consistently playing eighth notes throughout bar 1.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:20:06.091801+00:00",
+ "error": null
+}

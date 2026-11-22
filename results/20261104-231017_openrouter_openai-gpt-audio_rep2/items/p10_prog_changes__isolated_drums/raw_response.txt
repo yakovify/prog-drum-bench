@@ -1,0 +1,44 @@
+{
+  "tempo_bpm": 92,
+  "bars": [
+    {
+      "start": 0.0,
+      "time_signature": "4/4",
+      "grouping": null
+    }
+  ],
+  "events": [
+    {"time": 0.0, "instrument": "kick"},
+    {"time": 0.232, "instrument": "snare"},
+    {"time": 0.464, "instrument": "kick"},
+    {"time": 0.696, "instrument": "snare"},
+    {"time": 0.928, "instrument": "kick"},
+    {"time": 1.160, "instrument": "snare"},
+    {"time": 1.392, "instrument": "kick"},
+    {"time": 1.624, "instrument": "snare"},
+    {"time": 1.856, "instrument": "kick"},
+    {"time": 2.088, "instrument": "snare"},
+    {"time": 2.320, "instrument": "kick"},
+    {"time": 2.552, "instrument": "snare"},
+    {"time": 2.784, "instrument": "kick"},
+    {"time": 3.016, "instrument": "snare"},
+    {"time": 3.248, "instrument": "kick"},
+    {"time": 3.480, "instrument": "snare"},
+    {"time": 3.712, "instrument": "kick"},
+    {"time": 3.944, "instrument": "snare"},
+    {"time": 4.176, "instrument": "kick"},
+    {"time": 4.408, "instrument": "snare"},
+    {"time": 4.640, "instrument": "kick"},
+    {"time": 4.872, "instrument": "snare"},
+    {"time": 5.104, "instrument": "kick"},
+    {"time": 5.336, "instrument": "snare"},
+    {"time": 5.568, "instrument": "kick"},
+    {"time": 5.800, "instrument": "snare"},
+    {"time": 6.032, "instrument": "kick"},
+    {"time": 6.264, "instrument": "snare"},
+    {"time": 6.496, "instrument": "kick"},
+    {"time": 6.728, "instrument": "snare"},
+    {"time": 6.960, "instrument": "kick"},
+    {"time": 7.192, "instrument": "snare"}
+  ]
+}

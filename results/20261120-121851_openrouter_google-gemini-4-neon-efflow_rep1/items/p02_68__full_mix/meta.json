@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170021-18Iu4iHS9wk6hKxvAHDy",
+  "created": 1795170021,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 877,
+   "completion_tokens": 2585,
+   "total_tokens": 3462,
+   "cost": 0.041406,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 418,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.041406,
+    "upstream_inference_prompt_cost": 0.002631,
+    "upstream_inference_completions_cost": 0.038775
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1453,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.041406,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 25.326
+   }
+  ],
+  "latency_s": 25.326,
+  "reasoning": "**Listening for Rhythm**\n\nI'm actively engaged in dissecting the audio, focusing on its rhythmic intricacies. My current efforts are centered on pinpointing the precise tempo and discerning whether the bass/synth is playing on quarter or eighth notes, with an initial observation at 0.000 seconds of a crash/kick alongside a bass note of E.\n\n**Calculating Beat Divisions**\n\nI've refined my tempo estimation to 100 BPM, derived from observing consistent 2.4-second bar durations. My current focus is on meticulously analyzing the drum pattern within these bars, specifically noting the placement of the kick and snare against the eighth-note hi-hats.\n\n**Analyzing Drum Patterns**\n\nI've confirmed a consistent 4/4 rock beat with the kick hitting on beats 1 and 3, and the snare on 2 and 4. The hi-hats consistently play eighth notes, and a crash cymbal reappears with the kick on beat 1 of every fifth bar, starting at 9.6 seconds.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p02_68/full_mix.wav",
+ "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:20:20.901281+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170434-t5Y5rwx6SRhSW2gTsq3x",
+  "created": 1795170434,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 988,
+   "completion_tokens": 3352,
+   "total_tokens": 4340,
+   "cost": 0.053244,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 527,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.053244,
+    "upstream_inference_prompt_cost": 0.002964,
+    "upstream_inference_completions_cost": 0.05028
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1436,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.053244,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 29.896
+   }
+  ],
+  "latency_s": 29.896,
+  "reasoning": "**Listening To Audio**\n\nI'm currently focusing on meticulously transcribing the audio. My immediate task involves discerning its tempo and meter, and I've begun by noting the initial crash/kick at 0.000 seconds.\n\n**Analyzing Rhythmic Structure**\n\nI'm dissecting the rhythmic foundation. My current focus is on pinpointing the tempo, and I've identified what appears to be a 120 BPM beat based on initial kick and snare timings. The chord changes seem to align with each bar, confirming a steady 4/4 time.\n\n**Confirming Beat Structure**\n\nI've confirmed the 120 BPM, 4/4 time signature. The snare hits at 0.5s and 1.5s, along with the hi-hat pattern, strongly support this. The chord changes consistently align with each bar, and the fill at 15.0s further solidifies my understanding of the rhythmic framework.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:27:14.583940+00:00",
+ "error": null
+}

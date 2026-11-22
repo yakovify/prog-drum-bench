@@ -1,0 +1,18 @@
+[project]
+name = "progdrumbench"
+version = "0.1.0"
+description = "ProgDrumBench v0: can audio models hear progressive-metal drumming?"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Yakov Rakhamimov" }]
+
+[project.urls]
+Repository = "https://github.com/yakovify/prog-drum-bench"
+
+[tool.setuptools]
+packages = ["benchmark", "graders", "models"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

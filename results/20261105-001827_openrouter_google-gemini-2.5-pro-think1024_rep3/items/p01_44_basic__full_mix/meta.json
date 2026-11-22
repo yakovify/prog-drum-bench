@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793831186-3Hkw3sPgjVraNgfGKd7g",
+  "created": 1793831186,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 985,
+   "completion_tokens": 3524,
+   "total_tokens": 4509,
+   "cost": 0.03647125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 561,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03647125,
+    "upstream_inference_prompt_cost": 0.00123125,
+    "upstream_inference_completions_cost": 0.03524
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 851,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03647125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 27.648
+   }
+  ],
+  "latency_s": 27.648,
+  "reasoning": "**Defining the Tempo & Meter**\n\nI'm starting by listening to the drum passage to nail down the tempo. I plan to tap along to the quarter notes to find the beats per minute, then I'll listen carefully to the phrasing of the drums and other instruments, such as bass and synths, to get the meter.\n\n\n**Analyzing the Time Signature**\n\nI've determined the initial plan: Listen for tempo, then determine the meter, and transcribe the drum events. I've been focusing on the tempo and metrical aspects. I've realized that the synth chords change every bar, serving as a good reference, and I'm using the hi-hat to count the eighth notes. The initial count suggested 7/8, a pattern of Kick-HiHat, HiHat, HiHat, Snare-HiHat, HiHat, Kick-HiHat, HiHat.\n\n\n**Confirming the Time Signature**\n\nNow, I'm confident about the tempo at 137 BPM and the time signature of 7/8, with a 3+2+2 grouping. The metronome syncs up perfectly. The synths change every bar, and the hi-hat provides a steady eighth note reference. My focus is now transcribing the drum hits within the passage.\n\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:26:26.173412+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170780-HBCtkL0XQpqIDCtR01wX",
+  "created": 1795170780,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 947,
+   "completion_tokens": 5537,
+   "total_tokens": 6484,
+   "cost": 0.085896,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.085896,
+    "upstream_inference_prompt_cost": 0.002841,
+    "upstream_inference_completions_cost": 0.083055
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3427,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.085896,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 48.371
+   }
+  ],
+  "latency_s": 48.371,
+  "reasoning": "**Analyzing Drum Performance**\n\nI'm currently dissecting the audio, focusing on accurately identifying tempo and bar divisions. My next step is to meticulously map each drum hit within those bars to the specified JSON structure.\n\n**Estimating Tempo and Meter**\n\nI'm working on pinpointing the exact tempo and bar lines now. Initial listens suggest it's a bit faster than 120 bpm. My next focus is precisely aligning each drum hit with the identified beats.\n\n**Refining Tempo Estimation**\n\nI'm recalculating the tempo based on snare hit timings and the final crash. Initial analysis points to a 130 BPM, but a closer look at the fill placement suggests 120 BPM might be more accurate. I'm performing further checks on bar divisions now.\n\n**Verifying Bar Divisions**\n\nI'm rigorously checking bar divisions again. The discrepancy between estimated tempo and the timing of later events, particularly the final crash, necessitates a re-evaluation of the bar structure. I'm now focusing on the initial beats to recalibrate.\n\n**Confirming Tempo and Meter**\n\nI've now definitively confirmed the tempo at approximately 130 BPM. My detailed breakdown of the first few bars further solidifies the 4/4 meter, with precise hit placements for each beat and off-beat.\n\n**Mapping Drum Hits**\n\nI'm now detailing the exact timing of each kick, snare, and cymbal within the established bars and tempo. My focus is on accurately capturing these events and their associated instruments according to the JSON structure.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p10_prog_changes/isolated_drums.wav",
+ "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:33:00.358200+00:00",
+ "error": null
+}

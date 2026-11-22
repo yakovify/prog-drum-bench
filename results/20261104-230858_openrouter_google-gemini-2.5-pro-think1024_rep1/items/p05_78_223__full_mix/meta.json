@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826797-Xl2PjvT8QJaojtqCRiVb",
+  "created": 1793826797,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1010,
+   "completion_tokens": 2488,
+   "total_tokens": 3498,
+   "cost": 0.0261425,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 586,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0261425,
+    "upstream_inference_prompt_cost": 0.0012625,
+    "upstream_inference_completions_cost": 0.02488
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1496,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0261425,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 21.164
+   }
+  ],
+  "latency_s": 21.164,
+  "reasoning": "**Analyzing the Request**\n\nI'm focusing on the transcription request. First, I'll listen carefully to the audio to grasp the tempo, meter, and instruments involved. Then, I plan to determine the tempo by tapping along to the quarter note pulse and using a metronome. This will allow me to capture the basic feel of the piece before transcribing the rhythmic and melodic elements.\n\n\n**Refining Rhythmic Analysis**\n\nI've listened and confirmed the presence of drums, bass, and keys. The drum pattern is repetitive, and the meter is definitely not standard 4/4. I'm leaning toward a 7/8 feel \u2013 \"one-two-three, one-two, one-two.\" I'm now honing in on the exact tempo, aiming to define the quarter note pulse correctly and determine the eighth note pulse. I'm focusing on the snare hits to help with this. The drums have a snare hit that occurs on beat 4, and beat 7.\n\n\n**Refining Meter and Tempo**\n\nI'm revisiting the tempo and meter, leaning toward a 7/8 feel, but now I'm questioning if a standard BPM calculation from the audio is accurate. I'm focusing on the relationship between the kick drum, snare, and hi-hat, and the duration of the bar. It still feels slow, even at 82 BPM, so I'm investigating alternative interpretations of the quarter note pulse within this odd meter.\n\n\n**Defining the Tempo**\n\nI've listened to the audio and determined instrumentation: drums, bass, and keys. The drum pattern is repetitive, and feels like 7/8, \"one two three, one two, one two\" pattern. My analysis points to ~164 BPM for the eighth note, which translates to ~82 BPM for the quarter note, but that feels very slow, given the track's energy. I'm going to re-evaluate what pulse should be considered a \"quarter note\" in the context of this 7/8 meter.\n\n\n**Determining Tempo & Meter**\n\nI've re-examined the audio, confirming 7/8 meter, and the repetitive drum pattern. The hi-hats provide a clear eighth-note pulse. I've re-measured the duration of 6 bars, finding each bar is approximately 2.555 seconds. Based on this, I'm recalculating the BPM, aiming for accuracy and a tempo that matches the energy. I'm focusing on why 82 BPM feels inaccurate.\n\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p05_78_223/full_mix.wav",
+ "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:13:17.106995+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170084-4zjXRQ5jjsPXQSSZJDji",
+  "created": 1795170084,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 893,
+   "completion_tokens": 2847,
+   "total_tokens": 3740,
+   "cost": 0.045384,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 434,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.045384,
+    "upstream_inference_prompt_cost": 0.002679,
+    "upstream_inference_completions_cost": 0.042705
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1189,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.045384,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 26.851
+   }
+  ],
+  "latency_s": 26.851,
+  "reasoning": "**Analyzing Rhythmic Structure**\n\nI'm currently focusing on deciphering the rhythmic backbone of the audio. My initial impression points towards a rock/pop foundation, and I'm meticulously counting the beats in the opening bar to establish the tempo and meter.\n\n**Confirming Rhythmic Foundation**\n\nI've confirmed a steady 120 BPM in 4/4 time. The chord progression repeats every eight bars, with changes occurring precisely every two seconds. My analysis now shifts to the detailed drum pattern within each bar.\n\n**Refining Drum Patterns**\n\nI've now detailed the kick drum's placement, confirming it hits on beat 1 and beat 3, with an additional hit on the \"and\" of beat 3 in each bar. The hi-hats are a consistent eighth-note pattern, and the snare consistently lands on beats 2 and 4.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p03_58/full_mix.wav",
+ "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:21:23.307577+00:00",
+ "error": null
+}

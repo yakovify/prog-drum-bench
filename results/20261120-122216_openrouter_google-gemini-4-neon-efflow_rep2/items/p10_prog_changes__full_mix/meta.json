@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170840-tbWt1gK8K1islXMC0xbD",
+  "created": 1795170840,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 947,
+   "completion_tokens": 4306,
+   "total_tokens": 5253,
+   "cost": 0.067431,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.067431,
+    "upstream_inference_prompt_cost": 0.002841,
+    "upstream_inference_completions_cost": 0.06459
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2624,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.067431,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 40.433
+   }
+  ],
+  "latency_s": 40.434,
+  "reasoning": "**Analyzing the Audio Clip**\n\nI'm currently analyzing the audio clip, focusing on its rhythmic and structural elements. My initial steps involve identifying the tempo and meter by carefully listening and marking beats.\n\n**Quantifying the Rhythm**\n\nI've identified a consistent 10-eighth-note bar structure, leading to a 5/4 time signature. This translates to a tempo of approximately 105 BPM, based on the 0.2857-second duration of each eighth note.\n\n**Verifying the Tempo**\n\nI'm re-verifying the calculated tempo. The quarter note at 105 BPM is indeed 0.5714 seconds, making the eighth note 0.2857 seconds. This confirms my 5/4 time signature and 105 BPM calculation.\n\n**Delineating the Time Signature**\n\nI'm now precisely delineating the underlying time signature and rhythmic feel. My analysis indicates a [3, 2] grouping within the 5/4, supported by the snare pattern and the consistent eighth-note guitar pulse. I will now transcribe the full drum hits across all six bars.\n\n**Transcribing Drum Hits**\n\nI'm detailing the precise timing of drum hits across all six bars. My transcriptions confirm a distinct snare pattern on beats 3 and 7 within the 5/4, reinforced by a kick drum on beats 1, 4, and 6.\n\n**Noting Rhythmic Variations**\n\nI'm examining slight variations in the drum pattern. Specifically, I've identified what might be a subtle snare fill around 11.143 in Bar 4, and a more pronounced tom or snare fill leading into the final crash at the end of Bar 6.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:34:00.795347+00:00",
+ "error": null
+}

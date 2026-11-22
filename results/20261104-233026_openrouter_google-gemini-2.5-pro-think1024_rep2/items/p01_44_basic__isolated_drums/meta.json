@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793827826-XKJt5N2iTbOwRjMLaySl",
+  "created": 1793827826,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 985,
+   "completion_tokens": 2650,
+   "total_tokens": 3635,
+   "cost": 0.02773125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 561,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.02773125,
+    "upstream_inference_prompt_cost": 0.00123125,
+    "upstream_inference_completions_cost": 0.0265
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1274,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.02773125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 20.972
+   }
+  ],
+  "latency_s": 20.972,
+  "reasoning": "**Beginning Transcription Project**\n\nI'm starting a transcription project. First, I'll carefully listen to the audio to establish tempo, meter, and instrumentation. Now, I'm going to determine the tempo by tapping along to the quarter note pulse, using a metronome.\n\n\n**Analyzing Drum Groove**\n\nI've listened to the audio and confirmed it's a standard rock beat featuring kick, snare, hi-hat, and crash. I'm focusing on the tempo now. I'm tapping along to the hi-hats, which sound like eighth notes. The snare hits confirm a 4/4 meter. Using a BPM tapper, I've got a tempo around 95 BPM. I'm cross-checking using the snare hits as reference points, to ensure accuracy, and finding their precise timestamps.\n\n\n**Refining Tempo Estimate**\n\nOkay, I'm revisiting the tempo determination. My initial calculation of 95 BPM seems slightly off based on the phrase lengths and crash cymbal placement. I'm focusing on those timestamps to get a more accurate value. I'm going to recalculate using the snare hits as the main reference points. I'll listen again, and let's go from there.\n\n\n**Determining Tempo Precisely**\n\nI'm now zeroing in on the tempo, re-evaluating my initial estimates. I'm focusing on those critical timestamps, especially the crash cymbals and snare hits, to make sure my BPM calculation is airtight. I have recalibrated based on the eighth note hi-hat pattern. I am now at 97 BPM with the eighth note duration at 0.309 seconds. I will confirm the timestamps of each drum hit based on this refined value.\n\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:30:26.382824+00:00",
+ "error": null
+}

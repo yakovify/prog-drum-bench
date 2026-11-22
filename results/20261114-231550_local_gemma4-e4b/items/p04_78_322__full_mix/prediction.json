@@ -1,0 +1,60 @@
+{
+ "tempo_bpm": 137.0,
+ "bars": [
+  {
+   "start": 0.0,
+   "time_signature": "4/4",
+   "grouping": null
+  }
+ ],
+ "events": [
+  {
+   "time": 0.0,
+   "instrument": "hihat"
+  },
+  {
+   "time": 0.0,
+   "instrument": "kick"
+  },
+  {
+   "time": 0.125,
+   "instrument": "hihat"
+  },
+  {
+   "time": 0.25,
+   "instrument": "hihat"
+  },
+  {
+   "time": 0.375,
+   "instrument": "hihat"
+  },
+  {
+   "time": 0.5,
+   "instrument": "hihat"
+  },
+  {
+   "time": 0.5,
+   "instrument": "snare"
+  },
+  {
+   "time": 0.625,
+   "instrument": "hihat"
+  },
+  {
+   "time": 0.75,
+   "instrument": "hihat"
+  },
+  {
+   "time": 0.875,
+   "instrument": "hihat"
+  },
+  {
+   "time": 1.0,
+   "instrument": "hihat"
+  },
+  {
+   "time": 1.0,
+   "instrument": "kick"
+  }
+ ]
+}

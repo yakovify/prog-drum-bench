@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793832137-Bl0VbTMa6FCvbU3ULuLz",
+  "created": 1793832137,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1073,
+   "completion_tokens": 4021,
+   "total_tokens": 5094,
+   "cost": 0.04155125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 649,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04155125,
+    "upstream_inference_prompt_cost": 0.00134125,
+    "upstream_inference_completions_cost": 0.04021
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1404,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04155125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 31.486
+   }
+  ],
+  "latency_s": 31.486,
+  "reasoning": "**Focusing on Transcription**\n\nI'm currently honing in on the drum part. It's clear the audio has drums, bass, and synth, but the drums are the priority. I've noted a very repetitive pattern, which simplifies things. My focus is now isolating and identifying the kick, snare, and hi-hat.\n\n\n**Calculating the Tempo**\n\nI've determined the time signature is 7/8. I'm tapping along to the synth's pulse and measuring the bar length. A 7/8 bar is approximately 1.75 seconds long. I'm calculating eighth-note BPM based on this, aiming to then convert to the quarter-note BPM the prompt requests. I'm now finding the relationship between eighth-note BPM and the requested quarter-note BPM in this meter.\n\n\n**Calculating the Tempo Again**\n\nI've confirmed the initial calculation. By tapping along and analyzing the repeating synth pattern, I've arrived at a tempo of 120 BPM in quarter notes. This means a single bar of 7/8 lasts about 1.75 seconds, as measured by the chord changes. I'm now certain of this.\n\n\n**Transcribing the Drum Events**\n\nI've carefully dissected the drum pattern, focusing on a single 7/8 bar. I've pinpointed the placement of the kick, snare, and hi-hat hits within the initial 1.75 seconds. My plan is to replicate this pattern across the entire audio clip, noting the crash cymbal's presence at the start of each bar. I'm now listing the events for the entire passage, with specific timings.\n\n\n**Calculating the Drum Transcriptions**\n\nI've determined the time points for each drum event within a single bar, and am translating this to a complete transcription. I'm taking the repeating drum pattern, including the crash at the start of each bar, and mapping it over the full length of the audio. Now it's a matter of listing out all the data.\n\n```json\n[\n  {\"time\": 0.0, \"instrument\": \"cymbal\"},\n  {\"time\": 0.0, \"instrument\": \"kick\"},\n  {\"time\": 0.0, \"instrument\": \"hihat\"},\n  {\"time\": 0.25, \"instrument\": \"hihat\"},\n  {\"time\": 0.5, \"instrument\": \"hihat\"},\n  {\"time\": 0.75, \"instrument\": \"snare\"},\n  {\"time\": 0.75, \"instrument\": \"hihat\"},\n  {\"time\": 1.0, \"instrument\": \"hihat\"},\n  {\"time\": 1.25, \"instrument\": \"kick\"},\n  {\"time\": 1.25, \"instrument\": \"hihat\"},\n  {\"time\": 1.5, \"instrument\": \"hihat\"},\n  {\"time\": 1.75, \"instrument\": \"cymbal\"},\n  {\"time\": 1.75, \"instrument\": \"kick\"},\n  {\"time\": 1.75, \"instrument\": \"hihat\"},\n  {\"time\": 2.0, \"instrument\": \"hihat\"},\n  {\"time\": 2.25, \"instrument\": \"hihat\"},\n  {\"time\": 2.5, \"instrument\": \"snare\"},\n  {\"time\": 2.5, \"instrument\": \"hihat\"},\n  {\"time\": 2.75, \"instrument\": \"hihat\"},\n  {\"time\": 3.0, \"instrument\": \"kick\"},\n  {\"time\": 3.0, \"instrument\": \"hihat\"},\n  {\"time\": 3.25, \"instrument\": \"hihat\"},\n  {\"time\": 3.5, \"instrument\": \"cymbal\"},\n  {\"time\": 3.5, \"instrument\": \"kick\"},\n  {\"time\": 3.5, \"instrument\": \"hihat\"},\n  {\"time\": 3.75, \"instrument\": \"hihat\"},\n  {\"time\": 4.0, \"instrument\": \"hihat\"},\n  {\"time\": 4.25, \"instrument\": \"snare\"},\n  {\"time\": 4.25, \"instrument\": \"hihat\"},\n  {\"time\": 4.5, \"instrument\": \"hihat\"},\n  {\"time\": 4.75, \"instrument\": \"kick\"},\n  {\"time\": 4.75, \"instrument\": \"hihat\"},\n  {\"time\": 5.0, \"instrument\": \"hihat\"},\n  {\"time\": 5.25, \"instrument\": \"cymbal\"},\n  {\"time\": 5.25, \"instrument\": \"kick\"},\n  {\"time\": 5.25, \"instrument\": \"hihat\"},\n  {\"time\": 5.5, \"instrument\": \"hihat\"},\n  {\"time\": 5.75, \"instrument\": \"hihat\"},\n  {\"time\": 6.0, \"instrument\": \"snare\"},\n  {\"time\": 6.0, \"instrument\": \"hihat\"},\n  {\"time\": 6.25, \"instrument\": \"hihat\"},\n  {\"time\": 6.5, \"instrument\": \"kick\"},\n  {\"time\": 6.5, \"instrument\": \"hihat\"},\n  {\"time\": 6.75, \"instrument\": \"hihat\"},\n  {\"time\": 7.0, \"instrument\": \"cymbal\"},\n  {\"time\": 7.0, \"instrument\": \"kick\"},\n  {\"time\": 7.0, \"instrument\": \"hihat\"},\n  {\"time\": 7.25, \"instrument\": \"hihat\"},\n  {\"time\": 7.5, \"instrument\": \"hihat\"},\n  {\"time\": 7.75, \"instrument\": \"snare\"},\n  {\"time\": 7.75, \"instrument\": \"hihat\"},\n  {\"time\": 8.0, \"instrument\": \"hihat\"},\n  {\"time\": 8.25, \"instrument\": \"kick\"},\n  {\"time\": 8.25, \"instrument\": \"hihat\"},\n  {\"time\": 8.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:42:17.918776+00:00",
+ "error": null
+}

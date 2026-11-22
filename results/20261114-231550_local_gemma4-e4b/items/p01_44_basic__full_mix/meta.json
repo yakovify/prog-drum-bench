@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-653",
+  "created": 1794691039,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 884,
+   "prompt_tokens_details": {
+    "cached_tokens": 879
+   },
+   "completion_tokens": 2249,
+   "total_tokens": 3133
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 54.501
+   }
+  ],
+  "latency_s": 54.501,
+  "reasoning": "The user wants me to transcribe a short drum passage from an audio clip.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: Tempo in quarter-note beats per minute.\n2. `bars`: Bar structure (start time, time signature, grouping).\n3. `events`: List of drum hits (time, instrument).\n\nI will analyze the audio to determine these parameters.\n\n**Audio Analysis:**\nThe audio is a drum loop.\n\n**1. Tempo (BPM):**\nI need to count the beats. The rhythm seems relatively fast.\nLet's count the beats in a measure.\nThe pattern is: Kick on 1, Snare on 2, Kick on 3, Hihats on 4, 5, 6, 7.\nThe time signature appears to be 7/8.\nThe beat duration seems to be around 0.5 seconds per eighth note.\nIf 7 eighth notes take about 3.5 seconds (7 * 0.5), then 1 quarter note (2 eighth notes) is 1 second.\n7/8 at 120 BPM (quarter notes) would be 7 * 60 / 120 = 3.5 beats per measure.\nLet's check the actual tempo.\n\nCounting the eighth notes:\nThe loop repeats every 7 eighth notes.\nThe duration of one loop is approximately 3.5 seconds.\nBPM = (Beats per minute) = (7 eighth notes / 3.5 seconds) * 60 seconds/minute.\nIf we use quarter notes: 7/8 = 1.75 quarter notes.\nIf the loop is 3.5 seconds, then 1 quarter note = 3.5 / 1.75 = 2 seconds.\nBPM = 60 / 2 = 30 BPM. This is too slow for the perceived tempo.\n\nLet's re-evaluate the timing.\nThe loop duration is approximately 2.5 seconds.\n7 eighth notes in 2.5 seconds.\nTime per eighth note = 2.5 / 7 \u2248 0.357 seconds.\nQuarter note duration = 2 * 0.357 \u2248 0.714 seconds.\nBPM = 60 / 0.714 \u2248 84 BPM.\n\nLet's try to be more precise.\nThe loop starts at 0.0s.\nThe next loop starts around 2.5s.\nDuration = 2.5s.\n7 eighth notes.\nTempo = (7 * 60) / (2.5 * 2) = 168 BPM (if 7 eighth notes = 1 measure). Wait, this is confusing.\n\nLet's use the standard definition: BPM is quarter notes per minute.\nIf 7 eighth notes take 2.5 seconds.\n1 eighth note = 2.5 / 7 seconds.\n1 quarter note = 2 * (2.5 / 7) = 5 / 7 seconds \u2248 0.714 seconds.\nBPM = 60 / (5/7) = 60 * 7 / 5 = 12 * 7 = 84 BPM.\n\nLet's verify the tempo with a tool. The tempo seems to be around 84 BPM.\n\n**2. Bars:**\nThe time signature is 7/8.\nThe grouping is 3+2+2.\n\n**3. Events:**\nI need to transcribe the hits.\n\n*   **Bar 1 (0.0s to ~2.5s):**\n    *   Kick: 0.0s\n    *   Snare: 0.428s (approx)\n    *   Kick: 0.857s (approx)\n    *   Hihats: 1.286s, 1.643s, 2.000s (approx)\n\n*   **Bar 2 (2.5s to ~5.0s):**\n    *   Kick: 2.5s\n    *   Snare: 2.928s (approx)\n    *   Kick: 3.357s (approx)\n    *   Hihats: 3.786s, 4.143s, 4.500s (approx)\n\n*   **Bar 3 (5.0s to ~7.5s):**\n    *   Kick: 5.0s\n    *   Snare: 5.428s (approx)\n    *   Kick: 5.857s (approx)\n    *   Hihats: 6.286s, 6.643s, 7.000s (approx)\n\n*   **Bar 4 (7.5s to ~10.0s):**\n    *   Kick: 7.5s\n    *   Snare: 7.928s (approx)\n    *   Kick: 8.357s (approx)\n    *   Hihats: 8.786s, 9.143s, 9.500s (approx)\n\nLet's refine the timings based on the 84 BPM tempo and 7/8 meter (3+2+2).\nQuarter note = 0.714s. Eighth note = 0.357s.\n\nBar 1:\n1. Kick: 0.0s (Beat 1)\n2. Snare: 0.357 * 2 = 0.714s. Wait, the snare is slightly later than the second eighth note. It seems to be on the second eighth note of the 3+2+2 grouping.\nLet's look at the grouping: 3 eighth notes, 2 eighth notes, 2 eighth notes.\nBeat 1: Kick (0.0s)\nBeat 2: Snare (0.357s)\nBeat 3: Kick (0.714s)\nBeat 4: Hihat (1.071s)\nBeat 5: Hihat (1.428s)\nBeat 6: Hihat (1.785s)\nBeat 7: Hihat (2.142s)\n\nLet's re-examine the audio carefully.\n\n0.0s: Kick\n0.357s: Snare (This seems correct for the second eighth note)\n0.714s: Kick (This seems correct for the third eighth note)\n1.071s: Hihat\n1.428s: Hihat\n1.785s: Hihat\n2.142s: Hihat\n\nWait, the hihats are more evenly spaced.\n0.0s (Kick)\n0.357s (Snare)\n0.714s (Kick)\n1.071s (Hihat)\n1.428s (Hihat)\n1.785s (Hihat)\n2.142s (Hihat)\n\nThe hihats seem to be on the 4th, 5th, 6th, and 7th eighth notes.\n\nLet's check the actual audio timings for the hihats.\n0.0s: Kick\n0.357s: Snare\n0.714s: Kick\n1.071s: Hihat\n1.428s: Hihat\n1.785s: Hihat\n2.142s: Hihat\n\nThis looks consistent.\n\nI will use the calculated timings and structure.\n\n**Final JSON construction.**"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:16:25.283466+00:00",
+ "error": null
+}

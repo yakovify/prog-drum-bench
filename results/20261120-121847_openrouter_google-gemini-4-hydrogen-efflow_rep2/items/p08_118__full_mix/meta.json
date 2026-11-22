@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170230-oRRgPb5BuBSOGIUIoUox",
+  "created": 1795170230,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 988,
+   "completion_tokens": 3199,
+   "total_tokens": 4187,
+   "cost": 0.0254745,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 527,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0254745,
+    "upstream_inference_prompt_cost": 0.001482,
+    "upstream_inference_completions_cost": 0.0239925
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1281,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0254745,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.308
+   }
+  ],
+  "latency_s": 22.308,
+  "reasoning": "**Listening and Transcribing Audio**\n\nI'm currently focusing on meticulously transcribing the audio content. My initial steps involve establishing the tempo and meter by counting beats and bars. I've noted the clip is 20 seconds long, starting with a crash cymbal and kick drum at 0.000.\n\n**Calculating Tempo and Bars**\n\nI've confirmed the 4/4 time signature and a tempo of 120 BPM. The initial section establishes an E minor chord for two bars, followed by G major for two bars, and then A major for two bars, leading into D major. A tom fill precedes the return to E minor.\n\n**Refining Rhythmic Details**\n\nI'm now meticulously dissecting the drum pattern, confirming snare on beats 2 and 4, with a distinctive kick on 1, 3, and 3+. The hi-hat is consistently playing eighth notes, and I've identified the specific bars where crash cymbals occur.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:23:50.485792+00:00",
+ "error": null
+}

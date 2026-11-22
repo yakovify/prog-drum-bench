@@ -1,0 +1,130 @@
+"""Combine repeated runs of the same configuration into one table.
+
+A model does not give the same answer every time, so each configuration is run several times.
+This script groups the result directories by configuration (model + thinking settings) and
+reports, per condition and metric, the mean ± standard deviation across those runs.
+
+    python -m benchmark.repeats      -> writes results/REPEATS.md and results/repeats.json
+
+One run contributes one number per metric (its average over all passages), so the "n" behind
+every mean is the number of runs of that configuration.
+"""
+from __future__ import annotations
+
+import json
+import statistics
+from collections import defaultdict
+from pathlib import Path
+
+from graders.config import GRADER_VERSION
+
+from .paths import RESULTS_DIR
+from .versions import DEFAULT_VERSION, VERSIONS
+
+METRICS = ("parse_ok_rate", "tempo_acc1", "tempo_acc2", "meter_time_acc", "meter_change_f1", "meter_false_change",
+           "grouping_exact", "downbeat_f1", "hits_macro_f1", "v0_score")
+N_PASSAGES = 10  # a full run = every passage x every condition of its version
+
+
+def config_label(run: dict) -> str:
+    """The name of a run's configuration; runs with the same label are repeats of each other.
+
+    `run` is the content of a run.json file. Example label: "google/gemini-3.8-flash [effort=high]".
+    Runs of a non-default benchmark version get it appended ("... @v1"), so versions are never averaged together.
+    """
+    adapter = run["adapter"]
+    if adapter.get("adapter") not in ("openrouter", "local"):  # these two: one config per model
+        label = adapter.get("adapter") or run["run_id"]
+    else:
+        label = adapter["model"]
+        if adapter.get("reasoning_max_tokens"):
+            label += f" [think={adapter['reasoning_max_tokens']}]"
+        elif adapter.get("reasoning_effort"):
+            label += f" [effort={adapter['reasoning_effort']}]"
+    version = run.get("bench_version", DEFAULT_VERSION)
+    return label if version == DEFAULT_VERSION else f"{label} @{version}"
+
+
+def collect(results_dir: Path = RESULTS_DIR) -> dict[str, list[Path]]:
+    """Group the run directories in `results_dir` by configuration label."""
+    # defaultdict(list): asking for a label that is not there yet creates an empty list for it.
+    groups: dict[str, list[Path]] = defaultdict(list)
+    for run_dir in sorted(results_dir.iterdir()):
+        if not (run_dir / "summary.json").exists():
+            continue
+        run = json.loads((run_dir / "run.json").read_text())
+        is_openrouter = run.get("adapter", {}).get("adapter") == "openrouter"
+        n_completed = run.get("n_items_completed", run.get("n_items"))
+        full_run_items = N_PASSAGES * len(VERSIONS[run.get("bench_version", DEFAULT_VERSION)].conditions)
+        if is_openrouter and n_completed != full_run_items:
+            continue  # partial runs (cost-capped / smoke) are excluded
+        groups[config_label(run)].append(run_dir)
+    return groups
+
+
+def _stats(values: list[float]) -> dict:
+    """Mean, standard deviation (0 for a single run), min, max and count of one metric's values."""
+    return {"mean": statistics.mean(values), "sd": statistics.stdev(values) if len(values) > 1 else 0.0,
+            "min": min(values), "max": max(values), "n": len(values)}
+
+
+def summarize(groups: dict[str, list[Path]]) -> dict:
+    """Per configuration: its runs, total cost, and the statistics of every metric per condition."""
+    summary = {}
+    for label, run_dirs in groups.items():
+        values: dict[str, dict[str, list[float]]] = {}  # condition -> metric -> one value per run
+        cost = 0.0
+        for run_dir in run_dirs:
+            run_summary = json.loads((run_dir / "summary.json").read_text())
+            cost += float(run_summary["run"].get("total_cost_usd") or 0)
+            version = run_summary["run"].get("bench_version", DEFAULT_VERSION)  # same for every run of a label
+            for condition in VERSIONS[version].conditions:
+                for metric in METRICS:
+                    value = run_summary["aggregate"][f"{condition}/all"].get(metric)
+                    if value is not None:
+                        # setdefault(key, x): return the entry for `key`, creating it as x if missing.
+                        values.setdefault(condition, {}).setdefault(metric, []).append(value)
+        stats = {}
+        for condition, per_metric in values.items():
+            stats[condition] = {metric: _stats(metric_values) for metric, metric_values in per_metric.items()}
+        summary[label] = {"bench_version": version, "runs": [run_dir.name for run_dir in run_dirs],
+                          "n_runs": len(run_dirs), "cost_usd": round(cost, 4), "stats": stats}
+    return summary
+
+
+def to_markdown(summary: dict) -> str:
+    """The summary as a Markdown table, best configuration (by full-mix v0_score) first."""
+    def full_mix_score(label: str) -> float:
+        return summary[label]["stats"].get("full_mix", {}).get("v0_score", {}).get("mean", 0)
+
+    lines = [f"# Repeated runs (mean ± sd across runs; grader `{GRADER_VERSION}`)", "",
+             "meter_change_f1 = change passages only (p06, p10); meter_false_change = steady passages, lower is better; "
+             "hits_macro_f1 = mean of kick/snare/cymbal F1.", "",
+             "| config | runs | condition | " + " | ".join(METRICS) + " |", "|" + "---|" * (len(METRICS) + 3)]
+    for label in sorted(summary, key=lambda label: -full_mix_score(label)):
+        group = summary[label]
+        for condition in VERSIONS[group["bench_version"]].conditions:
+            cells = []
+            for metric in METRICS:
+                stat = group["stats"].get(condition, {}).get(metric)
+                if stat is None:
+                    cells.append("—")
+                elif group["n_runs"] == 1:
+                    cells.append(f"{stat['mean']:.2f}")
+                else:
+                    cells.append(f"{stat['mean']:.2f} ± {stat['sd']:.2f}")
+            short_condition = {"isolated_drums": "iso", "full_mix": "full"}.get(condition, condition)
+            lines.append(f"| {label} | {group['n_runs']} | {short_condition} | " + " | ".join(cells) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def main() -> None:
+    summary = summarize(collect())
+    (RESULTS_DIR / "repeats.json").write_text(json.dumps(summary, indent=1))
+    markdown = to_markdown(summary)
+    (RESULTS_DIR / "REPEATS.md").write_text(markdown)
+    print(markdown)
+
+
+if __name__ == "__main__":  # true only when this file is run directly, not when it is imported
+    main()

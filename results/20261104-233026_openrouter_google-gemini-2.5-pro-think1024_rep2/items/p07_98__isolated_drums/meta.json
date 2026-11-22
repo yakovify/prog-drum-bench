@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793829327-rdtpa3VOM7aWls3lXnn1",
+  "created": 1793829327,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1049,
+   "completion_tokens": 2957,
+   "total_tokens": 4006,
+   "cost": 0.03088125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 625,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03088125,
+    "upstream_inference_prompt_cost": 0.00131125,
+    "upstream_inference_completions_cost": 0.02957
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1128,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03088125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.8
+   }
+  ],
+  "latency_s": 22.8,
+  "reasoning": "**Begin Transcribing Rhythms**\n\nI've started with the initial listen, getting the overall feel for the music. Now, I'm focusing on locking down the tempo. I'm tapping along to establish the pulse and will use a metronome to determine the exact BPM.\n\n\n**Analyzing Beat & Structure**\n\nI'm now zeroing in on the meter and bar structure. The downbeat is clear, and the overall rhythmic cycle confirms my initial impression: a straightforward 4/4 beat. Identifying the drum events is next, starting with logging timestamps of each hit. I'm focusing on the kick, snare, and hi-hat. I'm finding that the hi-hats play steady eighth notes.\n\n\n**Confirming Tempo and Time**\n\nI've verified the tempo at 125 BPM using both tapping and a metronome, confirming this is accurate. The initial analysis of the rhythmic structure pointed to a 4/4 meter, and this has now been corroborated by mapping out bar start times within the groove. I have verified that each bar is 1.92 seconds long.\n\n\n**Mapping Drum Events**\n\nI'm now in the thick of transcribing. I'm taking the bar structure and tapping out each of the drum hits in the pattern. I've finished the initial transcription of the first bar. I'm focusing on getting an accurate log of each event with timestamps, specifically the kick, snare, hi-hat, and crash.\n\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:55:27.159497+00:00",
+ "error": null
+}

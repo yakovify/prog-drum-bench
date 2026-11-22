@@ -1,0 +1,74 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793827790-RgOOXWDNVFWDDnrL1gvK",
+  "created": 1793827790,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 911,
+   "completion_tokens": 4254,
+   "total_tokens": 5165,
+   "cost": 0.05287,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.05287,
+    "upstream_inference_prompt_cost": 0.001822,
+    "upstream_inference_completions_cost": 0.051048
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1734,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.05287,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": null,
+    "error_code": null,
+    "latency_s": 516.058
+   },
+   {
+    "attempt": 2,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 36.712
+   }
+  ],
+  "latency_s": 554.77,
+  "reasoning": "**Analyzing Drum Patterns**\n\nI'm currently working on deciphering the rhythmic structure of this drum track, aiming to pinpoint its exact tempo and meter. My initial assessment suggests a beat around 120 BPM, and I'm meticulously counting beats to confirm this.\n\n**Confirming Beat Structure**\n\nMy previous assumption of 120 BPM is now confirmed. The precise timing of kick, snare, and hi-hat occurrences aligns perfectly with a standard 4/4 meter. This pattern is consistent across the initial bars analyzed.\n\n**Refining Rhythm Detection**\n\nI've noted a crucial detail: the hi-hat transitions to a ride cymbal around the 8-second mark, coinciding with a crash. This shift, along with other established elements, solidifies the 120 BPM and 4/4 time signature.\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:21:12.067351+00:00",
+ "error": null
+}

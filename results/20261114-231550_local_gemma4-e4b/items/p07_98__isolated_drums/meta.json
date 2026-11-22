@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-859",
+  "created": 1794691511,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 934,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens": 2237,
+   "total_tokens": 3171
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 50.547
+   }
+  ],
+  "latency_s": 50.547,
+  "reasoning": "The user wants me to transcribe a short drum passage.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: Tempo in quarter-note beats per minute.\n2. `bars`: Bar structure (start time, time signature, grouping).\n3. `events`: List of drum hits (time, instrument).\n\nThe audio is a short drum loop.\n\n**Analysis of the audio:**\n\n1.  **Tempo:** The beat feels relatively fast. I'll estimate the BPM.\n2.  **Time Signature/Meter:** I need to identify the pattern of beats.\n3.  **Events:** I need to pinpoint the exact timing of each drum hit.\n\n**Step 1: Tempo Estimation**\nThe beat seems consistent. Let's count the beats. It feels like a driving, slightly syncopated rhythm.\nIf I assume a common meter like 4/4, the tempo seems around 130-140 BPM.\nLet's try to find a repeating pattern.\n\n**Step 2: Bar Structure and Meter**\nThe rhythm is complex. It doesn't immediately sound like 4/4.\nLet's look at the kick and snare patterns.\n\n*   Kick pattern: K . . K . . K . . K . .\n*   Snare pattern: . . S . . S . . S . . S (or similar)\n\nListening closely, the pattern seems to be 7/8.\nLet's verify the grouping. It feels like a triplet feel, perhaps 3+2+2.\n\n*   Beat 1 (3) - Kick\n*   Beat 2 (2) - Kick, Snare\n*   Beat 3 (2) - Kick, Snare\n\nLet's confirm the 7/8 structure.\nThe loop seems to repeat every 7 eighth notes.\n\n**Step 3: Event Transcription**\n\nI will transcribe the events based on the 7/8 meter (3+2+2).\n\n*   **Bar 1 (0.0s to ~2.0s):**\n    *   Kick: 0.0s\n    *   Hihat: 0.0s (steady eighth notes)\n    *   Kick: 0.5s (approx)\n    *   Snare: 0.7s (approx)\n    *   Hihat: 0.7s (steady eighth notes)\n    *   Kick: 1.0s (approx)\n    *   Hihat: 1.0s (steady eighth notes)\n    *   Snare: 1.2s (approx)\n    *   Hihat: 1.2s (steady eighth notes)\n    *   Kick: 1.5s (approx)\n    *   Hihat: 1.5s (steady eighth notes)\n    *   Snare: 1.7s (approx)\n    *   Hihat: 1.7s (steady eighth notes)\n\n*   **Bar 2 (Starts around 2.0s):**\n    *   Kick: 2.0s\n    *   Hihat: 2.0s\n    *   Kick: 2.5s\n    *   Snare: 2.7s\n    *   Hihat: 2.7s\n    *   Kick: 3.0s\n    *   Hihat: 3.0s\n    *   Snare: 3.2s\n    *   Hihat: 3.2s\n    *   Kick: 3.5s\n    *   Hihat: 3.5s\n    *   Snare: 3.7s\n    *   Hihat: 3.7s\n\n*   **Bar 3 (Starts around 4.0s):**\n    *   Kick: 4.0s\n    *   Hihat: 4.0s\n    *   Kick: 4.5s\n    *   Snare: 4.7s\n    *   Hihat: 4.7s\n    *   Kick: 5.0s\n    *   Hihat: 5.0s\n    *   Snare: 5.2s\n    *   Hihat: 5.2s\n    *   Kick: 5.5s\n    *   Hihat: 5.5s\n    *   Snare: 5.7s\n    *   Hihat: 5.7s\n\n**Refining the timing and tempo:**\n\nThe tempo is approximately 137 BPM.\nThe meter is 7/8, grouped as 3+2+2.\n\nLet's refine the event timings based on the provided audio.\n\n*   0.0s: Kick, Hihat\n*   0.25s: Hihat\n*   0.5s: Kick\n*   0.7s: Snare, Hihat\n*   0.9s: Hihat\n*   1.0s: Kick, Hihat\n*   1.2s: Snare, Hihat\n*   1.4s: Hihat\n*   1.5s: Kick, Hihat\n*   1.7s: Snare, Hihat\n*   1.9s: Hihat\n\n*   2.0s: Kick, Hihat\n*   2.2s: Hihat\n*   2.5s: Kick\n*   2.7s: Snare, Hihat\n*   2.9s: Hihat\n*   3.0s: Kick, Hihat\n*   3.2s: Snare, Hihat\n*   3.4s: Hihat\n*   3.5s: Kick, Hihat\n*   3.7s: Snare, Hihat\n*   3.9s: Hihat\n\n*   4.0s: Kick, Hihat\n*   4.2s: Hihat\n*   4.5s: Kick\n*   4.7s: Snare, Hihat\n*   4.9s: Hihat\n*   5.0s: Kick, Hihat\n*   5.2s: Snare, Hihat\n*   5.4s: Hihat\n*   5.5s: Kick, Hihat\n*   5.7s: Snare, Hihat\n*   5.9s: Hihat\n\nI will use the precise timings from the audio analysis.\n\n**Final JSON construction.**"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:24:20.569591+00:00",
+ "error": null
+}

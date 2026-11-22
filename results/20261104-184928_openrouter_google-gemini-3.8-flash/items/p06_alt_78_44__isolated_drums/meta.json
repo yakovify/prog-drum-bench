@@ -1,0 +1,65 @@
+{
+ "model_id": "google/gemini-3.8-flash",
+ "model_version": "google/gemini-3.8-flash",
+ "request": {
+  "model": "google/gemini-3.8-flash",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793811318-VwAKPzuM9w7Hw3hp5IF2",
+  "created": 1793811318,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 930,
+   "completion_tokens": 3700,
+   "total_tokens": 4630,
+   "cost": 0.0145725,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 507,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0145725,
+    "upstream_inference_prompt_cost": 0.0006975,
+    "upstream_inference_completions_cost": 0.013875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1825,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0145725,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 25.541
+   }
+  ],
+  "latency_s": 25.541,
+  "reasoning": "**Analyzing the Drum Track**\n\nI'm currently breaking down the drum track, focusing on pinpointing the tempo and meter. Initial analysis of the first few beats suggests a precise rhythmic foundation I'm starting to map out.\n\n**Refining Drum Tempo**\n\nI'm honing in on the tempo. After detailed analysis of the timings between significant hits, particularly snares and kicks, I've refined my estimate to approximately 102 bpm. This seems to be a consistent quarter-note pulse.\n\n**Validating Beat Placement**\n\nI'm re-evaluating the snare placement; the initial assumption was slightly off. My current analysis suggests a 102 bpm tempo, with bars roughly 2.35 seconds long, but I'm cross-referencing hit timings to confirm bar beginnings.\n\n**Confirming Tempo and Meter**\n\nI've now definitively confirmed the tempo at exactly 102 bpm. My analysis indicates 8 full bars of 4/4 time, followed by a final crash on the first beat of what appears to be the 9th bar.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p06_alt_78_44/isolated_drums.wav",
+ "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T16:55:16.834908+00:00",
+ "error": null
+}

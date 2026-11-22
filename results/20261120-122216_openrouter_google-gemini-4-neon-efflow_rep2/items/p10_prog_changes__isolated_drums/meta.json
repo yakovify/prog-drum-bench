@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170786-RfOk5NsTpv0DWWWteCdq",
+  "created": 1795170786,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 947,
+   "completion_tokens": 6463,
+   "total_tokens": 7410,
+   "cost": 0.099786,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.099786,
+    "upstream_inference_prompt_cost": 0.002841,
+    "upstream_inference_completions_cost": 0.096945
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4755,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.099786,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 54.909
+   }
+  ],
+  "latency_s": 54.909,
+  "reasoning": "**Transcribing Drum Passage**\n\nI'm currently focused on accurately capturing the tempo and bar structures of the drum recording, meticulously noting start times, time signatures, and any specific rhythmic groupings. My next step is to precisely log each drum event with its corresponding time and instrument.\n\n**Defining Drum Patterns**\n\nI'm currently focusing on identifying the precise timing and pattern of drum hits. I've noted initial crashes and kicks, and I'm working to establish the bar structure and tempo based on these recurring events, with an eye on distinguishing between ride and crash cymbal entries.\n\n**Revising Tempo Calculation**\n\nMy earlier BPM assumption seems incorrect. I've identified a pattern of snare hits suggesting closer to 130 BPM. I'm now re-evaluating the bar durations and re-listening to the audio to confirm this new tempo and accurately time the tom fill.\n\n**Verifying Tempo Accurately**\n\nI'm recalculating the BPM. My previous 130 BPM estimate seems high based on the 15-second mark tom fill and the final crash at 16.5 seconds. I'm now exploring 115 BPM and 120 BPM, re-listening to the initial section to pinpoint the exact timing of the crash and snare patterns.\n\n**Confirming Beat Structure**\n\nI'm analyzing the snare patterns to definitively establish the time signature. It appears to be a standard 4/4 rock beat. I've counted four snares between crashes, suggesting two full bars. My current estimation of 130 BPM aligns with the timing of the fill and final crash.\n\n**Finalizing Tempo Calculation**\n\nI've pinpointed 116 BPM as the most accurate tempo. This aligns perfectly with the bar durations and the precise timing of the tom fill leading into the final crash, suggesting an 8-bar structure before the conclusion.\n\n**Adjusting Tempo Precisely**\n\nI'm fine-tuning the BPM, exploring 118 BPM more closely. My current analysis suggests the ride enters on Bar 5 (at 8 seconds), and the final crash lands right at 16 seconds, aligning well with this tempo and an 8-bar structure.\n\n**Confirming Beat Timing**\n\nI've confirmed 120 BPM as the tempo. The rhythmic structure, including the 16th note fill lasting exactly one second and the precise timing of other events like the ride and crash, aligns perfectly with this speed.\n\n**Capturing Rhythmic Detail**\n\nI'm diligently transcribing the precise timing of each kick, snare, and cymbal strike, noting their exact millisecond placement. My focus is on establishing a consistent 4/4 time signature and confirming the 120 BPM tempo through detailed event sequencing.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p10_prog_changes/isolated_drums.wav",
+ "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:33:05.869371+00:00",
+ "error": null
+}

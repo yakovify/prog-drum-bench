@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ProgDrumBench viewer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font:14px/1.4 system-ui,sans-serif;margin:16px auto;max-width:1150px;padding:0 12px;color:#222}
+h1{font-size:20px;margin:0 0 4px} h2{font-size:16px;margin:18px 0 6px}
+table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:3px 7px;text-align:left;white-space:nowrap}
+th{background:#f4f4f4} td.num{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:12px;color:#666} .box{border:1px solid #ddd;border-radius:6px;padding:10px;margin:10px 0;background:#fafafa}
+.ok{color:#0a7d22;font-weight:600} .bad{color:#b3261e;font-weight:600} .meh{color:#a66b00;font-weight:600}
+input[type=text]{width:90px} button{padding:4px 12px;cursor:pointer} label{margin-right:12px}
+.lanes{width:100%;display:block;cursor:pointer} .src{font-weight:600;margin-top:8px}
+#reveal[hidden]{display:none} .wrap{overflow-x:auto}
+</style></head><body>
+<h1>ProgDrumBench v0 viewer</h1>
+<div class="small">10 synthetic drum passages × 2 conditions. Scores: grader v0.2 (meter-change F1 only on change passages). Mean ± sd across repeated runs.</div>
+
+<h2>Leaderboard</h2>
+<div class="wrap"><table id="lb"></table></div>
+
+<h2>Listen</h2>
+<div class="box">
+  <label>Passage <select id="psel"></select></label>
+  <label>Condition <select id="csel"><option value="isolated_drums">isolated drums</option><option value="full_mix">full mix</option></select></label>
+  <label>Model run <select id="rsel"></select></label>
+  <label><input type="checkbox" id="guessmode" checked> guess first</label>
+  <div style="margin-top:8px"><audio id="audio" controls preload="auto" style="width:100%"></audio></div>
+</div>
+
+<div class="box" id="guessbox">
+  <b>Your guess</b> <span class="small">(before revealing)</span><br>
+  <label>BPM (quarter) <input type="text" id="g_bpm" placeholder="e.g. 120"></label>
+  <label>Time signature <input type="text" id="g_ts" placeholder="e.g. 7/8"></label>
+  <label>Grouping <input type="text" id="g_grp" placeholder="e.g. 3+2+2"></label>
+  <button id="revealbtn">Reveal</button>
+</div>
+
+<div id="reveal" hidden>
+  <h2 id="ptitle"></h2>
+  <div class="small" id="pdesc"></div>
+  <div id="yours"></div>
+  <div class="wrap"><table id="cmp"></table></div>
+  <h2>Hits timeline <span class="small">K = kick, S = snare, C = hi-hat/cymbal · model hits green = within ±50 ms of a GT hit of the same class, red = not · grey lines = GT bar lines · click to seek</span></h2>
+  <div id="lanes"></div>
+</div>
+<div id="errs" hidden></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const errs = [];
+window.addEventListener('error', e => { errs.push(String(e.message)); document.getElementById('errs').textContent = errs.join('\n'); });
+const $ = id => document.getElementById(id);
+const CLS = {kick: 'K', snare: 'S', hihat: 'C', cymbal: 'C'};
+const LANES = ['K', 'S', 'C'];
+let revealed = false;
+
+function fmt(x, d = 2) { return x == null ? '—' : x.toFixed(d); }
+function ms(s) { return !s ? '—' : (s.n > 1 ? `${fmt(s.mean)} ± ${fmt(s.sd)}` : fmt(s.mean)); }
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])); }
+
+function buildLeaderboard() {  // shows the condition selected below
+  const c = $('csel').value;
+  const cols = [['v0_score', 'v0 score'], ['tempo_acc1', 'tempo acc'], ['meter_time_acc', 'meter acc'],
+                ['grouping_exact', 'grouping exact'], ['meter_change_f1', 'meter-change F1'], ['hits_macro_f1', 'hits macro-F1']];
+  let h = `<tr><th>config <span class="small">(${c.replace('_', ' ')})</span></th><th>runs</th>` + cols.map(([, n]) => `<th>${n}</th>`).join('') + '</tr>';
+  const ms_ = [...DATA.models].sort((a, b) => ((b.lb[c].v0_score || {}).mean || 0) - ((a.lb[c].v0_score || {}).mean || 0));
+  for (const m of ms_)
+    h += `<tr><td>${esc(m.label)}${m.baseline ? ' <span class="small">(baseline)</span>' : ''}</td><td class="num">${m.n_runs}</td>` +
+      cols.map(([k]) => `<td class="num">${ms(m.lb[c][k])}</td>`).join('') + '</tr>';
+  $('lb').innerHTML = h;
+}
+
+function passageLabel(p) { return guessMode() && !revealed ? `Passage ${p.n} (${p.difficulty})` : `${p.n}. ${p.title}`; }
+function guessMode() { return $('guessmode').checked; }
+function fillPassages() {
+  const cur = $('psel').value;
+  $('psel').innerHTML = DATA.passages.map((p, i) => `<option value="${i}">${esc(passageLabel(p))}</option>`).join('');
+  if (cur) $('psel').value = cur;
+}
+function fillRuns() {
+  const n = Math.max(...DATA.models.map(m => m.runs.length));
+  $('rsel').innerHTML = Array.from({length: n}, (_, i) => `<option value="${i}">repeat ${i + 1}</option>`).join('');
+}
+function cur() { return {p: DATA.passages[+$('psel').value], c: $('csel').value, r: +$('rsel').value}; }
+
+function segs(bars) {  // collapse consecutive identical (ts, grouping)
+  const out = [];
+  for (const b of [...bars].sort((a, b) => a.start - b.start)) {
+    const key = b.ts + '|' + (b.g || []).join('+');
+    if (out.length && out[out.length - 1].key === key) continue;
+    out.push({key, start: b.start, ts: b.ts, g: b.g});
+  }
+  return out;
+}
+function meterStr(bars) {
+  if (!bars || !bars.length) return '—';
+  return segs(bars).map(s => `${s.ts}${s.g ? ' (' + s.g.join('+') + ')' : ''} @${s.start.toFixed(1)}s`).join(' → ');
+}
+function tempoVerdict(pred, gt) {
+  if (pred == null || !isFinite(pred)) return '<span class="bad">—</span>';
+  if (Math.abs(pred - gt) <= 0.02 * gt) return `<span class="ok">${pred} ✓</span>`;
+  for (const [f, n] of [[2, '×2'], [0.5, '×½'], [3, '×3'], [1 / 3, '×⅓'], [1.5, '×3/2'], [2 / 3, '×2/3']])
+    if (Math.abs(pred - gt * f) <= 0.02 * gt * f) return `<span class="meh">${pred} (${n})</span>`;
+  return `<span class="bad">${pred}</span>`;
+}
+function meterVerdict(bars, gtBars) {
+  const a = segs(gtBars).map(s => s.ts + (s.g || []).join('+')).join(','), b = segs(bars || []).map(s => s.ts + (s.g || []).join('+')).join(',');
+  const a2 = segs(gtBars).map(s => s.ts).join(','), b2 = segs(bars || []).map(s => s.ts).join(',');
+  const cls = a === b ? 'ok' : (a2 === b2 ? 'meh' : 'bad');
+  return `<span class="${cls}">${esc(meterStr(bars))}</span>`;
+}
+
+function matchFlags(pred, gt) {  // greedy ±50 ms same-class match; returns array of booleans for pred hits
+  const used = new Set(), flags = [];
+  for (const [t, ins] of pred) {
+    const L = CLS[ins]; let best = -1, bd = 0.05;
+    gt.forEach(([gt_t, gi], j) => { if (CLS[gi] === L && !used.has(j) && Math.abs(gt_t - t) <= bd) { bd = Math.abs(gt_t - t); best = j; } });
+    if (best >= 0) used.add(best);
+    flags.push(L ? best >= 0 : null);
+  }
+  return flags;
+}
+
+function laneSVG(events, flags, p, isGT) {
+  const W = 1100, H = 54, lh = 16, x = t => 30 + (W - 40) * t / p.duration;
+  let s = `<svg class="lanes" viewBox="0 0 ${W} ${H}" data-dur="${p.duration}">`;
+  LANES.forEach((L, i) => { s += `<text x="4" y="${i * lh + 13}" font-size="11">${L}</text><line x1="30" x2="${W - 10}" y1="${i * lh + 9}" y2="${i * lh + 9}" stroke="#eee"/>`; });
+  for (const b of p.bars) s += `<line x1="${x(b.start)}" x2="${x(b.start)}" y1="0" y2="${3 * lh}" stroke="#ccc"/>`;
+  events.forEach(([t, ins], k) => {
+    const L = CLS[ins]; if (!L || t > p.duration) return;
+    const i = LANES.indexOf(L), col = isGT ? '#222' : (flags[k] ? '#0a7d22' : '#d33');
+    s += `<rect x="${x(t) - 1}" y="${i * lh + 2}" width="2.5" height="13" fill="${col}"/>`;
+  });
+  s += `<line class="ph" x1="30" x2="30" y1="0" y2="${H}" stroke="#06c" stroke-width="1.5"/></svg>`;
+  return s;
+}
+
+function render() {
+  const {p, c, r} = cur();
+  const showGuess = guessMode() && !revealed;
+  $('guessbox').hidden = !guessMode() || revealed;
+  $('reveal').hidden = showGuess;
+  $('ptitle').textContent = `${p.n}. ${p.title} — ${c.replace('_', ' ')}`;
+  $('pdesc').textContent = `${p.id} · ${p.difficulty} · ${p.description}`;
+  // your guess
+  const gb = parseFloat($('g_bpm').value), gts = $('g_ts').value.trim(), gg = $('g_grp').value.trim().replace(/\s/g, '');
+  let y = '';
+  if (gb || gts || gg) {
+    const gtSeg = segs(p.bars);
+    const tsOk = gts && gtSeg.some(s => s.ts === gts), gOk = gg && gtSeg.some(s => (s.g || []).join('+') === gg);
+    y = `<div class="box"><b>You:</b> tempo ${gb ? tempoVerdict(gb, p.tempo_bpm) : '—'} · meter ${gts ? `<span class="${tsOk ? 'ok' : 'bad'}">${esc(gts)}</span>` : '—'}` +
+        ` · grouping ${gg ? `<span class="${gOk ? 'ok' : 'bad'}">${esc(gg)}</span>` : '—'}</div>`;
+  }
+  $('yours').innerHTML = y;
+  // comparison table + lanes
+  const key = `${p.id}__${c}`;
+  let t = '<tr><th>source</th><th>tempo (BPM)</th><th>meter / grouping by section</th><th># hits</th><th>hits macro-F1</th><th>item v0</th></tr>';
+  t += `<tr><td><b>Ground truth</b></td><td class="num">${p.tempo_bpm}</td><td>${esc(meterStr(p.bars))}</td><td class="num">${p.events.length}</td><td></td><td></td></tr>`;
+  let lanes = `<div class="src">Ground truth</div>` + laneSVG(p.events, [], p, true);
+  for (const m of DATA.models) {
+    const run = m.runs[Math.min(r, m.runs.length - 1)], it = run && run.items[key];
+    if (!it) continue;
+    const pr = it.pred, rep = Math.min(r, m.runs.length - 1) + 1;
+    const name = `${esc(m.label)} <span class="small">rep ${rep}</span>`;
+    if (!pr) { t += `<tr><td>${name}</td><td colspan="5" class="bad">parse failure: <span class="small">…${esc((it.raw_head || '').slice(-80))}</span></td></tr>`; continue; }
+    t += `<tr><td>${name}</td><td class="num">${tempoVerdict(pr.tempo_bpm, p.tempo_bpm)}</td><td>${meterVerdict(pr.bars, p.bars)}</td>` +
+         `<td class="num">${pr.events.length}</td><td class="num">${fmt(it.hitsF1)}</td><td class="num">${fmt(it.v0)}</td></tr>`;
+    lanes += `<div class="src">${name}</div>` + laneSVG(pr.events, matchFlags(pr.events, p.events), p, false);
+  }
+  $('cmp').innerHTML = t;
+  $('lanes').innerHTML = lanes;
+  document.querySelectorAll('svg.lanes').forEach(svg => svg.addEventListener('click', ev => {
+    const rc = svg.getBoundingClientRect(), fx = (ev.clientX - rc.left) / rc.width * 1100;
+    $('audio').currentTime = Math.max(0, (fx - 30) / 1060 * p.duration); $('audio').play();
+  }));
+}
+
+function loadAudio() { const {p, c} = cur(); $('audio').src = 'data:audio/mpeg;base64,' + p.audio[c]; }
+function tick() {
+  const a = $('audio'), p = cur().p, xx = 30 + 1060 * a.currentTime / p.duration;
+  document.querySelectorAll('svg.lanes .ph').forEach(l => { l.setAttribute('x1', xx); l.setAttribute('x2', xx); });
+  requestAnimationFrame(tick);
+}
+function newItem() { revealed = false; buildLeaderboard(); ['g_bpm', 'g_ts', 'g_grp'].forEach(i => $(i).value = ''); fillPassages(); loadAudio(); render(); }
+
+buildLeaderboard(); fillPassages(); fillRuns(); loadAudio(); render(); requestAnimationFrame(tick);
+$('psel').onchange = newItem; $('csel').onchange = newItem;
+$('rsel').onchange = render; $('guessmode').onchange = () => { fillPassages(); render(); };
+$('revealbtn').onclick = () => { revealed = true; fillPassages(); render(); };
+
+if (location.hash === '#selftest') {  // headless check: guess -> reveal, every view renders, audio decodes
+  const res = [];
+  if (!$('reveal').hidden || $('guessbox').hidden) errs.push('guess mode should hide answers before reveal');
+  $('g_bpm').value = '120'; $('g_ts').value = '7/8'; $('g_grp').value = '3+2+2'; $('revealbtn').click();
+  if ($('reveal').hidden || !$('yours').textContent.includes('You')) errs.push('reveal did not show answers/guess');
+  let n = 0;
+  for (let i = 0; i < DATA.passages.length; i++) for (const c of ['isolated_drums', 'full_mix'])
+    for (let r = 0; r < $('rsel').options.length; r++) {
+      $('psel').value = i; $('csel').value = c; $('rsel').value = r; revealed = true; buildLeaderboard(); render(); n++;
+      if (!document.querySelectorAll('svg.lanes').length) errs.push('no lanes for ' + i + c);
+    }
+  res.push(`${n} views`);
+  const urls = DATA.passages.flatMap(p => Object.values(p.audio).map(a => 'data:audio/mpeg;base64,' + a));
+  Promise.all(urls.map(u => new Promise(ok => { const el = new Audio(); el.preload = 'auto';
+      el.onloadedmetadata = () => ok(el.duration > 1 ? 1 : 0); el.onerror = () => ok(0); el.src = u; })))
+    .then(v => { const good = v.reduce((a, b) => a + b, 0); res.push(`audio ${good}/${urls.length} decoded`);
+      if (good !== urls.length) errs.push('audio failed to load');
+      document.body.setAttribute('data-selftest', (errs.length ? 'FAIL ' + errs.join(' | ') : 'OK ') + ' ' + res.join(', ')); });
+}
+</script></body></html>

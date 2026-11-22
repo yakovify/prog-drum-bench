@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170153-BdBaZIaEOwV9KaNQnNql",
+  "created": 1795170153,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 2392,
+   "total_tokens": 3359,
+   "cost": 0.0193905,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0193905,
+    "upstream_inference_prompt_cost": 0.0014505,
+    "upstream_inference_completions_cost": 0.01794
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 780,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0193905,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 16.977
+   }
+  ],
+  "latency_s": 16.977,
+  "reasoning": "**Listening and Transcribing Audio**\n\nI'm currently focused on accurately transcribing the audio. Initial analysis reveals a steady 4/4 drum beat with accompanying synth bass, playing for approximately 16.5 seconds. I'm now working on determining the precise tempo.\n\n**Refining Drum Beat Analysis**\n\nI've confirmed a 120 BPM tempo based on precise beat timings and established the hi-hat plays steady eighth notes. My current focus is on detailing the kick and snare patterns within each bar, noting their placement relative to the eighth-note hi-hats.\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:22:33.173594+00:00",
+ "error": null
+}

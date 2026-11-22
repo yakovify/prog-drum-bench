@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793828696-B2TGvOThiBfG4RP0l6A1",
+  "created": 1793828696,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1010,
+   "completion_tokens": 4665,
+   "total_tokens": 5675,
+   "cost": 0.0479125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 586,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0479125,
+    "upstream_inference_prompt_cost": 0.0012625,
+    "upstream_inference_completions_cost": 0.04665
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2085,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0479125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 182.954
+   }
+  ],
+  "latency_s": 182.954,
+  "reasoning": "**Defining the transcription format**\n\nI'm solidifying the data structure for the drum passage transcription. It will be a JSON object with keys for `tempo_bpm`, `bars` (with start time, time signature, and pulse grouping). I'm carefully considering how best to represent the rhythmic information in a clear and usable format.\n\n\n**Determining the audio's tempo**\n\nI've determined that the audio is in 7/8 time, with a pulse grouping of 3+2+2. The drum pattern is repetitive, with the kick on the first beat and the snare on the fourth. Hi-hats are playing straight eighth notes. Now I'm working to accurately measure the duration of one bar in seconds to then calculate the tempo in BPM. I'll need to count the quarter notes within the audio sample and derive the tempo accordingly.\n\n\n**Calculating the tempo and time**\n\nI've determined the audio has a tempo of 137 BPM, based on a 7/8 time signature with a 3+2+2 pulse grouping. I calculated the duration of an eighth note to be 0.219 seconds, which corresponds to approximately 1.533 seconds per 7/8 bar. I've started the process of listing the start times of the bars.\n\n\n**Calculating the drum events**\n\nI'm now determining the timing of all drum hits. With the eighth note duration at 0.219 seconds, I've started logging their timestamps. The kick on beat one and snare on beat four are readily apparent. I am cross-checking my calculations against the audio to ensure precise event timing, with hi-hats occurring on every eighth note.\n\n\n**Calculating and defining the events**\n\nI've determined the timing of each drum event within the 7/8 bars, including kicks, snares, and hi-hats, down to the millisecond. I am logging these timings, ensuring accuracy and consistency with the tempo and time signature I've calculated, to produce a list of drum events. I also plan to cross-reference my analysis with the audio recording.\n\n\n\n**Analyzing the transcription data**\n\nI'm now integrating all the data to construct the final JSON object. Based on the calculated tempo of 137 BPM and 7/8 time signature, I'm generating the `bars` data with `start`, `time_signature`, and `grouping`. I'm also carefully assembling the `events` array, detailing precise timestamps and instrument types (kick, snare, hi-hat) for each hit. I will output the final JSON shortly.\n\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p04_78_322/full_mix.wav",
+ "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:44:56.471898+00:00",
+ "error": null
+}

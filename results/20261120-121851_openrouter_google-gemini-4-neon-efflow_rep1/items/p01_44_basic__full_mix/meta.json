@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795169961-iQSmbk8oZELyYR4AYS54",
+  "created": 1795169961,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 917,
+   "completion_tokens": 2765,
+   "total_tokens": 3682,
+   "cost": 0.044226,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.044226,
+    "upstream_inference_prompt_cost": 0.002751,
+    "upstream_inference_completions_cost": 0.041475
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1230,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.044226,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 26.792
+   }
+  ],
+  "latency_s": 26.792,
+  "reasoning": "**Listening to Audio Clip**\n\nI'm currently focused on analyzing the provided audio. My immediate task is to meticulously listen to the 16-second clip to discern its rhythmic characteristics. I'm aiming to identify the tempo and time signature, paying close attention to the prominent kick, snare, hihat, and cymbal sounds, as well as the underlying bass or synth.\n\n**Analyzing Rhythmic Patterns**\n\nI'm digging into the sonic details now. Based on the drum hits, specifically the snare on the 2 and 4 and the kick placement, I've confirmed a 4/4 time signature. The tempo seems to be precisely 120 BPM, with each quarter note lasting 0.5 seconds.\n\n**Confirming Drum Patterns**\n\nI've continued analyzing the drum hits. The pattern of snare on beats 2 and 4, with kicks on 1 and 3, remains consistent, reinforcing the 4/4 time signature and 120 BPM. I'm now verifying if any fills or deviations occur, specifically examining the start of each bar for cymbal crashes.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:19:21.333395+00:00",
+ "error": null
+}

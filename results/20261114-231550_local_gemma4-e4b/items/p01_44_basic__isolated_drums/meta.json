@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-404",
+  "created": 1794690985,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 884,
+   "prompt_tokens_details": {
+    "cached_tokens": 879
+   },
+   "completion_tokens": 1323,
+   "total_tokens": 2207
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 34.33
+   }
+  ],
+  "latency_s": 34.33,
+  "reasoning": "The user wants me to transcribe a short drum passage from an audio clip.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: Tempo in quarter-note beats per minute.\n2. `bars`: Bar structure (start time, time signature, grouping).\n3. `events`: List of drum hits (time, instrument).\n\nI will analyze the audio to determine these parameters.\n\n**Audio Analysis:**\n\n1.  **Tempo:** The beat feels relatively fast. I'll estimate the BPM.\n2.  **Meter/Time Signature:** I need to count the beats in a measure.\n3.  **Events:** I need to pinpoint the exact timing of each drum hit.\n\n*Self-Correction/Refinement during listening:*\nThe passage is a simple drum loop.\n\n*Tempo Estimation:*\nThe rhythm seems consistent. Let's count the beats. It feels like a standard rock/pop beat, maybe around 120-140 BPM.\n\n*Meter Analysis:*\nListening closely, the pattern seems to be 4/4, or perhaps a variation.\nLet's look at the kick and snare pattern.\n\nThe pattern is:\nKick on 1, 2, 3, 4 (or similar)\nSnare on 2 and 4 (if 4/4)\n\nLet's check the timing.\nThe loop seems to be 4 beats long.\n\n*Event Timing:*\nI will start timing from 0.0s.\n\n*Detailed Event Transcription:*\n(Assuming 4/4 time for now, as it's the most common default.)\n\nKick:\n1. ~0.0s\n2. ~0.5s\n3. ~1.0s\n4. ~1.5s\n5. ~2.0s\n6. ~2.5s\n7. ~3.0s\n8. ~3.5s\n\nSnare:\n1. ~0.5s (or slightly after)\n2. ~1.5s (or slightly after)\n3. ~2.5s (or slightly after)\n4. ~3.5s (or slightly after)\n\nHihat:\nConstant eighth notes, or maybe sixteenth notes. It sounds like eighth notes.\n\nLet's refine the timing and BPM.\n\nIf the tempo is 120 BPM, a quarter note is 0.5s.\nIf the tempo is 140 BPM, a quarter note is 0.428s.\n\nThe timing seems closer to 140 BPM.\n\nLet's assume 140 BPM (0.428s per beat).\n\n*Re-evaluating the pattern:*\nThe kick pattern is quite dense.\nKick hits: 0.0, 0.428, 0.856, 1.284, 1.712, 2.140, 2.568, 2.996, 3.424, 3.852...\n\nSnare hits:\nSnare hits seem to align with the 2 and 4 positions of the 4/4 measure.\nSnare 1: ~0.856s (Beat 2)\nSnare 2: ~1.684s (Beat 4)\nSnare 3: ~2.512s (Beat 2)\nSnare 4: ~3.340s (Beat 4)\n\nHihat:\nIt's a steady eighth note pattern.\n0.214, 0.642, 1.070, 1.500, 1.928, 2.356, 2.784, 3.212, 3.640, 4.068...\n\n*Finalizing the structure:*\nTempo: ~140 BPM\nBars: 4/4\nEvents: List all hits.\n\nI will use the precise timings from the audio analysis.\n\nLet's structure the JSON output."
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:15:50.937352+00:00",
+ "error": null
+}

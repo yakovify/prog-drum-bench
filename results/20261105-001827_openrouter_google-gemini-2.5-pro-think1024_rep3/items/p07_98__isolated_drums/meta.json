@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793832169-wpFLvsFUT4gdluLmJov2",
+  "created": 1793832169,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1049,
+   "completion_tokens": 2311,
+   "total_tokens": 3360,
+   "cost": 0.02442125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 625,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.02442125,
+    "upstream_inference_prompt_cost": 0.00131125,
+    "upstream_inference_completions_cost": 0.02311
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1110,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.02442125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 20.97
+   }
+  ],
+  "latency_s": 20.97,
+  "reasoning": "**Beginning Transcription Project**\n\nI'm starting a transcription project. First, I'll carefully listen to the audio to establish tempo, meter, and the instruments involved. Then, I'll use a metronome to nail down the exact tempo by tapping along to the quarter note pulse.\n\n\n**Analyzing the Drum Passage**\n\nI've made progress on transcribing this drum passage. Initial listening confirms a straightforward rock beat in 4/4 with kick on beats 1 and 3, snare on 2 and 4, and steady eighth notes on the hi-hat. I identified a cymbal crash at the beginning. I've noted a distinct change in the second half, possibly a switch from hi-hat to a ride cymbal.\n\n\n**Refining Beat and Tempo**\n\nI've been honing in on the exact tempo. After further listening and BPM analysis, I've confirmed a tempo close to 95 BPM. I also measured the time between snare hits, confirming that 95 BPM fits, though further refinement is possible, to calculate the timestamps more precisely. Now I'm ready to begin the transcription itself.\n\n\n**Defining the Beat Structure**\n\nI'm now zeroing in on the finer details of this drum part. Initial analysis suggested a straightforward rock beat in 4/4, and tapping confirms it's a solid 4/4 meter. I've listened to the audio and confirmed the basic rock structure, which does a 4 beat bar pattern. I am confident that the beat structure consists of a clear kick-snare pattern, with hi-hats in the first section and a ride cymbal in the second. Now I'm carefully counting the exact number of bars in each section to determine the tempo. After re-evaluation, I've estimated the tempo is close to 109 BPM.\n\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:42:49.421469+00:00",
+ "error": null
+}

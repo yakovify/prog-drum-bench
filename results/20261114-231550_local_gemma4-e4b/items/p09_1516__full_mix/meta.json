@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-379",
+  "created": 1794691705,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 934,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens": 1739,
+   "total_tokens": 2673
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 41.65
+   }
+  ],
+  "latency_s": 41.65,
+  "reasoning": "The user wants me to transcribe a short drum passage from an audio clip.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: The tempo in quarter-note beats per minute.\n2. `bars`: The bar structure (start time, time signature, grouping).\n3. `events`: A list of drum hits (time, instrument).\n\nI will analyze the audio to determine these parameters.\n\n**Audio Analysis:**\n\n1.  **Tempo:** The beat feels relatively fast. I'll tap it out. It seems to be around 130-140 BPM. Let's estimate it more precisely.\n2.  **Meter/Time Signature:** The pattern seems to be a repeating groove. I'll count the beats.\n    *   Kick on 1.\n    *   Snare on 2.\n    *   Hihats are consistent.\n    *   The pattern seems to fit a 4/4 or perhaps a 7/8 feel, but the groove is quite steady.\n\nLet's look closely at the groove.\nIt sounds like a standard rock/pop beat, likely 4/4.\n\n*   Kick: 1, 1.5, 2.5, 3.5 (approx)\n*   Snare: 2, 4 (approx)\n*   Hihat: steady eighth notes.\n\nLet's re-evaluate the tempo. If the hihat is at eighth notes, and the snare is on 2 and 4, it's likely 4/4.\n\nLet's try to count the beats in the provided clip. The clip is short.\n\n*   The overall feel is driving.\n*   If I assume 4/4, the tempo seems to be around 137 BPM.\n\n**Bar Structure:**\nThe groove is consistent. It appears to be 4/4.\n\n**Events Transcription:**\nI need to pinpoint the exact times for each hit.\n\n*   **0.0s:** Kick\n*   **0.25s:** Hihat (eighth note)\n*   **0.5s:** Hihat (eighth note)\n*   **0.75s:** Hihat (eighth note)\n*   **1.0s:** Kick\n*   **1.25s:** Hihat (eighth note)\n*   **1.5s:** Hihat (eighth note)\n*   **1.75s:** Hihat (eighth note)\n*   **2.0s:** Snare\n*   **2.25s:** Hihat (eighth note)\n*   **2.5s:** Kick\n*   **2.75s:** Hihat (eighth note)\n*   **3.0s:** Hihat (eighth note)\n*   **3.25s:** Hihat (eighth note)\n*   **3.5s:** Kick\n*   **3.75s:** Hihat (eighth note)\n*   **4.0s:** Snare\n\nWait, the provided audio is very short. I need to transcribe what is present.\n\nLet's refine the timing based on the audio provided.\n\n*   **0.0s:** Kick\n*   **0.125s:** Hihat\n*   **0.25s:** Hihat\n*   **0.375s:** Hihat\n*   **0.5s:** Hihat\n*   **0.625s:** Hihat\n*   **0.75s:** Hihat\n*   **0.875s:** Hihat\n*   **1.0s:** Kick\n*   **1.125s:** Hihat\n*   **1.25s:** Hihat\n*   **1.375s:** Hihat\n*   **1.5s:** Hihat\n*   **1.625s:** Hihat\n*   **1.75s:** Hihat\n*   **1.875s:** Hihat\n*   **2.0s:** Snare\n*   **2.125s:** Hihat\n*   **2.25s:** Hihat\n*   **2.375s:** Hihat\n*   **2.5s:** Kick\n*   **2.625s:** Hihat\n*   **2.75s:** Hihat\n*   **2.875s:** Hihat\n*   **3.0s:** Hihat\n*   **3.125s:** Hihat\n*   **3.25s:** Hihat\n*   **3.375s:** Hihat\n*   **3.5s:** Kick\n*   **3.625s:** Hihat\n*   **3.75s:** Hihat\n*   **3.875s:** Hihat\n\n**Refining Tempo and Meter:**\nThe tempo is consistent. It feels like 137 BPM.\nThe meter is 4/4.\n\n**Bar Structure:**\nStart: 0.0s\nTime Signature: 4/4\nGrouping: null (or [4] if preferred, but null is safer if not compound)\n\n**Events:**\nI will list the events based on the detailed timing above.\n\nLet's structure the JSON output."
+ },
+ "passage_id": "p09_1516",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p09_1516/full_mix.wav",
+ "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:27:43.464291+00:00",
+ "error": null
+}

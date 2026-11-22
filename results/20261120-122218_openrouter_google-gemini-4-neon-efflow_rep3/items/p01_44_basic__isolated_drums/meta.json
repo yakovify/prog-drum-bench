@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170138-4WPp0olixxtFRx6QfGhF",
+  "created": 1795170138,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 917,
+   "completion_tokens": 4269,
+   "total_tokens": 5186,
+   "cost": 0.066786,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.066786,
+    "upstream_inference_prompt_cost": 0.002751,
+    "upstream_inference_completions_cost": 0.064035
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2033,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.066786,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 37.343
+   }
+  ],
+  "latency_s": 37.343,
+  "reasoning": "**Analyzing the Rhythm**\n\nI'm currently dissecting the audio's rhythmic structure, focusing on identifying the tempo, meter, and overall bar organization. My initial assessment points to a roughly 17-18 second duration, with a clear beat beginning at the 0.0 mark marked by a crash cymbal and kick drum.\n\n**Calculating Tempo**\n\nI've refined my BPM estimation to 140. The pattern holds: four bars consistently measure around 6.86 seconds, aligning perfectly with this tempo. I'm now meticulously counting the bars to confirm the overall duration and structure.\n\n**Confirming Bar Structure**\n\nI've confirmed the groove is indeed 4/4 at 140 BPM, spanning 10 bars and ending precisely at 17.14 seconds. I'm now meticulously re-listening to the hi-hat and kick patterns to verify the detailed percussive placement within each bar.\n\n**Revising Tempo Estimate**\n\nI'm re-evaluating my BPM based on a revised bar count. It appears my initial 140 BPM might be slightly off. I'm now considering a tempo closer to 120 BPM, which would better align an 8-bar structure with the observed 16-second duration.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:22:18.193713+00:00",
+ "error": null
+}

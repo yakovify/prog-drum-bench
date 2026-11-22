@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170541-tVCRJRXyUeIMwh6YnLVw",
+  "created": 1795170541,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 947,
+   "completion_tokens": 5891,
+   "total_tokens": 6838,
+   "cost": 0.091206,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.091206,
+    "upstream_inference_prompt_cost": 0.002841,
+    "upstream_inference_completions_cost": 0.088365
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3831,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.091206,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 51.448
+   }
+  ],
+  "latency_s": 51.448,
+  "reasoning": "**Analyzing Rhythmic Elements**\n\nI'm currently immersed in dissecting the audio, focusing intently on its rhythmic foundations. My initial steps involve pinpointing the precise tempo and meter, while simultaneously cataloging the bar structure and identifying key drum occurrences. I'm paying close attention to the initial crash and kick at the 0.000 mark.\n\n**Refining Beat Calculations**\n\nI've confirmed the tempo at 140 BPM and refined my bar calculations. I'm now meticulously tracking each beat within the bars, paying special attention to the drum fills and transitions, like the tom fill around 15 seconds.\n\n**Revising Bar Counts**\n\nI'm recalibrating my bar count following the final crash at 16.286 seconds. It appears my previous assumptions about the total number of beats and bars were slightly off, potentially due to subtle tempo fluctuations or an unexpected meter shift. I'm re-examining the bar divisions.\n\n**Validating Beat Structure**\n\nI'm currently re-evaluating my bar divisions based on the recent detailed beat-by-beat analysis. The discrepancy around the 15-second mark and the final crash at 16.286 suggests a potential deviation from the established 4/4 and 140 BPM, which I'm actively investigating.\n\n**Refining Tempo Assumptions**\n\nI'm questioning my prior 140 BPM calculation. Re-evaluating the timing of the fill and the crash ring-out suggests a slightly slower tempo, possibly around 132.6 BPM, which could better align the bar structures and the observed timestamps. I'm investigating this new tempo.\n\n**Confirming Bar Structure**\n\nI've validated the bar structure at 140 BPM. The precise alignment of the fill ending at 15.429s with bar 10's first beat, and the subsequent crash ring-out, perfectly matches the clip's duration. Every beat and bar is now accounted for.\n\n**Mapping Drum Accents**\n\nI'm now precisely mapping the timing and type of each drum hit within the identified bars. This detailed breakdown, from kick and hi-hat patterns to snare and crash occurrences, is confirming the established rhythmic structure.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p10_prog_changes/isolated_drums.wav",
+ "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:29:01.713016+00:00",
+ "error": null
+}

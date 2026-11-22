@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793826843-ycbv7UkVapUWDveYdiq4",
+  "created": 1793826843,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1073,
+   "completion_tokens": 4584,
+   "total_tokens": 5657,
+   "cost": 0.04718125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 649,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04718125,
+    "upstream_inference_prompt_cost": 0.00134125,
+    "upstream_inference_completions_cost": 0.04584
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1904,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04718125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 34.004
+   }
+  ],
+  "latency_s": 34.004,
+  "reasoning": "**Focusing on Transcription**\n\nI'm currently honing in on the drum part. It's clear the audio has drums, bass, and synth, but the drums are the priority. I've noted a very repetitive pattern, which simplifies things. My focus is now isolating and identifying the kick, snare, and hi-hat.\n\n\n**Calculating the Tempo**\n\nI've determined the time signature is 7/8. I've calculated the tempo to be roughly 116.67 BPM, but I'll double-check using a metronome. I'm tapping along to the eighth note pulse, and then the quarter note pulse to check my calculations. The synth melody is helping maintain the pulse.\n\n\n**Refining the Tempo**\n\nI've been re-evaluating the tempo. A more precise calculation, factoring in the clip's full duration, settles the tempo at approximately 116.02 BPM, which seems to fit the drum pattern and the bass-synth arrangement well. The bar structure is also becoming clearer. The bass and synth patterns contribute to the 7/8 bar length.\n\n\n**Isolating Drum Events**\n\nI'm now zeroing in on the transcription. Based on my analysis, the drum pattern is quite regular. I have isolated the individual drum hits. I've noted that the kick appears on the first and sixth eighth notes, and the snare on the fourth. The hi-hat plays consistent eighth notes, so I'll create a table to log the events.\n\n\n**Mapping the Drum Hits**\n\nI'm now generating the events for the entire clip. I've broken down the one-bar pattern and determined the hit times for the kick, snare, and hi-hats in terms of seconds and eighth notes. I am now applying this pattern to all ten bars of the audio clip. The data are now ready for a table.\n\n\n**Mapping the Transcription**\n\nMy focus has shifted to constructing a comprehensive event list. Having thoroughly analyzed the drum pattern and bar structure, I've determined all hit times. Now, I'm applying the basic event structure I've developed to each of the ten bars in order. I'm ready to organize this into a table for review.\n\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:14:03.085366+00:00",
+ "error": null
+}

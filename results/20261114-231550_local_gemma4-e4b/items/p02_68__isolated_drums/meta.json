@@ -1,0 +1,50 @@
+{
+ "model_id": "gemma4:e4b",
+ "model_version": "gemma4:e4b",
+ "request": {
+  "model": "gemma4:e4b",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "http://localhost:11434/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "chatcmpl-775",
+  "created": 1794691085,
+  "provider": null,
+  "system_fingerprint": "fp_ollama",
+  "finish_reason": "stop",
+  "native_finish_reason": null,
+  "usage": {
+   "prompt_tokens": 844,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens": 1884,
+   "total_tokens": 2728
+  },
+  "cost_usd": null,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 45.902
+   }
+  ],
+  "latency_s": 45.902,
+  "reasoning": "The user wants me to transcribe a short drum passage from an audio clip.\nI need to provide a JSON object containing:\n1. `tempo_bpm`: The tempo in quarter-note beats per minute.\n2. `bars`: The bar structure (start time, time signature, grouping).\n3. `events`: A list of drum hits (time, instrument).\n\nI will analyze the audio to determine these parameters.\n\n**Audio Analysis:**\n\n1.  **Tempo:** The beat feels relatively fast. I'll estimate the BPM.\n2.  **Meter/Time Signature:** I need to count the beats in a measure.\n3.  **Events:** I need to pinpoint the exact timing of each drum hit.\n\n*Self-Correction/Refinement during listening:*\nThe rhythm is a steady, driving beat.\nLet's look at the pattern.\n\nThe pattern seems to be:\nKick on 1, 3, 4 (or similar)\nSnare on 2, 4 (or similar)\nHi-hats are constant.\n\nListening closely, the rhythm is a 4/4 feel, but the specific drum pattern might suggest something else.\n\nLet's count the beats.\nThe main pulse seems to be 4 beats per measure.\n\n*Beat counting:*\n1 - 2 - 3 - 4 | 1 - 2 - 3 - 4 | ...\n\n*Identifying instruments and timing:*\nThe hi-hat is constant.\nKick drum hits:\nAround 0.0s\nAround 0.5s\nAround 1.0s\nAround 1.5s\n...\n\nSnare drum hits:\nAround 0.25s\nAround 0.75s\nAround 1.25s\nAround 1.75s\n\nLet's refine the timing and tempo.\n\nThe tempo seems to be around 137 BPM.\n\nThe meter is 4/4.\n\n**Bar Structure:**\nStart: 0.0s\nTime Signature: 4/4\nGrouping: null (since it's 4/4)\n\n**Events Transcription:**\n\n*   **Bar 1 (0.0s - 1.0s):**\n    *   0.0s: kick\n    *   0.25s: snare\n    *   0.5s: kick\n    *   0.75s: snare\n    *   1.0s: kick (Start of Bar 2)\n\n*   **Bar 2 (1.0s - 2.0s):**\n    *   1.0s: kick\n    *   1.25s: snare\n    *   1.5s: kick\n    *   1.75s: snare\n    *   2.0s: kick (Start of Bar 3)\n\n*   **Bar 3 (2.0s - 3.0s):**\n    *   2.0s: kick\n    *   2.25s: snare\n    *   2.5s: kick\n    *   2.75s: snare\n    *   3.0s: kick (Start of Bar 4)\n\n*   **Bar 4 (3.0s - 4.0s):**\n    *   3.0s: kick\n    *   3.25s: snare\n    *   3.5s: kick\n    *   3.75s: snare\n    *   4.0s: kick (End of clip)\n\n*Note: I need to ensure I capture the hi-hats if they are distinct, but they seem to be a constant background element, often represented by a continuous sound or a very fast pattern. Given the prompt asks for \"every drum hit you can hear,\" I should include the hi-hats if they are clearly audible as distinct hits.*\n\nThe hi-hat is a constant closed hi-hat pattern, likely on every eighth note.\n\nLet's re-evaluate the hi-hats. They are present throughout.\n\nIf I assume the hi-hat is on every eighth note (1/8th notes), the timing would be:\n0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0, 1.125, 1.25, ...\n\nI will include the hi-hats for accuracy.\n\n**Final JSON Construction:**\nTempo: 137 BPM\nBars: [{\"start\": 0.0, \"time_signature\": \"4/4\", \"grouping\": null}]\nEvents: (List of all kicks, snares, and hi-hats)"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-14T21:17:19.797201+00:00",
+ "error": null
+}

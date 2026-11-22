@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170391-MfscTNQ7VUWBTATOUc79",
+  "created": 1795170391,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 3738,
+   "total_tokens": 4675,
+   "cost": 0.058881,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.058881,
+    "upstream_inference_prompt_cost": 0.002811,
+    "upstream_inference_completions_cost": 0.05607
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2080,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.058881,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 32.867
+   }
+  ],
+  "latency_s": 32.867,
+  "reasoning": "**Analyzing Rhythmic Elements**\n\nI'm currently focusing on dissecting the audio clip's rhythmic structure. My initial steps involved transcribing the audio and pinpointing its tempo and meter. I've begun identifying prominent percussive elements, specifically noting the interplay between crash cymbals and the kick drum at the outset, and am now working to chart the recurrence of these crashes.\n\n**Charting Kick and Snare**\n\nI've refined my understanding of the rhythmic structure. The initial crash and kick at 0.0 marked beat one. I've now confirmed a consistent snare pattern, occurring roughly every second, strongly suggesting a 120 BPM tempo in 4/4. I'm currently scrutinizing the precise placement of the kick drum, particularly around beats 2 and 3.\n\n**Confirming Tempo and Meter**\n\nI've validated the 120 BPM tempo and 4/4 meter. My analysis confirms that each 2-second segment represents a full bar. The prominent crash at the 8-second mark aligns perfectly with this structure, reinforcing the established pattern.\n\n**Verifying Bar Consistency**\n\nI've confirmed the 120 BPM and 4/4 meter hold true. My detailed bar-by-bar examination reveals a remarkably consistent pattern, with the kick, snare, and hi-hat placements aligning precisely as expected across the analyzed segments. I'm now ready to move to the next stage of analysis.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p05_78_223/isolated_drums.wav",
+ "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:26:31.742198+00:00",
+ "error": null
+}

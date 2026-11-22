@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793827040-38YaHxaGhZOgI1Lt2N5r",
+  "created": 1793827040,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1049,
+   "completion_tokens": 4273,
+   "total_tokens": 5322,
+   "cost": 0.04404125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 625,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04404125,
+    "upstream_inference_prompt_cost": 0.00131125,
+    "upstream_inference_completions_cost": 0.04273
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2082,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04404125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 29.466
+   }
+  ],
+  "latency_s": 29.466,
+  "reasoning": "**Begin Transcribing Audio**\n\nI've started by familiarizing myself with the audio clip to understand its overall feel. Next, I'm focusing on pinpointing the tempo. I'm tapping along to the quarter note pulse to get a precise BPM reading, using a metronome.\n\n\n**Analyzing the Rhythmic Groove**\n\nI've got a good grasp of the clip's instrumentation and basic feel. It's a rock/pop beat with drums, bass, and a keyboard. I'm homing in on the tempo, which feels steady, in a straight 4/4 meter. I'm using downbeats as reference points. Bar 1 starts at 0.0, and Bar 2 at 1.75s. I'm getting closer to a precise BPM reading.\n\n\n**Calculating the Tempo**\n\nI've determined the tempo to be 137 BPM by tapping the pulse and referencing chord changes. I've confirmed a 4/4 meter with the snare on 2 and 4, and the kick on 1 and 3, which is the standard rock/pop beat. I've also identified and verified bar start times. I'm now setting up a grid based on the tempo to transcribe the drum hits.\n\n\n**Determining Note Onset**\n\nI've carefully listened to the drum part and identified each drum hit's precise onset time. Using the calculated tempo of 137 BPM and a 4/4 meter as a reference, I'm setting up a grid to transcribe the drum events, from kick and snare to hi-hat and cymbal. I've broken down and organized the music into bar segments. I'm now listing the identified drum hits, with their timing within each measure.\n\n\n**Refining Transcriptions**\n\nI've meticulously listened through the audio, confirming the tempo at 137 BPM and a 4/4 meter, then, I transcribed the drum part bar by bar. I went through the entire clip, noting down all the drum events and their onset times. My plan includes an initial analysis, then focusing on time/duration, then specific drum note onset timings.\n\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p09_1516/full_mix.wav",
+ "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:17:20.717526+00:00",
+ "error": null
+}

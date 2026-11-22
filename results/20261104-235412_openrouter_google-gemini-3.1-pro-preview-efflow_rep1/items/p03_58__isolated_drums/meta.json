@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793829363-eSSIrMrPihDKcVn7GQj9",
+  "created": 1793829363,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 836,
+   "completion_tokens": 3758,
+   "total_tokens": 4594,
+   "cost": 0.046768,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 413,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.046768,
+    "upstream_inference_prompt_cost": 0.001672,
+    "upstream_inference_completions_cost": 0.045096
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2054,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.046768,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 31.247
+   }
+  ],
+  "latency_s": 31.247,
+  "reasoning": "**Analyzing Audio Tempo**\n\nI'm currently focused on determining the tempo of the drum passage by meticulously counting the beats. This will be a crucial step in preparing the JSON output with accurate bar and event timing.\n\n**Confirming Tempo Calculation**\n\nI've successfully identified a consistent 0.5-second interval between primary beats. This leads me to believe the tempo is 120 BPM. I'm now cross-referencing this with the full sequence to ensure accuracy for the upcoming JSON output.\n\n**Validating Beat Placement**\n\nI've double-checked the provided event timings against the established 120 BPM and 4/4 time signature. The sequence appears to confirm my initial tempo calculation, and I'm now proceeding with mapping these events accurately.\n\n**Refining Event Timings**\n\nI've observed a consistent pattern of events every 0.250 seconds, confirming the 120 BPM and 4/4 signature. I'm now precisely mapping the kick, snare, and hi-hat placements within each beat, and noted a cymbal crash at 8.000 seconds.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:56:03.123701+00:00",
+ "error": null
+}

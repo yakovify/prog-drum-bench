@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170706-AOSYPBeAxakuwR54sbnC",
+  "created": 1795170706,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 4592,
+   "total_tokens": 5559,
+   "cost": 0.071781,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.071781,
+    "upstream_inference_prompt_cost": 0.002901,
+    "upstream_inference_completions_cost": 0.06888
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2270,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.071781,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 42.263
+   }
+  ],
+  "latency_s": 42.263,
+  "reasoning": "**Listening and Transcribing Audio**\n\nI'm currently focusing on meticulously transcribing the audio. My immediate next step is to accurately determine its tempo and meter by tapping along to the beat, paying close attention to the crash and kick drum at the beginning, and identifying the snare to count the quarter notes.\n\n**Counting Out the Rhythm**\n\nI've successfully identified a pattern of 10 snare hits before a crash at approximately 9.09 seconds. This leads me to calculate a tempo of 132 BPM. I'm now scrutinizing the finer details of the beat, particularly the hi-hat and snare interplay, to confirm the exact meter.\n\n**Revising Tempo Calculation**\n\nMy prior BPM calculation seems to be slightly off. The placement of the crash cymbal at 9.09 seconds, rather than aligning perfectly with the expected beat 1 of bar 6 at 132 BPM, suggests a need to re-evaluate the tempo. I'm now re-examining the initial beats and the snare/kick interplay to confirm the true tempo and meter.\n\n**Re-analyzing Bar Structure**\n\nI've identified a discrepancy in my previous bar count. Upon closer inspection, the initial section appears to be five bars, not six, followed by four bars of 4/4, a fill, and a final bar. This suggests my tempo calculation of 132 BPM is consistent across these revised sections. I am now focusing on the detailed hi-hat, kick, and snare interplay to confirm this structure.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p09_1516/isolated_drums.wav",
+ "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:31:46.013000+00:00",
+ "error": null
+}

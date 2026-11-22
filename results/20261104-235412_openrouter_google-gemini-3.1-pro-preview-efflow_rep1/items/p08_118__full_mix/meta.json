@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-3.1-pro-preview",
+ "model_version": "google/gemini-3.1-pro-preview",
+ "request": {
+  "model": "google/gemini-3.1-pro-preview",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793832017-Mzao0p326fS9lYY8BdDs",
+  "created": 1793832017,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 925,
+   "completion_tokens": 2786,
+   "total_tokens": 3711,
+   "cost": 0.035282,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 502,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.035282,
+    "upstream_inference_prompt_cost": 0.00185,
+    "upstream_inference_completions_cost": 0.033432
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1335,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.035282,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 25.64
+   }
+  ],
+  "latency_s": 25.64,
+  "reasoning": "**Analyzing Audio Input**\n\nI'm currently focused on transcribing the drum passage you've provided. My immediate task is to break down the audio, identifying tempo and bar structure. I'm then meticulously noting each drum event, including its precise timing and instrument, to build the JSON output.\n\n**Refining Tempo and Meter**\n\nI've successfully confirmed the tempo at approximately 140 BPM and identified a consistent 4/4 time signature. My current focus is on mapping the precise timing of each drum hit within this framework, ensuring accurate quantization for the JSON representation.\n\n**Mapping Drum Events**\n\nI've refined the mapping of drum events, noting that the hi-hats follow an eighth-note pattern. My focus has shifted to programmatically generating the standard 4/4 beats at 140 BPM, ensuring accuracy for the JSON output.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:40:17.508941+00:00",
+ "error": null
+}

@@ -1,0 +1,65 @@
+{
+ "model_id": "google/gemini-3.8-flash",
+ "model_version": "google/gemini-3.8-flash",
+ "request": {
+  "model": "google/gemini-3.8-flash",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793811535-LwElTwQsqk8Emk0meCSU",
+  "created": 1793811535,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 925,
+   "completion_tokens": 3104,
+   "total_tokens": 4029,
+   "cost": 0.01233375,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 502,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01233375,
+    "upstream_inference_prompt_cost": 0.00069375,
+    "upstream_inference_completions_cost": 0.01164
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1298,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.01233375,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 17.395
+   }
+  ],
+  "latency_s": 17.395,
+  "reasoning": "**Analyzing Initial Audio Layers**\n\nI'm currently breaking down the foundational elements of the audio. My immediate focus is on dissecting the drum track, specifically identifying its tempo and meter. I've pinpointed the initial kick and cymbal at the very beginning, and I'm now working on isolating the snare hits to establish a clearer rhythmic pulse.\n\n**Confirming Drum Pattern**\n\nI've refined my analysis and confirmed a standard rock/funk beat. The meter is indeed 4/4, with the tempo locked in at 112 BPM. I've mapped out the downbeats and the core rhythmic structure, now I'm digging into the hi-hat patterns and any syncopated elements.\n\n**Refining Rhythmic Details**\n\nI'm re-evaluating the kick pattern, as initial timing estimates felt off. Specifically, I'm questioning if a kick falls on the \"and\" of beat 2 or the start of beat 3. I'm cross-referencing with the bassline and will then analyze the tom fill in bar 8.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T16:58:55.376013+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170363-H3ZdEqTDN6ym6kLuzGxZ",
+  "created": 1795170363,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 967,
+   "completion_tokens": 3595,
+   "total_tokens": 4562,
+   "cost": 0.056826,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 508,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.056826,
+    "upstream_inference_prompt_cost": 0.002901,
+    "upstream_inference_completions_cost": 0.053925
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1675,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.056826,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 31.262
+   }
+  ],
+  "latency_s": 31.262,
+  "reasoning": "**Analyzing Sonic Textures**\n\nI'm currently dissecting the audio, focusing on its rhythmic underpinnings and harmonic progressions. My initial assessment suggests a distinct groove, potentially in an unusual time signature, and I'm actively verifying this by counting beats and mapping chord changes within the first few seconds.\n\n**Validating Rhythmic Hypothesis**\n\nI've confirmed the harmonic progression: E, G, A, D, E. The durations suggest 2 bars per chord. My latest analysis strongly points to a 7/8 time signature at approximately 118 BPM, fitting neatly within the 18-second duration.\n\n**Refining Temporal Calculations**\n\nMy latest analysis confirms that 118 BPM aligns incredibly well with the observed chord changes and overall duration. I've precisely mapped out each bar's start and end points, revealing a consistent pattern fitting the 7/8 meter. The initial eighth notes of the first bar are also lining up with the audio cues.\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p07_98/full_mix.wav",
+ "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:26:02.816482+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170313-EdCFQFFIJOQDFg9soM3f",
+  "created": 1795170313,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 3238,
+   "total_tokens": 4175,
+   "cost": 0.051381,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.051381,
+    "upstream_inference_prompt_cost": 0.002811,
+    "upstream_inference_completions_cost": 0.04857
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1428,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.051381,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 29.65
+   }
+  ],
+  "latency_s": 29.65,
+  "reasoning": "**Listening and Transcribing Audio**\n\nI'm starting by meticulously listening to the audio clip. My initial focus is on transcribing the content accurately. I've begun by noting the exact start time and the instruments present at that moment.\n\n**Calculating Tempo and Beat**\n\nI've been focusing on the drum pattern, particularly the snares. By timing the intervals between them and the second crash cymbal, I've calculated the tempo to be approximately 110 BPM, with a quarter note lasting about 0.545 seconds.\n\n**Confirming Rhythmic Structure**\n\nI've verified that the established tempo of 110 BPM and 4/4 time signature accurately describe the audio's duration and rhythmic phrasing. My analysis confirms the same one-bar pattern repeats across all eight bars, with the initial crash cymbal placement on beat one of the first bar.\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p04_78_322/isolated_drums.wav",
+ "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:25:12.751953+00:00",
+ "error": null
+}

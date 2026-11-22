@@ -1,0 +1,74 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793831957-hQUebIm16EWlFQxGbmjv",
+  "created": 1793831957,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 953,
+   "completion_tokens": 3439,
+   "total_tokens": 4392,
+   "cost": 0.03558125,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 529,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03558125,
+    "upstream_inference_prompt_cost": 0.00119125,
+    "upstream_inference_completions_cost": 0.03439
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2203,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03558125,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": null,
+    "error_code": null,
+    "latency_s": 605.294
+   },
+   {
+    "attempt": 2,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.407
+   }
+  ],
+  "latency_s": 629.701,
+  "reasoning": "**Determining Tempo & Rhythm**\n\nI'm currently focused on transcribing a brief drum solo. My initial step involves identifying the tempo. I'm tapping along to the quarter note pulse to pinpoint the BPM. The hi-hat appears to be playing eighth notes. Counting, I'm at 1 & 2 & 3 &...\n\n\n**Refining Metrical Analysis**\n\nI've moved beyond just identifying the BPM; I am now refining the metrical analysis. The initial 4/4 meter felt off, but by listening closely to the accents, a 7/8 pattern emerged. The kick lands on the first beat, the snare hits on the 'and' of beat two and on the fourth beat, which can be grouped as 3+2+2. The hi-hat remains consistent with continuous eighth notes. I am now calculating the tempo based on the duration of the 7/8 bar.\n\n\n**Calculating Tempo & Meter**\n\nI've been working to transcribe the drum passage. I confirmed my 7/8 metrical analysis; the kick lands on the first beat of each bar, the snare on the 'and' of beat two and on the fourth beat, grouped as 3+2+2, and the hi-hat plays continuous eighth notes. To determine the tempo, I calculated the duration of a 7/8 bar at approximately 2.189 seconds. This led me to a tempo of roughly 96 BPM (quarter note pulse), which I verified to align with the audio.\n\n\n**Analyzing Transcription Timing**\n\nI've now moved on to the actual drum transcription. I'm focusing on precisely timing each drum event within the 7/8 meter at 96 BPM. This includes the kick drum on beat 1, the snare on beats 4 and 6, the continuous hi-hat eighth notes, and the initial crash. I'm now listing all the events with accurate timing.\n\n\n**Finalizing Drum Transcription**\n\nI'm now putting the finishing touches on the drum passage transcription. I've pinpointed the 7/8 meter at 96 BPM (3+2+2). I calculated the precise timings of each drum event. I verified the crash is at the beginning of the first bar. I'm finalizing the exact timings of the kicks, snares and hi-hats in bars 1-6. This gives me a highly accurate transcription.\n\n\n**Finalizing Transcription Timing**\n\nI'm now determining all the precise timings of each drum hit within the 7/8 meter at 96 BPM. I've finished listing all the events for each bar, from the crash on the first beat to the kick, snares, and hi-hats in bars 1-6. I'm satisfied that this gives me a highly accurate transcription.\n\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T22:29:09.770187+00:00",
+ "error": null
+}

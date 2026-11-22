@@ -1,0 +1,18 @@
+{
+ "model_id": "constant",
+ "model_version": "constant.v1",
+ "request": {
+  "params": {
+   "bpm": 120.0
+  }
+ },
+ "response_meta": {},
+ "passage_id": "p10_prog_changes",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p10_prog_changes/isolated_drums.wav",
+ "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T16:35:38.819754+00:00",
+ "error": null
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://progdrumbench.local/schema/model_output.v0.json",
+  "title": "ProgDrumBench v0 normalized model output",
+  "description": "What every adapter must return after normalization. Times are seconds from the start of the audio file. tempo_bpm is QUARTER-NOTE BPM regardless of the meter denominator. Each bars[] entry marks the start of a bar whose time_signature/grouping stays in force for every following bar until the next entry; listing every bar or only the change points are both valid.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tempo_bpm", "bars", "events"],
+  "properties": {
+    "schema_version": {"const": "progdrumbench.model_output.v0"},
+    "tempo_bpm": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000},
+    "bars": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "time_signature"],
+        "properties": {
+          "start": {"type": "number", "minimum": 0},
+          "time_signature": {"type": "string", "pattern": "^[1-9][0-9]?/(1|2|4|8|16|32)$"},
+          "grouping": {
+            "description": "Pulse grouping in units of 1/denominator; must sum to the numerator. null/absent = not stated.",
+            "type": ["array", "null"],
+            "items": {"type": "integer", "minimum": 1},
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["time", "instrument"],
+        "properties": {
+          "time": {"type": "number", "minimum": 0},
+          "instrument": {"enum": ["kick", "snare", "hihat", "cymbal", "tom"]}
+        }
+      }
+    }
+  }
+}

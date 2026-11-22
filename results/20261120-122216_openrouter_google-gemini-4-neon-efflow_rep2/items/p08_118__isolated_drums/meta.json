@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170623-8DtiOnEiPmeh4t39Jebv",
+  "created": 1795170623,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 988,
+   "completion_tokens": 5031,
+   "total_tokens": 6019,
+   "cost": 0.078429,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 527,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.078429,
+    "upstream_inference_prompt_cost": 0.002964,
+    "upstream_inference_completions_cost": 0.075465
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2909,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.078429,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 45.118
+   }
+  ],
+  "latency_s": 45.118,
+  "reasoning": "**Analyzing Audio Data**\n\nI'm currently listening to the audio clip to transcribe its content. My focus is on identifying the tempo and meter of the approximately 19-20 second piece, and I've already noted a repeating drum groove featuring kick and crash at the outset, followed by hi-hat eighth notes.\n\n**Refining Tempo Estimate**\n\nI'm focusing on precise beat timings now. Initially, I considered 120 BPM based on the first two major cymbal hits, but closer examination of subsequent crashes suggests a slight adjustment might be needed. I'm meticulously noting each hit to lock in the tempo and meter.\n\n**Locking Tempo Value**\n\nI'm zeroing in on the precise BPM now. My calculations, based on the snare patterns and crash placements, point strongly towards 125 BPM, with 4/4 time. The bar lengths seem to align perfectly with this estimate.\n\n**Revising Tempo Calculation**\n\nI'm reconsidering the tempo. The recent tom fill and subsequent crash around 16.3 seconds don't quite align with 125 BPM. I'm now exploring faster tempos, possibly around 128 or 130 BPM, to better fit the timing of these fills.\n\n**Confirming Tempo Calculation**\n\nI've double-checked the bar lengths. The groove before the fill is indeed four bars. The fill itself appears to occupy the last two beats of a bar, followed by a full bar of groove before the final crash. This confirms my 125 BPM and 4/4 meter estimate.\n\n**Finalizing Tempo Analysis**\n\nI've confirmed the 125 BPM and 4/4 meter. The complex snare and tom fills, precisely placed within bar structures, now perfectly align with this established tempo. This analysis is now complete.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p08_118/isolated_drums.wav",
+ "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:30:23.675307+00:00",
+ "error": null
+}

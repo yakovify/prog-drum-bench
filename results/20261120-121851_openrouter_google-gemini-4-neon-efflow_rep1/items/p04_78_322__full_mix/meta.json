@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-neon",
+ "model_version": "google/gemini-4-neon",
+ "request": {
+  "model": "google/gemini-4-neon",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170142-C1is4rKhbB2TkCir16Vb",
+  "created": 1795170142,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 937,
+   "completion_tokens": 4497,
+   "total_tokens": 5434,
+   "cost": 0.070266,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.070266,
+    "upstream_inference_prompt_cost": 0.002811,
+    "upstream_inference_completions_cost": 0.067455
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2714,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.070266,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 42.065
+   }
+  ],
+  "latency_s": 42.065,
+  "reasoning": "**Listening to Audio Clip**\n\nI'm currently focusing on analyzing the provided audio clip. My initial assessment indicates it's an 18-second piece featuring drums, bass, and a synth. I've begun by noting the presence of a kick drum and cymbal at the start and am now actively tapping along to determine the tempo and meter.\n\n**Analyzing Chord Changes**\n\nI've identified five distinct chord changes, each lasting approximately 3.4 seconds. I'm now dissecting the rhythmic patterns within these segments, attempting to pinpoint the exact beat subdivisions and determine the overall time signature.\n\n**Verifying Meter and Rhythm**\n\nI've now confirmed each chord lasts two bars, not 1.7 seconds as previously thought. My analysis reveals a clear 7/8 meter, broken down into 3+2+2. I'm refining the precise placement of drum hits within this framework now.\n\n**Confirming Tempo and Meter**\n\nI've now precisely confirmed the meter as 7/8, with each chord change lasting exactly two bars. My final calculations indicate a tempo of 120 BPM, aligning perfectly with the audio timestamps and the observed 3+2+2 subdivision.\n\n**Listening to Drums**\n\nI'm now meticulously examining the drum pattern within each bar, focusing on discerning the exact placement of kicks and snares. My current hypothesis suggests a kick on beat 1 and beat 5, with snares appearing on beats 4 and 6 within the 7/8 structure.\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p04_78_322/full_mix.wav",
+ "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:22:22.559360+00:00",
+ "error": null
+}

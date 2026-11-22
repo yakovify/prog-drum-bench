@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-4-hydrogen",
+ "model_version": "google/gemini-4-hydrogen",
+ "request": {
+  "model": "google/gemini-4-hydrogen",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1795170117-YupoOBZJmbIAZum5p1Aq",
+  "created": 1795170117,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 994,
+   "completion_tokens": 3377,
+   "total_tokens": 4371,
+   "cost": 0.0268185,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 533,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0268185,
+    "upstream_inference_prompt_cost": 0.001491,
+    "upstream_inference_completions_cost": 0.0253275
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1606,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0268185,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.907
+   }
+  ],
+  "latency_s": 22.907,
+  "reasoning": "**Analyzing Audio Data**\n\nI'm currently dissecting a short drum recording, roughly 17 seconds and seemingly in 4/4 time with a tempo around 120 bpm. I've identified the initial events at the 0.000-second mark: a crash cymbal and a kick drum. My next step is to precisely map out the beat progression from this point.\n\n**Mapping Drum Sequence**\n\nI've confirmed the tempo at 120 BPM and a 4/4 time signature, with the pattern starting precisely at 0.000. The audio includes a distinct eighth-note hi-hat pattern, and I'm now meticulously transcribing the kick, snare, and cymbal placements within each bar, starting with the initial crash and kick.\n\n**Refining Beat Placement**\n\nI'm zeroing in on the precise kick drum occurrences. Initial suspicions about a kick at 0.750 and 1.000 seem confirmed, but I'm re-evaluating the exact timing of each kick within the bars, focusing on consistency across the identified loop.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p06_alt_78_44/isolated_drums.wav",
+ "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-20T10:21:57.761688+00:00",
+ "error": null
+}

@@ -1,0 +1,68 @@
+{
+ "model_id": "google/gemini-2.5-pro",
+ "model_version": "google/gemini-2.5-pro",
+ "request": {
+  "model": "google/gemini-2.5-pro",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "max_tokens": 1024
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1793827880-L0PLPnlsNPmLzSRUt9NU",
+  "created": 1793827880,
+  "provider": "Google AI Studio",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 933,
+   "completion_tokens": 3783,
+   "total_tokens": 4716,
+   "cost": 0.03899625,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 509,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03899625,
+    "upstream_inference_prompt_cost": 0.00116625,
+    "upstream_inference_completions_cost": 0.03783
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1557,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03899625,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 113.221
+   }
+  ],
+  "latency_s": 113.221,
+  "reasoning": "**Determining Tempo & Rhythm**\n\nI'm starting by establishing the tempo. I'll tap to the quarter notes to get the BPM. The hi-hat's eighth notes will help. I'm counting to get a handle on the basic rhythm.\n\n\n**Analyzing Time Signature**\n\nI've determined the time signature is 7/8. The kick lands on the first beat and the snare on the fourth, and I've identified an accent pattern of 3+2+2. Now I'm checking the tempo; I think it is 137 BPM. I'm cross-referencing eighth-note taps at 274 BPM, and it seems the math is holding up. I'm verifying the duration of each bar and comparing.\n\n\n**Confirming Tempo & Structure**\n\nNow I have a clearer picture. It is 7/8 at 137 BPM. This checks out by my calculations and listening. I've broken down each bar, verifying start times and durations. The grouping is 3+2+2, and the meter stays consistent. Now I'm ready to transcribe the drum events, beat by beat.\n\n\n**Calculating Bar Durations**\n\nI'm now calculating each bar's precise start time by cross-referencing my 137 BPM tempo and 7/8 time signature. This means the start times are around 0.0s, 1.533s, and so on. Also, the pattern feels constant, and the time signature remains the same. I've broken down each second by second, and will now describe the drum events. I'm focusing on the kick, snare, and hi-hat.\n\n\n**Calculating Event Start Times**\n\nI'm now determining event start times, focusing on the kick, snare, and hi-hat. I'm noting variations from the basic pattern, bar by bar. I'm transcribing the drum events. I'm focusing on finding each event. I'm building a map. I'm confirming that the pattern is consistent.\n\nI'm now breaking down each second of audio, event by event. I'm building out start times to the nearest millisecond. I'm ready to transcribe all drum events, beat-by-beat.\n\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-11-04T21:31:20.322016+00:00",
+ "error": null
+}
