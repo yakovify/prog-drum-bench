@@ -46,7 +46,20 @@ FAMILY_STYLE: dict[str, tuple[str, str]] = {
 FALLBACK_COLORS = ("#5c7c99", "#b06d4f", "#5e8c61", "#8c5e8a", "#9c7c38")
 
 _CONFIG_RE = re.compile(r"^(?P<base>.+?)(?:\s+\[(?P<effort>[^\]]+)\])?(?:\s+@(?P<ver>\S+))?$")
-EFFORT_ORDER = {"low": 0, "medium": 1, "default": 2, "high": 3, "xhigh": 4, "max": 5}
+EFFORT_ORDER = {"none": -2, "minimal": -1, "low": 0, "medium": 1, "default": 2, "high": 3, "xhigh": 4, "max": 5}
+
+
+def _nice_ticks(actual_max: float, default_ticks: list[float]) -> list[float]:
+    """Return 5–7 clean descending ticks from >= actual_max down to 0."""
+    if actual_max <= default_ticks[0]:
+        return list(default_ticks)
+    raw_step = actual_max / 6.0
+    mag = 10 ** math.floor(math.log10(raw_step))
+    norm = raw_step / mag
+    step = (1.0 if norm <= 1.0 else 2.0 if norm <= 2.0 else 2.5 if norm <= 2.5 else 5.0 if norm <= 5.0 else 10.0) * mag
+    top = math.ceil(actual_max / step) * step
+    n_steps = int(round(top / step))
+    return [round(max(0.0, top - i * step), 4) for i in range(n_steps + 1)]
 
 
 def parse_config_label(label: str) -> tuple[str, str]:
@@ -268,15 +281,12 @@ def render_svg(data: dict, metric_key: str, condition: str = "full_mix") -> str:
     ticks_x: list[float] = list(cfg["ticks"])
     max_x = ticks_x[0]
 
-    # Auto-expand X axis if a future model exceeds the default tick range.
+    # Auto-expand X axis with clean ticks if any model exceeds the default range.
     valid_models = [m for m in data["models"] if m.get(field) is not None and m["scores"][condition]["mean"] is not None]
     if valid_models:
         actual_max = max(float(m[field]) for m in valid_models)
-        if actual_max > max_x:
-            step = ticks_x[0] - ticks_x[1]
-            top_x = math.ceil(actual_max / step) * step
-            ticks_x = [round(top_x - i * step, 4) for i in range(int(round(top_x / step)) + 1)]
-            max_x = ticks_x[0]
+        ticks_x = _nice_ticks(actual_max, ticks_x)
+        max_x = ticks_x[0]
 
     W, H = 900, 520
     pad_l, pad_r, pad_t, pad_b = 76, 44, 62, 76

@@ -191,7 +191,7 @@ window.addEventListener('error', e => { errs.push(String(e.message)); document.g
 const $ = id => document.getElementById(id);
 const CLS = {kick: 'K', snare: 'S', hihat: 'C', cymbal: 'C'};
 const LANES = ['K', 'S', 'C'];
-const EFFORT_ORDER = {low: 0, medium: 1, default: 2, high: 3, xhigh: 4, max: 5};
+const EFFORT_ORDER = {none: -2, minimal: -1, low: 0, medium: 1, default: 2, high: 3, xhigh: 4, max: 5};
 let revealed = false;
 let activeAxis = 'cost';
 let pinnedLabel = null;
@@ -259,23 +259,25 @@ function placeLabels(points, left, right, top, bottom, reserved = []) {
   return out;
 }
 
+function niceTicks(actualMax, defaultTicks) {
+  if (actualMax <= defaultTicks[0]) return [...defaultTicks];
+  const raw = actualMax / 6;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const n = raw / mag;
+  const step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+  const top = Math.ceil(actualMax / step) * step;
+  const count = Math.round(top / step);
+  return Array.from({length: count + 1}, (_, i) => Math.max(0, Math.round((top - i * step) * 10000) / 10000));
+}
+
 function renderChart() {
   const c = $('csel').value;
   const ax = AXES[activeAxis];
   const field = ax.field;
   const valid = DATA.models.filter(m => !m.baseline && m[field] != null && m.lb[c] && m.lb[c].v0_score);
   let ticksX = [...ax.ticks];
-  let maxX = ticksX[0];
-  if (valid.length) {
-    const actualMax = Math.max(...valid.map(m => m[field]));
-    if (actualMax > maxX) {
-      const step = ticksX[0] - ticksX[1];
-      const topX = Math.ceil(actualMax / step) * step;
-      ticksX = [];
-      for (let v = topX; v >= -1e-6; v -= step) ticksX.push(Math.max(0, Math.round(v * 10000) / 10000));
-      maxX = ticksX[0];
-    }
-  }
+  if (valid.length) ticksX = niceTicks(Math.max(...valid.map(m => m[field])), ticksX);
+  const maxX = ticksX[0];
 
   const W = 900, H = 500, padL = 74, padR = 42, padT = 56, padB = 72;
   const pw = W - padL - padR, ph = H - padT - padB;
