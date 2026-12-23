@@ -101,3 +101,15 @@ def test_bench_versions_are_recorded_and_never_mixed(tmp_path, monkeypatch):
     summary = repeats.summarize(repeats.collect(tmp_path / "res"))
     assert set(summary) == {"constant", "constant @vtest"}
     assert set(summary["constant @vtest"]["stats"]) == {"full_mix"}
+
+
+@needs_audio
+def test_repeats_skips_runs_with_crashed_items(tmp_path):
+    from benchmark import repeats
+    from benchmark.runner import load_items, run
+    from models.base import Adapter
+    from models.registry import make_adapter
+    items = load_items(["p01_44_basic"])
+    run(make_adapter("constant"), items, tmp_path / "ok")
+    run(Adapter(), items, tmp_path / "crashed")  # base predict() raises: every item is saved with error.txt
+    assert set(repeats.collect(tmp_path)) == {"constant"}
