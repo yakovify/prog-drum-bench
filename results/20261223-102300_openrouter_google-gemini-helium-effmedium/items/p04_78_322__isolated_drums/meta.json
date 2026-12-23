@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014327-h9JaAfXZ04RLXHJYMZiL",
+  "created": 1798014327,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1045,
+   "completion_tokens": 3865,
+   "total_tokens": 4910,
+   "cost": 0.030555,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 553,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.030555,
+    "upstream_inference_prompt_cost": 0.0015675,
+    "upstream_inference_completions_cost": 0.0289875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2169,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.030555,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 23.483
+   }
+  ],
+  "latency_s": 23.483,
+  "reasoning": "**Analyzing initial drum beat structure**\n\nI am now closely examining the timing and overall layout of the audio clip. By mapping out the initial cymbal crash, kick drum, and subsequent hi-hat patterns within this short timeframe, I can establish a reliable rhythmic grid for the complete transcription.\n\n**Calculating precise tempo and bar lengths**\n\nI am tapping along to establish the exact groove and BPM. By measuring the intervals between the opening crash, intermediate snares, and the second crash at eight seconds, I've confirmed a steady four-bar 4/4 structure running at roughly 120 BPM for this transcription.\n\n**Refining rhythmic subdivisions and timing**\n\nI am verifying the exact micro-timing of the kick, snare, and eighth-note hi-hat placements against the 120 BPM grid. By precisely mapping each hit within the first two bars, I am ensuring the upcoming transcription accurately captures the underlying groove and syncopation.\n\n**Mapping standard beat patterns and tempo**\n\nI am outlining a steady eight-bar rock pattern featuring alternating kicks and snares with cymbal accents. By testing micro-tempo variations between 114 and 120 BPM against the audio timestamps, I am confirming the exact grid fit for this groove.\n\n**Synchronizing final beat timestamps**\n\nI am double-checking the exact 120 BPM alignment, confirming the second crash lands cleanly right at 8.0 seconds. By verifying the steady eighth-note hi-hat grid and noting where cymbal crashes replace hi-hats on downbeats, I am finalizing the structural parameters for the complete transcription JSON.\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p04_78_322/isolated_drums.wav",
+ "audio_sha256": "e3d4faea1129b5aa286c9ed727702730d4429847ee6ea264126bff3d543fcfaa",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:25:27.729791+00:00",
+ "error": null
+}

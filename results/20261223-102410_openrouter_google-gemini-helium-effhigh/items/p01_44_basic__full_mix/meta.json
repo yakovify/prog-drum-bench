@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014305-I9AUpKJIBS6wJFFvVUC1",
+  "created": 1798014305,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1018,
+   "completion_tokens": 12727,
+   "total_tokens": 13745,
+   "cost": 0.0969795,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 528,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0969795,
+    "upstream_inference_prompt_cost": 0.001527,
+    "upstream_inference_completions_cost": 0.0954525
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 11195,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0969795,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 75.408
+   }
+  ],
+  "latency_s": 75.408,
+  "reasoning": "**Analyzing audio clip and instrumentation**\n\nI am currently examining the sixteen-second audio passage, carefully dissecting the drum groove alongside the accompanying synth, guitar, and bass chords. By closely scrutinizing these musical layers and power chord textures, I aim to precisely identify the core instrumentation and structural components of the recording.\n\n**Mapping tempo and harmonic progression**\n\nI am now charting the underlying tempo, rhythmic meter, and chord transitions. By mapping the four-second intervals, I suspect a progression shifting from E to G, A, and D. I am currently counting the beats and percussive pulses within these segments to confirm the exact BPM and groove structure.\n\n**Verify exact tempo and timestamps**\n\nI am scrutinizing the exact timing of the chord transitions, noting the four-second shifts aligning closely with a potential 120 BPM tempo. By meticulously counting the eighth-note pulses and percussive hits within each segment, I am confirming whether the changes land precisely on the bar markers.\n\n**Validating tempo and rhythmic patterns**\n\nI am confirming that the chord changes align precisely with the four-second markers. Testing the hypothesis of 120 BPM, I am breaking down the kick and snare hits within the first chord block to map out the exact percussive groove and bar divisions.\n\n**Dissecting rhythmic subdivisions and pulse**\n\nI am closely listening to the micro-timing of the percussion and synth layers, tracking the exact subdivision of the beat. By tapping through the 0.5-second intervals, I am verifying whether the high-end accents and bass pulses align precisely with standard eighth or sixteenth-note patterns at 120 BPM.\n\n**Confirming beat and chord timing**\n\nI am verifying the snare hits at half-second intervals to establish the 120 BPM grid. By tracking these percussive pulses, I am confirming that the structural chord changes align perfectly with the four-second bar markers across the sequence.\n\n**Investigating odd meter possibilities**\n\nI am scrutinizing the precise duration of each four-second block, questioning whether the consistent transitions indicate standard four-four time or a potential odd meter. By testing alternative pulse groupings and examining the exact cutoff at sixteen seconds, I am ruling out anomalies to confirm the true time signature.\n\n**Auditing rhythmic hits and crash cymbals**\n\nI am carefully counting the pulse beats and listening for crash cymbal accents across each four-second block. By meticulously verifying whether downbeats occur precisely at zero, four, eight, and twelve seconds, I am determining if every chord shift features a percussive accent to lock down the time signature.\n\n**Deciphering drum hits and meter**\n\nI am now closely analyzing the percussive attacks, comparing the splash and crash cymbal on the opening downbeat to the drier kick and hi-hat combinations at subsequent four-second intervals. By carefully counting every evenly spaced pulse, I am actively evaluating whether the groove operates within a standard four-four time signature.\n\n**Pinpointing rock beat pattern**\n\nI am counting the rhythmic pulses to confirm the exact beat structure, realizing there are sixteen eighth notes across the four-second block. By testing a driving rock pattern, I am analyzing whether the kick drum hits on the downbeats while the snare lands squarely on the backbeats.\n\n**Proving standard time signature**\n\nI am finally confirming the 120 BPM structure by mapping the four snare hits and kick thumps within each four-second chord block. By verifying the exact placement of the backbeats, I am locking in the two-bar phrasing per chord, definitively establishing the natural four-four time signature.\n\n**Recalculating exact tempo metrics**\n\nI am mathematically confirming the 120 BPM hypothesis by dividing the thirty-two beats across the sixteen-second duration. By cross-referencing the precise chord switches at four-second intervals and verifying that each two-bar phrase equates to exactly eight beats, I am definitively locking in the timing and structural layout.\n\n**Mapping precise hi-hat subdivisions**\n\nI am isolating the first bar to evaluate the exact micro-timing of the percussion. By listening closely to the 0.25-second intervals, I am distinguishing between the crash cymbal on the opening downbeat and the steady eighth-note tick of the closed hi-hats driving through the rest of the measure.\n\n**Distinguishing rhythmic subdivision layers**\n\nI am contrasting the steady half-second chord pulses with faster internal subdivisions. By examining the micro-timing between 0:04 and 0:05, I am isolating the kick, snare, and hi-hat hits to determine whether the underlying groove relies on eighth-note ticks or sixteenth-note variations.\n\n**Evaluating loop consistency across bars**\n\nI am examining the repetitiveness of the drum pattern across all four chord phrases. By auditing the four-second transition points, I am confirming the groove remains entirely steady and quantized, noting the absence of any tom fills or variations right before the bar markers.\n\n**Uncovering recurring cymbal accent patterns**\n\nI am zooming in on the second chord phrase from 0:04 to 0:08 to isolate the exact percussive attacks. By carefully auditing the high-frequency bursts at every four-second interval, I am confirming whether a bright crash cymbal consistently reinforces the synth chord changes on each downbeat.\n\n**Evaluating four-on-the-floor beat**\n\nI am analyzing the specific beat placements within the third bar from 0:04 to 0:06. By distinguishing the heavy synth bass pulses on every half-second from the crisp snare snaps, I am determining whether the underlying groove utilizes a continuous four-on-the-floor kick pattern paired with standard backbeat snare hits.\n\n**Testing quarter note bass patterns**\n\nI am contrasting the sustained electric bass quarters against the alternating kick and snare hits. By auditing the low-end thumps on every quarter note, I am determining if the low frequencies are driven purely by the synth bass or by a continuous four-on-the-floor kick underneath the standard rock beat.\n\n**Isolating eighth note hi-hat ticks**\n\nI am zooming in on the micro-timing of the treble shimmer within the first second of the bar. By carefully counting the rapid high-frequency ticks, I am distinguishing the steady eighth-note hi-hat patterns from the quarter-note chord pulses, confirming a subtle alternating rhythm between the main downbeats.\n\n**Verifying offbeat hi-hat ticks**\n\nI am auditing the micro-intervals between the quarter-note chord attacks, specifically listening for the soft closed hi-hat ticks at the 0.25-second offbeats. By confirming these subtle high-frequency pulses filling the gaps between the staccato synth hits, I am mapping the complete rhythmic interplay across the two-bar phrase.\n\n**Verifying absolute tempo against audio**\n\nI am locking in the exact timing of the 120 BPM grid by measuring the eight-bar duration against the precise sixteen-second mark. Testing slight fluctuations like 115 or 125 BPM reveals distinct drift, confirming the tempo is dead-on and perfectly aligns our bar markers with the master recording.\n\n**Confirming chord-aligned crash cymbals**\n\nI am examining the precise downbeats of each chord transition at 0:04, 0:08, and 0:12 seconds. By auditing the high-frequency content, I am confirming that a bright crash cymbal consistently triggers on the exact start of every two-bar phrase, matching our dead-on 120 BPM grid.\n\n**Analyzing rock beat and kick placement**\n\nI am isolating the low-end frequencies to distinguish between the steady quarter-note synth bass and the actual kick drum strikes. By checking the beats, I am confirming that the kick hits strictly on beats one and three, leaving the snare to anchor beats two and four.\n\n**Determining exact rock drum pattern**\n\nI am structuring the comprehensive drum track by mapping the exact interplay between kick, snare, and hi-hat. By ensuring crash cymbals replace hi-hat ticks exclusively on the downbeats of every four-second block, I am finalizing a precise, authentic rock groove that matches our established 120 BPM grid.\n\n**Compiling final rhythmic event timeline**\n\nI am systematically documenting every micro-timed percussive event across all eight bars to construct the complete transcription grid. By logging the exact timestamp of each kick, snare, hi-hat, and crash cymbal, I am ensuring the final data matches our verified 120 BPM four-four structure precisely.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:25:05.551362+00:00",
+ "error": null
+}

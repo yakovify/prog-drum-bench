@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014252-mOsAZkchF2yVNrE8sgzd",
+  "created": 1798014252,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 964,
+   "completion_tokens": 3444,
+   "total_tokens": 4408,
+   "cost": 0.027276,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.027276,
+    "upstream_inference_prompt_cost": 0.001446,
+    "upstream_inference_completions_cost": 0.02583
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2315,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.027276,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 21.099
+   }
+  ],
+  "latency_s": 21.099,
+  "reasoning": "**Analyzing audio structure and chords**\n\nI am breaking down the short audio clip by examining its rhythm and instrumentation, noting the synth, bass, and drum accompaniment. I've mapped out the regular chord changes occurring roughly every 2.4 seconds, identifying the initial progression starting with E minor at the very beginning.\n\n**Calculating exact tempo and beats**\n\nI am now mapping the precise tempo, calculating a potential 100 BPM based on the 2.4-second chord intervals. I'm analyzing the subdivision of the bars, tracking the exact timing of the kick, snare, and eighth-note pulses to confirm the rhythmic grid for each measure.\n\n**Confirming meter and beat subdivisions**\n\nI am verifying the 4/4 rock beat at 100 BPM by auditing the micro-timing of the kick, snare, and hi-hat events. My precise timestamp analysis confirms each bar spans exactly 2.4 seconds, perfectly aligning with the recurring chord changes while I now turn my attention to the bassline.\n\n**Isolating drum and bass patterns**\n\nI am scrutinizing the micro-timing of the rhythm section, verifying the steady eighth-note pulses at 100 BPM. By mapping exact timestamps within the 2.4-second bars, I've located the kick, snare, and hi-hat hits, while also noting the specific placement of the crash cymbal accents across the measures.\n\n**Verifying precise temporal grid**\n\nI am validating the 100 BPM tempo against the sixth bar's chord change at 12.0 seconds. By meticulously mapping out each beat and subdivision across all six measures, I've confirmed my exact timestamp calculations for every kick, snare, and hi-hat hit from the start.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p02_68/full_mix.wav",
+ "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:24:12.542984+00:00",
+ "error": null
+}

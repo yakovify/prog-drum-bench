@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014207-2PqlfnJoE5SWrv3DVQDq",
+  "created": 1798014207,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1018,
+   "completion_tokens": 4091,
+   "total_tokens": 5109,
+   "cost": 0.0322095,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 528,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0322095,
+    "upstream_inference_prompt_cost": 0.001527,
+    "upstream_inference_completions_cost": 0.0306825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2334,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0322095,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 24.626
+   }
+  ],
+  "latency_s": 24.626,
+  "reasoning": "**Analyzing audio clip timing and harmony**\n\nI am examining the sixteen-second audio segment to map out its exact tempo, meter, and bar transitions. By focusing closely on the initial synth and bass progression up to the four-second mark, I am identifying the foundational chord structures and precise timing of the drum hits.\n\n**Decoding meter and tempo**\n\nI am counting beats and evaluating percussion hits to determine the exact tempo and meter. By analyzing the four-second chord intervals and mapping the snare and hi-hat patterns, I am testing whether this track runs at 120 BPM or a slower 60 BPM to nail down the precise timing.\n\n**Reconstructing standard drum patterns**\n\nI am verifying the beat structure by aligning the pulses with the chord changes. By mapping the kick and snare hits against the 0.5-second intervals, I am confirming a standard 4/4 rock beat, which fits the four-second chord duration and points firmly to an eight-bar progression running at 120 BPM.\n\n**Testing precise tempo and timestamps**\n\nI am scrutinizing the synth's eighth-note pulses and verifying the exact chord change timestamps at four-second intervals. By calculating the duration across the sixteen-second span, I am testing whether minor deviations put the track closer to 122 or 124 BPM, ensuring absolute precision in my timing model.\n\n**Verifying crash cymbal and beat alignment**\n\nI am confirming the 120 BPM timing model by tracking the crash cymbal hits, which align perfectly with the four-second chord transitions at 0, 4, 8, and 12 seconds. By auditing the steady eighth-note synth and hi-hat patterns, I am validating the precise kick and snare placements.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:23:26.938518+00:00",
+ "error": null
+}

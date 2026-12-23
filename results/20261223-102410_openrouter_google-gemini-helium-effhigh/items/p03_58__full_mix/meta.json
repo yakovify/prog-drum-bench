@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014602-JhPbzJc3mmdZrHxqfrUc",
+  "created": 1798014602,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 987,
+   "completion_tokens": 13460,
+   "total_tokens": 14447,
+   "cost": 0.1024305,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 499,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1024305,
+    "upstream_inference_prompt_cost": 0.0014805,
+    "upstream_inference_completions_cost": 0.10095
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 11612,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.1024305,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 75.073
+   }
+  ],
+  "latency_s": 75.073,
+  "reasoning": "**Isolating initial harmonic structures**\n\nI am carefully examining the opening seconds of the clip, breaking down the initial meter, tempo, and chord progression to establish the foundational harmonic framework before mapping out the subsequent rhythmic and melodic components.\n\n**Calculating exact tempo and timing**\n\nI am now mapping the precise timestamps for each of the eight bars, establishing that each bar lasts roughly 1.875 seconds. By analyzing this duration against a 4/4 time signature, I have deduced a tempo of 128 BPM, confirming the rhythmic grid for the progression.\n\n**Refining the rhythmic micro-timing**\n\nI am scrutinizing the exact transient points and snare placement within the final bar to distinguish between potential tempo shifts. By closely auditing the high-frequency hi-hat subdivisions and kick-snare syncopation, I am locking down whether the pulse sits precisely at 128 BPM or requires a slight adjustment.\n\n**Deciphering the percussive and chordal hits**\n\nI am analyzing the precise timestamp intervals within the first bar, tracking the exact cadence of the bass, synth, and snare hits. By auditing the quarter-note synth strikes and eighth-note subdivisions against my timing grid, I am confirming the exact rhythmic placement of the kick and snare.\n\n**Decoding the syncopated rhythmic groove**\n\nI am re-evaluating the micro-timing of the opening bar, testing whether the hits follow a 3+3+2 eighth-note subdivision or a standard 4/4 syncopated pattern. By cross-referencing my timestamp calculations with the drum transients, I am verifying the exact placement of the kick and snare against the chords.\n\n**Mapping exact chord progression timestamps**\n\nI am aligning the harmonic shifts with the precise beat grid, noting how the key chords drop precisely every four beats. By auditing these interval markers against the 15-second timeline, I am confirming the exact moment each chord transition occurs to map the underlying harmonic structure.\n\n**Confirming exact tempo against timeline**\n\nI am verifying the precise duration of the eight-bar progression against the fifteen-second timeline. By calculating that an exact 128 BPM yields a total span of precisely fifteen seconds, I am cross-referencing this mathematical fit with the final audio transients to definitively rule out adjacent tempos.\n\n**Pinpointing internal beat subdivisions**\n\nI am counting the individual beats and transient hits within the first bar, testing whether the underlying pulse adheres strictly to standard 4/4 or an alternative meter. By tapping along and analyzing the exact intervals between the chordal strikes, I am determining the definitive groove structure.\n\n**Dissecting syncopated rhythmic patterns**\n\nI am testing whether the groove follows a 3+3+2 eighth-note subdivision or standard 4/4 time. By analyzing the precise transient intervals of the kick, snare, and chord strikes, I am determining how the 128 BPM pulse aligns with the accent grouping of each bar.\n\n**Isolating transient strike intervals**\n\nI am breaking down the micro-timing of bar one across eighth-note subdivisions, mapping the exact interplay of the kick, snare, and chord attacks. By auditing whether the hits land precisely on beats two and four alongside the syncopated accents, I am verifying the underlying rhythmic groove.\n\n**Verify exact chord change intervals**\n\nI am testing whether the harmonic shifts for E, G, A, and D land precisely on the first beat of each four-count bar. By auditing the exact timestamps of these chord transitions against my steady quarter-note tapping, I am confirming the structural timing and rhythm of the progression.\n\n**Verifying exact groove subdivision pattern**\n\nI am finally confirming the elusive groove rhythm by mapping out the micro-intervals between hits. By testing the 3+3+2 eighth-note subdivision against the audio timeline, I am validating how the rhythmic accents and chord transitions lock into the overall 4/4 framework.\n\n**Auditing full eight-bar drum pattern**\n\nI am walking through the complete eight-bar phrase to map out the repeating drum patterns and structural crashes. By tracking the exact transient placements\u2014such as the kick and cymbal strikes on beat one and the snare hits on beats two and four\u2014I am confirming the cyclical nature of the progression.\n\n**Crosschecking exact bar timestamps**\n\nI am testing whether the fifth bar begins right at 7.500 seconds, confirming a strict 128 BPM framework. By evaluating the precise transition timing for the returning E chord against the timeline, I am ruling out alternative tempi like 120 or 132 BPM to ensure absolute metric accuracy.\n\n**Validating complete bar timestamp matches**\n\nI am matching each bar's precise start time to my 128 BPM grid, confirming that structural downbeats from bars two through eight land exactly on calculated milestones like 1.875s and 13.125s, verifying absolute temporal alignment.\n\n**Validating eighth-note drum transients**\n\nI am mapping the low-frequency thumps and transient peaks across the eighth-note subdivisions of bar one, auditing whether the kick drum strikes land strictly on the downbeats or incorporate syncopated patterns. By cross-referencing these micro-intervals with my established 128 BPM grid, I am confirming the exact percussive framework.\n\n**Audit snare and kick placements**\n\nI am evaluating the precise placement of the kick and snare across beats two, three, and four. By scrutinizing the mid-high crack of the snare against the driving eighth-note low-end hits, I am finalizing the exact rhythmic syncopation for the groove.\n\n**Testing compound 3+3+2 rhythm**\n\nI am finally connecting the micro-intervals of the chord hits to a classic 3+3+2 eighth-note grouping, matching the 0.703s and 1.406s intervals. By auditing the steady eighth-note hi-hats against these syncopated synth strikes and the crash cymbals on bars one and five, I am confirming the exact rhythmic pulse.\n\n**Revisiting standard drum accent placements**\n\nI am analyzing whether the prominent cymbals on beats one of bars one and five indicate cyclical accent crashes or continuous ride activity. By tracking the exact interplay between the kick and snare hits across these intervals, I am distinguishing between a standard rock backbeat and a syncopated groove pattern.\n\n**Distilling exact kick and snare placement**\n\nI am isolating the sharp high-mid crack of the snare on beats two and four from the punchy low-end hits. By auditing the transient spacing between the 0.47s snare strike and the subsequent 0.70s kick, I am confirming the exact rhythmic syncopation driving the groove.\n\n**Testing three-hit chord patterns**\n\nI am verifying the exact internal cadence of each bar, testing whether the chords strike three times on positions one, two-and, and four. By mapping these specific 0.000s, 0.703s, and 1.406s intervals against the kick and snare syncopation, I am confirming the exact rhythmic motif driving every chord transition.\n\n**Cataloging complete percussive event timestamps**\n\nI am compiling the final JSON event list across all eight bars, logging exact timestamps for every kick, snare, hi-hat, and cymbal strike. By verifying that each bar follows a consistent micro-timing sequence down to the millisecond, I am finalizing the complete, high-resolution rhythmic transcription of the entire performance.\n\n**Verifying final JSON formatting**\n\nI am compiling the complete bar structure into the final JSON output, ensuring every timestamp, time signature, and grouping parameter is correctly structured. By reviewing the entries for all eight bars, I am validating the data formatting to ensure everything is ready for export.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p03_58/full_mix.wav",
+ "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:30:02.499723+00:00",
+ "error": null
+}

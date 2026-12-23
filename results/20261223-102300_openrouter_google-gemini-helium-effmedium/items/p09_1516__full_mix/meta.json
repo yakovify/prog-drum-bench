@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014652-04oH9M7BHOUK0fjWISjr",
+  "created": 1798014652,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1082,
+   "completion_tokens": 3753,
+   "total_tokens": 4835,
+   "cost": 0.0297705,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 588,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0297705,
+    "upstream_inference_prompt_cost": 0.001623,
+    "upstream_inference_completions_cost": 0.0281475
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2008,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0297705,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.564
+   }
+  ],
+  "latency_s": 22.564,
+  "reasoning": "**Analyzing tempo and chord progression**\n\nI am carefully examining the audio clip to determine its exact tempo, meter, and bar structure. By mapping out the recurring synth and bass chord changes against the underlying beat, I am identifying the precise timing of each drum event and musical transition across the entire eighteen-second span.\n\n**Estimating exact tempo and beat**\n\nI am calculating the precise tempo and subdivision by analyzing the timing of the kick and snare hits within the first chord's span. Testing a tentative 109 BPM hypothesis, I am closely evaluating the synth stabs and drum patterns to confirm the beat structure and bar lengths.\n\n**Calibrating precise timing markers**\n\nI am validating a 110 BPM hypothesis by mapping the harmonic shifts to exact timestamps. By calculating quarter-note intervals, I've aligned the E, G, A, and D chord progressions seamlessly with the bar structures, confirming an eight-bar framework that matches the audio clip's seventeen-second duration.\n\n**Confirming structural and timing markers**\n\nI am verifying the final chord transitions and drum fills against the 110 BPM framework. By mapping the fill leading into the bar eight crash at 15.27 seconds and confirming the ending impact near 17.45 seconds, I am solidifying the entire eight-bar arrangement and ensuring precise beat alignment.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p09_1516/full_mix.wav",
+ "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:30:51.980451+00:00",
+ "error": null
+}

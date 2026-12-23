@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798015946-Xp5uCR8alR6YRCY3HBnn",
+  "created": 1798015946,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1082,
+   "completion_tokens": 14807,
+   "total_tokens": 15889,
+   "cost": 0.1126755,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 588,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1126755,
+    "upstream_inference_prompt_cost": 0.001623,
+    "upstream_inference_completions_cost": 0.1110525
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 12902,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.1126755,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 87.84
+   }
+  ],
+  "latency_s": 87.84,
+  "reasoning": "**Analyzing the audio clip structure**\n\nI am breaking down the musical composition by timing its duration at roughly nineteen seconds. I've identified the initial chord progressions, noting the exact starting point of the E major chord at the beginning, followed by the transition into the G chord.\n\n**Counting beats and timing rhythms**\n\nI am now mapping out the rhythmic structure for each chord section. By closely examining the pulse and noting the precise beat placements\u2014from the opening kick and crash through the subsequent snare hits\u2014I am working to determine whether this groove follows a standard four-four time signature or something more complex.\n\n**Calculating precise tempo and beats**\n\nI am computing the tempo based on the consistent 4.44-second intervals between chord changes. By mapping out the individual kicks, crashes, and snare placements within the first segment, I am evaluating whether this rhythm corresponds to an eight-beat structure at approximately 108 BPM.\n\n**Verifying exact beat and tempo**\n\nI am confirming the 108 BPM tempo by aligning the beat intervals with my timestamp calculations. With each beat spaced precisely 0.556 seconds apart, I am now inspecting the final chord segment around 13.3 seconds to isolate the drum fill and subsequent crash.\n\n**Mapping the final measures**\n\nI am verifying the eight-bar 4/4 structure across the entire clip. By tracking the D chord's entry at 13.3 seconds, the precise tom fill leading to the 15.6-second crash, and the final cadence near 17.8 seconds, I am locking in the exact grid placement and groove details at 108 BPM.\n\n**Recalculating meter and subdivision**\n\nI am carefully re-evaluating the initial groove subdivisions and meter. By testing alternative time signatures against the steady hi-hat pulses and kick-snare patterns, I am scrutinizing whether these early measures truly adhere to standard 4/4 timing or harbor a different rhythmic grouping altogether.\n\n**Deciphering the bass groove**\n\nI am examining the bass line rhythm and testing straight eighth-note patterns versus syncopated subdivisions. By meticulously counting the precise intervals between the opening kick-crash and subsequent snare hits leading up to the G chord entry, I am refining my tempo estimates around the 108 to 110 BPM range.\n\n**Calculating exact chord durations**\n\nI am testing 106, 108, and 112 BPM variations by mapping exact chord transition timestamps. Evaluating two-bar intervals against the 4.44-second marker for the E-to-G shift helps me confirm the structural grid.\n\n**Validating tempo and meter alternatives**\n\nI am stress-testing 107, 108, and 109 BPM against the A and D chord timestamps near 8.9 and 13.3 seconds. Concurrently, I am questioning whether this groove relies on a standard 4/4 grid or an alternative compound or odd meter like 7/8 or 12/8 by recountings.\n\n**Decoupling kick and snare**\n\nI am isolating the alternating kick and snare hits within the opening E chord. By auditing each transient from the initial crash through the subsequent pulse intervals, I am verifying whether the snare falls strictly on beats two and four or drives every single subdivision.\n\n**Inspecting quarter-note chords**\n\nI am counting eight distinct quarter-note chord re-attacks within the opening four-second E major segment, finding them spaced roughly half a second apart. By auditing these steady intervals against the final fill leading to the 15.6-second impact, I am reconciling the macro-structure with the micro-timing.\n\n**Tracing final bar crashes**\n\nI am examining the final measures from 13.3 to 18.5 seconds, mapping the D chord re-attack, the tom fill, and the concluding crash. By auditing the precise placement of the ending hit and the cymbal wash, I am confirming the exact moment the track resolves.\n\n**Pinpointing final fill transients**\n\nI am scrutinizing the high-frequency cymbal wash and chord-change crashes occurring precisely at the major harmonic shifts. By isolating the rapid sixteenth-note subdivisions and drum fill dynamics between 13.3 and 15.6 seconds, I am mapping the exact kick-snare interactions leading to the penultimate crash.\n\n**Analyzing the fill transients**\n\nI am verifying the accelerated sixteenth-note fill from 14.7 to 15.5 seconds against my 108 BPM grid. By matching these rapid hits to precise sixteenth-note intervals and confirming the subsequent downbeat crash at 15.56 seconds, I am locking in the final measure timings.\n\n**Resolving harmonic and metric structures**\n\nI am synthesizing the entire 4.44-second chord block cycle, confirming how the E, G, A, and D progressions map onto a strict two-bar per chord framework. By auditing these steady four-beat divisions and final structural hits, I am cementing the definitive tempo and rhythmic alignment.\n\n**Recounting final bar beats**\n\nI am carefully auditing the final bar transients from 15.56 to 17.78 seconds. By tracking the exact kick and snare placements across these four beats, I am verifying whether the track cuts off cleanly on the final downbeat or sustains through the concluding cymbal decay.\n\n**Benchmarking tempo candidate grids**\n\nI am stress-testing candidate tempos from 105 to 112 BPM by charting exact theoretical timestamps for chord transitions and bar boundaries. By cross-referencing these mathematical grids against my observed audio transients, I am determining which exact tempo aligns with the 0:13 marker.\n\n**Verifying definitive tempo candidate**\n\nI am locking in 108 BPM as the absolute correct tempo, having disproven alternative speeds. By confirming that 108 BPM aligns perfectly with every observed harmonic transition and structural marker on the timeline, I am finalizing the metric framework.\n\n**Formulating final structural JSON**\n\nI am now structuring the final output parameters, compiling the confirmed 108 BPM metric framework, eight-bar length, and steady 4/4 time signature. By setting the grouping parameter to null as required for simple meters, I am formatting all gathered timing data into the final JSON response.\n\n**Parsing intricate drum patterns**\n\nI am isolating individual drum hits across each bar, auditing the precise placement of kicks, snares, and hi-hats at every eighth-note subdivision. By mapping these transient events against the established 108 BPM grid, I am distinguishing between a basic rock beat and syncopated variations.\n\n**Investigating synth pulse intervals**\n\nI am analyzing the rhythmic density of the synth hits across the opening E major section. By auditing the precise temporal gaps between each pumping pulse and matching them against the established kick-snare grid, I am distinguishing between quarter-note accents and syncopated eighth-note patterns.\n\n**Assessing hi-hat and kick subdivisions**\n\nI am evaluating the high-frequency cymbal sizzle and closed hi-hat patterns to determine whether the percussion drives straight eighth-note pulses or relies on quarter-note accents. By cross-referencing these transients against the opening kick and snare placements, I am refining the rhythmic subdivision details for Bar 1.\n\n**Auditing seventh bar fill**\n\nI am breaking down the fill in Bar 7 from 13.33 to 15.56 seconds. By tracking the exact transient placements for the initial kick-crash, subsequent snare hits, and rapid rolling fills, I am mapping out the precise percussion sequence leading into the final cadence.\n\n**Isolating seventh bar fill**\n\nI am examining the rapid percussive burst leading to the Bar 8 downbeat at 15.56 seconds. By auditing the four sixteenth-note transients from 15.00 to 15.42 seconds, I am determining whether these descending hits are snare or tom strokes just before the final crash.\n\n**Determining final track resolution**\n\nI am analyzing the concluding moments of the track around 17.78 seconds. By listening closely to the final beat, I am evaluating whether the performance terminates abruptly on the downbeat with a ringing cymbal decay or resolves on the fourth beat.\n\n**Evaluating bar array formats**\n\nI am deciding whether to list every single bar start time or solely define the initial 4/4 meter. By confirming that a single entry at timestamp zero remains in force throughout the entire timeline, I am streamlining the final JSON structure for optimal clarity and compliance.\n\n**Analyzing steady hi-hat subdivisions**\n\nI am examining the high-frequency metallic ticking between the primary beats in the opening bars. By auditing the precise temporal spacing of these offbeat pulses against the established kick-snare grid, I am confirming whether the persistent hi-hat pattern strictly maintains steady eighth-note subdivisions throughout.\n\n**Mapping Bar Seven**\n\nI am charting out the specific percussion events for Bar 7, mapping the kick and cymbal hit at 13.33 seconds through the alternating hi-hats and snares. By verifying these eighth-note subdivisions against the ongoing D chord progression, I am confirming the exact transient timeline preceding the final measure.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p09_1516/full_mix.wav",
+ "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:52:26.601614+00:00",
+ "error": null
+}

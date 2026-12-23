@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014674-1sITGjO5GyJLfVyI1DN3",
+  "created": 1798014674,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1055,
+   "completion_tokens": 5317,
+   "total_tokens": 6372,
+   "cost": 0.04146,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 563,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04146,
+    "upstream_inference_prompt_cost": 0.0015825,
+    "upstream_inference_completions_cost": 0.0398775
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3560,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04146,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 31.218
+   }
+  ],
+  "latency_s": 31.218,
+  "reasoning": "**Extracting detailed drum transcription metadata**\n\nI am currently mapping out the structural data for the drum clip. My focus is on determining the exact tempo, breaking down the performance into individual bars with their respective time signatures, and cataloging every specific event with precise timing to build a comprehensive JSON output.\n\n**Calculating precise audio tempo and beat timing**\n\nI am now closely analyzing the audio's temporal structure by tracking quarter notes and measure lengths. By pinpointing initial transient events like kicks, crashes, and snares across the 17.5-second clip, I am establishing an accurate grid to map out individual bar intervals and subsequent groove dynamics.\n\n**Refining tempo via transient analysis**\n\nI am testing a 125 BPM hypothesis by aligning beat divisions with the audio clock. With a bar length of 1.92 seconds and a final crash occurring around 15.35 seconds, I am checking if sixteenth-note intervals match the transient timestamps for kicks and snares.\n\n**Correlating audio events with structural grid**\n\nI am verifying my 125 BPM timeline against specific performance markers, matching measured bar intervals to actual audio events. By aligning the 1.92-second bar markers with observed transitions\u2014such as the ride cymbal shift at eight seconds and the final crash at 15.36\u2014I am ensuring perfect synchronization.\n\n**Benchmarking alternative tempo hypotheses**\n\nI am stress-testing the 125 BPM assumption by comparing it against potential 124, 126, and 128 alternatives. By evaluating the final crash timestamp against calculated bar lengths, I am confirming 125 BPM as the optimal fit before mapping the standard 4/4 meter and transcribing the pattern.\n\n**Mapping initial groove kick patterns**\n\nI am now dissecting the rhythm within the first four bars by establishing precise subdivisions. By tracking the eighth-note hi-hat pulse against the confirmed 125 BPM grid, I am mapping out the exact placement of kicks and snares, identifying specific hits on downbeats and syncopated sixteenth intervals.\n\n**Isolating classic rock groove variations**\n\nI am decoding the classic rock beat across the opening bars, noting the consistent kick and snare placements alongside eighth-note hi-hat pulses. I have identified significant crash accents on bars one and four, and I am now tracking the transition to ride cymbal patterns entering around bar five.\n\n**Transcribing final fill and formatting JSON**\n\nI am decoding the closing drum fill across bars seven and eight, mapping rapid sixteenth-note tom and snare sequences leading to the final crash. I am now compiling the complete dataset into the required JSON schema, rigorously verifying instrument tags and precise millisecond timestamps for the final output.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p10_prog_changes/isolated_drums.wav",
+ "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:31:14.558766+00:00",
+ "error": null
+}

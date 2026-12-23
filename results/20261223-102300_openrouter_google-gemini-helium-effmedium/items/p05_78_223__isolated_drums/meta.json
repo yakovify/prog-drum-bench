@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014385-Vx9cLY5AiCWzgvZ7bsZq",
+  "created": 1798014385,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1045,
+   "completion_tokens": 4051,
+   "total_tokens": 5096,
+   "cost": 0.03195,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 553,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.03195,
+    "upstream_inference_prompt_cost": 0.0015675,
+    "upstream_inference_completions_cost": 0.0303825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2371,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.03195,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 23.662
+   }
+  ],
+  "latency_s": 23.662,
+  "reasoning": "**Analyzing audio rhythm and structure**\n\nI am carefully auditing the audio clip, mapping out the precise tempo and time signature. Having noted the initial crash cymbal and kick at the very start, I am now tracking the steady hi-hat pattern to accurately count the beats and establish the foundational rhythm of the first bar.\n\n**Calculating precise tempo and timing**\n\nI am estimating the track's tempo by isolating the recurring crash cymbals at the eight-second mark. By counting the intervening snares and quarter notes, I've deduced a steady 120 BPM across four-bar intervals, confirming a standard 4/4 time signature for this section.\n\n**Verifying beat patterns and subdivisions**\n\nI am examining the sub-second intervals to verify the exact placement of kicks and snares. By mapping out the eighth-note subdivisions and confirming the snare hits every second beat, I am validating that this is indeed a standard 120 BPM rock beat across the phrase.\n\n**Refining exact tempo calibration**\n\nI am scrutinizing the micro-timing of the kick and snare hits alongside the hi-hat subdivisions. By comparing the exact timestamp of the second crash at 8.15 seconds against mathematical BPM intervals, I am narrowing down the precise tempo, determining if it sits slightly below the initial 120 BPM estimate.\n\n**Differentiating final tempo variations**\n\nI am weighing whether the track's tempo is precisely 118 or 120 BPM. By correlating the 8.14-second crash timestamp and the sixteen-bar timeline length against standard metronome values, I am locking in the final straight 4/4 grid before mapping all remaining events.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p05_78_223/isolated_drums.wav",
+ "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:26:25.895843+00:00",
+ "error": null
+}

@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014518-yl8VCg64UFYja7q6MGrF",
+  "created": 1798014518,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 987,
+   "completion_tokens": 14414,
+   "total_tokens": 15401,
+   "cost": 0.1095855,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 499,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1095855,
+    "upstream_inference_prompt_cost": 0.0014805,
+    "upstream_inference_completions_cost": 0.108105
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 12739,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.1095855,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 84.379
+   }
+  ],
+  "latency_s": 84.379,
+  "reasoning": "**Analyzing the initial audio pattern**\n\nI am examining the opening moments of the audio clip, noting the prominent crash cymbal and kick drum hit at the exact start. By mapping the timing and rhythm, I've identified the underlying structure as a straightforward, driving rock beat set in standard 4/4 time.\n\n**Refining the rhythmic timeline**\n\nI am scrutinizing the interval between the initial crash and the second one around the 7.3-second mark. By meticulously tapping out the transient peaks and mapping the exact positions of the kick and snare hits within this timeframe, I am verifying the precise tempo and subdivision of the groove.\n\n**Calculating precise tempo**\n\nI am counting the specific snare and kick hits within the first 7.4-second segment. By mapping these rhythmic subdivisions against elapsed time, I've deduced a tempo around 128 to 130 BPM, confirming the exact beat placement across the recurring four-bar phrases.\n\n**Auditing the rhythmic subdivisions**\n\nI am double-checking my snare counts and beat placements. By mapping out a standard bar duration of 1.85 seconds across the four-bar phrase, I am confirming the exact timing of each kick, snare, and eighth-note hi-hat hit to ensure flawless temporal alignment with the detected tempo.\n\n**Counting every single snare hit**\n\nI am isolating each snare hit between the initial and subsequent crash cymbals. By meticulously analyzing the precise timestamps of these inner percussion strikes, I am testing whether this groove adheres to standard 4/4 meter or features an irregular pulse grouping requiring a different rhythmic interpretation.\n\n**Recalibrating snare hit counts**\n\nI am auditing my snare hit timeline by mapping the exact backbeat intervals between the opening and subsequent cymbals. By carefully re-evaluating the timestamps from zero to 7.4 seconds, I am testing whether my previous snare count aligns with a steady, metronomic four-bar phrase structure.\n\n**Testing exact tempo hypotheses**\n\nI am testing various precise tempo hypotheses, aligning the 7.38-second marker against quarter-note durations. By evaluating exact mathematical intervals for 126, 128, 130, 132, and 135 BPM alongside the audio player timestamps, I am locking down the exact beat grid and analyzing the internal kick-snare-hi-hat groove patterns.\n\n**Deciphering syncopated kick patterns**\n\nI am scrutinizing the low-end transients to locate hidden bass drum strikes. By meticulously mapping syncopated kick variations and double hits across the eighth-note grid, I am testing whether unexpected ghost notes or off-beat placements alter the standard four-bar rhythmic groove.\n\n**Questioning standard meter assumptions**\n\nI am testing whether this rhythm deviates from conventional 4/4 time by mapping eighth-note pulses against complex time signatures like 3/4, 7/8, or 5/8. By re-evaluating the placement of each kick, snare, and hi-hat hit, I am checking for irregular rhythmic cycles that might explain these unexpected variations.\n\n**Revisiting standard meter grid alignment**\n\nI am verifying my eighth-note count between the opening crash and the subsequent downbeat. By mapping out four bars of standard 4/4 time against the exact timestamps, I am confirming that the rhythmic pulse flows evenly without any missing or irregular beats, validating the foundational meter.\n\n**Validating backbeat and kick placement**\n\nI am confirming eight snares between the crashes, verifying four standard 4/4 bars. I am now mapping the precise kick drum variations and hi-hat pulses during the second half of each bar, testing whether the final transient hits align with standard backbeat patterns right before the clip ends.\n\n**Testing fine-grained kick placements**\n\nI am isolating the internal spaces between consecutive snares to distinguish real kick hits from room resonance. By meticulously testing multiple beat variations, I am confirming the exact micro-timing of the low-end thumps against the established hi-hat grid.\n\n**Unlocking exact tempo alignment**\n\nI am evaluating the crisp eighth-note hi-hat patterns across the groove. By mapping the total duration of the fifteen-second clip against an eight-bar framework, I am confirming that a precise 128 BPM tempo perfectly accounts for the exact timing of the second crash at 7.5 seconds.\n\n**Testing specific BPM decay timelines**\n\nI am evaluating the precise alignment of the final snare and hi-hat hits at 130 BPM. By calculating the exact beat durations up to the eighth-note offbeat at 14.54 seconds and factoring in the ensuing reverb decay, I am confirming how the audio tail matches the fifteen-second mark.\n\n**Confirming final tempo and timestamps**\n\nI am reconciling the minor discrepancy between the 128 and 130 BPM hypotheses by comparing the final hi-hat hit at 14.77 seconds against the file's exact fifteen-second duration. By factoring in the synthesis tendencies of drum machines, I am validating the final round-number integer tempo.\n\n**Calculations point to exact integer BPM**\n\nI am fine-tuning my tempo calculations by comparing the 128, 129, and 130 BPM models against the precise transient timestamps. By testing specific quarter-note subdivisions, I am verifying whether the rhythm locks cleanly into a standard round-number integer tempo before finalizing the complete metadata analysis.\n\n**Confirming tempo against beat grid**\n\nI am verifying the exact quarter-note timing by checking whether a 128 to 130 BPM range aligns with the snare hit landing right around the seven-second mark. By evaluating half-time and double-time possibilities and ruling them out, I am solidifying the standard backbeat framework.\n\n**Isolating specific kick drum transients**\n\nI am examining the low-end frequencies around the two-second mark. By meticulously mapping out the kick and hi-hat placements for every eighth-note subdivision within the bar, I am verifying whether the groove relies on a standard rock pattern or includes subtle syncopated bass drum variations.\n\n**Analyzing bar two rhythmic patterns**\n\nI am breaking down the second bar beat by beat, comparing a standard 4/4 rock groove against a potential syncopated ghost kick on the three-and subdivision. By evaluating the transient audio textures of the kick, snare, and hi-hat, I am confirming the exact arrangement of every single percussive hit.\n\n**Deducing exact loop duration**\n\nI am evaluating the hypothesis of an exact 8-bar duration to distinguish between the 128 and 130 BPM models. By analyzing whether the file length of fifteen seconds reflects a clean loop ending or a natural reverb tail, I am confirming the final tempo.\n\n**Evaluating final 128 BPM math**\n\nI am testing the exact mathematical fit for a 128 BPM eight-bar loop, which totals precisely fifteen seconds. By confirming that the final eighth-note hi-hat lands at 14.766 seconds right before the clip ends, I am locking in 128 BPM as the definitive tempo.\n\n**Constructing the precise beat grid**\n\nI am locking in the final timestamp coordinates for every percussive event across the eight-bar grid. By multiplying the exact quarter-note duration for a 128 BPM tempo, I am mapping out every kick, snare, and hi-hat hit with millisecond precision to ensure complete rhythmic accuracy.\n\n**Compiling final rhythmic coordinate data**\n\nI am integrating the calculated millisecond timestamps for bars one through four into the comprehensive beat grid. By reviewing the exact placement of every kick, snare, and hi-hat hit up to the 7.031-second mark, I am validating the continuous 128 BPM eighth-note mapping for the entire analysis segment.\n\n**Mapping bars five through eight**\n\nI am extending my beat grid analysis across the final four bars, from 7.5 to 13.125 seconds. By charting the precise eighth-note intervals for kicks, snares, and hi-hats, I am confirming the steady 128 BPM progression.\n\n**Finalizing beat grid coordinate calculations**\n\nI am concluding my temporal analysis by verifying the final eighth-note calculations for bars seven and eight, running up to the 14.766-second marker. By auditing every precise kick, snare, and hi-hat timestamp against the 128 BPM grid, I am confirming complete accuracy before compiling the final percussive data.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:28:38.108354+00:00",
+ "error": null
+}

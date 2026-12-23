@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014351-fUsKGjIsoigsRQlkOcBV",
+  "created": 1798014351,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1045,
+   "completion_tokens": 6035,
+   "total_tokens": 7080,
+   "cost": 0.04683,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 553,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04683,
+    "upstream_inference_prompt_cost": 0.0015675,
+    "upstream_inference_completions_cost": 0.0452625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4991,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04683,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 34.651
+   }
+  ],
+  "latency_s": 34.651,
+  "reasoning": "**Analyzing audio structure and tempo**\n\nI am examining the audio clip's instrumentation, focusing on the synth and bass chord progression alongside the drum kit. By breaking down the timing from zero to seventeen seconds, I am closely evaluating the tempo, meter, and specific chord changes to understand the foundation of the track.\n\n**Mapping the rhythmic beat and tempo**\n\nI am now tapping along to the groove, meticulously mapping out the kick, snare, and hi-hat patterns. By counting the beats within each chord segment, I am refining my estimate of the track's tempo and verifying the precise timing of every rhythmic accent across the measure.\n\n**Calculating exact meter and BPM**\n\nI am testing various time signatures, counting the synth pulses and measuring chord durations. With each chord lasting about 3.2 seconds, I am weighing whether this structure indicates a 75 BPM or 150 BPM tempo, meticulously auditing every internal beat to lock down the exact meter.\n\n**Deciphering snare and kick patterns**\n\nI am pinpointing the exact placement of the kick and snare drums to resolve the 75 versus 150 BPM dilemma. By auditing the backbeat timing against the pulse structure, I aim to distinguish between a double-time feel and a standard 4/4 meter.\n\n**Differentiating tempo and chord timing**\n\nI am contrasting a fast 150 BPM feel against a relaxed 75 BPM interpretation while reviewing the precise drum placements. By mapping the five distinct chords spanning the 16.5-second timeline, where each chord sustains for approximately 3.3 seconds, I am determining the overarching tempo and structural pacing.\n\n**Syncing beats and chord timestamps**\n\nI am aligning the exact timestamps for each chord change to test numerical subdivisions. By dividing the 3.2-second chord intervals into quarter-note pulses, I am calculating whether the underlying tempo sits right at 75 BPM or doubles to 150 BPM based on the synth hit frequency.\n\n**Differentiating half-time and standard beats**\n\nI am evaluating the synth pulse frequency, noting hits every 0.4 seconds. By tracing the kick and snare intervals at 0.8-second gaps, I am distinguishing between a half-time 150 BPM groove and a standard 75 BPM feel across the five 3.2-second chord blocks.\n\n**Distinguishing half-time groove characteristics**\n\nI am analyzing the micro-timing of the kick-snare alternation and synth pulses within a single 3.2-second chord block. By auditing the downbeat crash and 8th-note subdivisions, I am determining whether a one-bar chord progression at 75 BPM or a two-bar structure at 150 BPM best fits the groove.\n\n**Confirming standard rock tempo**\n\nI am scrutinizing the hi-hat intervals at 0.4-second gaps to verify an eighth-note pattern. By tracing the final bar's progression from the crash at 12.8 seconds to the clean decay at 16.0 seconds, I am definitively validating a 75 BPM four-four meter with steady quarter-note beats.\n\n**Verifying grid against drum hits**\n\nI am locking down the 75 BPM structure by matching every drum hit to the 0.4-second eighth-note grid. With bars spanning precisely 3.2 seconds from zero to sixteen, I am mapping the initial kick and crash on the downbeat to finalize this tempo confirmation.\n\n**Confirming consistent bar patterns**\n\nI am cataloging the drum hits across bars two and three, verifying that the G and A chords mirror the E chord's arrangement with identical crash, kick, and snare placements. This confirms a highly consistent, repeating synth-pop groove across the entire sequence.\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p04_78_322/full_mix.wav",
+ "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:25:51.230522+00:00",
+ "error": null
+}

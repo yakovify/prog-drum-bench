@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014880-niWbiEzVYN5ezpQMYvF3",
+  "created": 1798014880,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1045,
+   "completion_tokens": 15441,
+   "total_tokens": 16486,
+   "cost": 0.117375,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 553,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.117375,
+    "upstream_inference_prompt_cost": 0.0015675,
+    "upstream_inference_completions_cost": 0.1158075
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 13745,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.117375,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 86.147
+   }
+  ],
+  "latency_s": 86.147,
+  "reasoning": "**Analyzing audio timing and structure**\n\nI am closely examining the audio clip's duration and rhythmic events, noting the initial big crash cymbal and kick at the very beginning while mapping out the precise beat pattern and timing structure across the sixteen-second duration.\n\n**Deconstructing the rhythmic groove**\n\nI am counting the quarter notes between the two main crash hits, mapping out the precise placement of the kick and snare. By measuring the intervals up to the eight-second mark, I calculate a tempo around 120 BPM while analyzing the exact beat pattern and subdivision structure.\n\n**Isolating specific snare and crash timestamps**\n\nI am scrutinizing the exact placement of the snare hits and verifying the precise timing of the second major crash near the eight-second mark, carefully tapping along to the transient peaks to map out the micro-rhythms and subdivided beat cycle within the opening bars.\n\n**Evaluating the exact tempo mathematics**\n\nI am testing the 120 BPM hypothesis by calculating a thirty-two beat cycle over the sixteen-second duration. By checking the exact marker of the eight-second crash and factoring in the reverb tail, I am refining my time calculations to ensure the beat grid aligns perfectly with the audio.\n\n**Counting beats between major crashes**\n\nI am counting the individual snare and kick hits between the starting crash and the eight-second mark, testing whether the backbeat operates at a faster interval than one hit per second to finalize the precise tempo and subdivision grid.\n\n**Distinguishing snare and hi-hat intervals**\n\nI am carefully auditing the rapid snare and hi-hat transients within the opening seconds. By testing whether the snare strikes fall on every single beat or strictly on the backbeats, I am determining the precise subdivision density and locking in the exact tempo against the initial crash hits.\n\n**Calculate precise snare frequency**\n\nI am counting the exact snare strikes within the opening second, testing whether they land on every half-second subdivision. By mapping these transients against the 114 BPM hypothesis, I am verifying the exact groove density and ensuring my beat-by-beat timeline perfectly captures the rapid percussion pattern.\n\n**Mapping precise micro-transients**\n\nI am counting the exact individual snare hits leading up to the eight-second mark. By meticulously mapping the rapid sequence of kicks, crisp snares, and tight hi-hat pulses, I am verifying whether the backbeats fall on every half-second subdivision to establish the final, definitive drum timeline.\n\n**Testing odd versus even meters**\n\nI am testing different beat divisions against the eight-second crash marker. By evaluating 16 beats for 120 BPM versus 15 or 14 beats for odd meter variations, I am determining whether this rhythm relies on a standard four-four structure or an asymmetric groove.\n\n**Deciphering the syncopated groove**\n\nI am examining the intricate interplay between the kick and snare during the first eight seconds. By closely auditing the syncopated accents and pulse groupings beyond standard expectations, I am testing whether this pattern follows a straight feel or an asymmetric groove.\n\n**Pinpointing second-by-second audio markers**\n\nI am aligning my counted beats directly with the player's second markers up to the eight-second crash. By meticulously mapping every kick, snare, and hi-hat hit to exact timestamps, I am verifying whether my subdivided beat grid matches the audio's true progression.\n\n**Determining exact crash timestamp**\n\nI am evaluating the precise arrival of the eight-second crash marker while assessing the complete sixteen-second duration. By closely auditing the alternating kick and snare pattern following the initial hit, I am testing whether the rhythmic flow adheres to a steady four-four groove or contains asymmetric deviations.\n\n**Testing standard rock beat structures**\n\nI am testing whether the groove follows a standard four-four rock pattern with steady eighth-note hi-hats, a primary kick on the downbeats, and backbeat snares. By evaluating these classic beat placement expectations against the observed transient patterns, I am finalizing the rhythm's core stylistic framework.\n\n**Verifying exact snare tally**\n\nI am counting every individual snare sound between the first and second crash markers. By carefully auditing the exact number of hits and testing whether the tempo aligns with a relaxed 120 BPM or a faster 150 BPM structure, I am reconciling the transient timeline with the audio.\n\n**Calculating half-second snare intervals**\n\nI am verifying my half-second snare count from the opening crash up to the seven-second mark. By meticulously checking each individual \"CHAK\" transient against the kick and hi-hat pulses every five hundred milliseconds, I am locking in the exact timing of the pre-crash beat cycle.\n\n**Audit second half drum pattern**\n\nI am now analyzing the second half of the clip from eight to sixteen seconds. By testing whether the alternating kick and snare sequence mirrors the opening bars, and investigating the absence of a crash at the four-second mark compared to the eight-second crash, I am confirming the exact loop structure.\n\n**Scrutinizing rapid hi-hat subdivisions**\n\nI am examining the sub-second hi-hat pulses during the opening second, auditing whether the rapid transient ticks occur at quarter-second intervals to establish the exact sixteenth-note grid and verify my tempo assumptions against the underlying percussion pattern.\n\n**Calibrating precise beat placement**\n\nI am testing whether the eight-second crash aligns precisely with the fourth bar at 120 BPM or if slight timing variations point toward 117 or 123 BPM. By checking the final sixteen-second file length and evaluating reverb tails, I am confirming the exact tempo and grid alignment.\n\n**Calculating precise bar timing**\n\nI am testing various tempo hypotheses between 115 and 122 BPM by matching exact bar lengths against the sixteen-second duration. By mentally auditing the click of a 120 BPM metronome against the opening groove, I am verifying whether the beat structure sits right at 120 or slightly slower.\n\n**Listening closely for hi-hats**\n\nI am auditing the opening four seconds to isolate the hi-hat patterns and verify the steady kick-snare alternating structure. By closely examining the low-end thumps and crisp backbeat cracks, I am checking for any subtle ghost notes or hi-hat openings right before the major crash hits.\n\n**Isolating hi-hat subdivisions**\n\nI am carefully listening to the high-frequency ticks between the kick and snare hits from the third to sixth second. By counting the steady stream of micro-transients relative to the backbeat, I am determining whether the hi-hats are playing straight eighth or sixteenth notes to finalize the rhythmic grid.\n\n**Pinning down rhythmic tempo and meter**\n\nI am testing whether the tempo anchors at 120 BPM versus alternative half-time or double-time hypotheses. By auditing the four-four time signature against the sixteen-second duration, I am rigorously evaluating the exact bar lengths and beat intervals to lock in the final rhythmic framework.\n\n**Checking exact beat counts**\n\nI am counting the exact number of alternating kick and snare hits leading up to the second crash marker. By testing whether a 16-beat count at 120 BPM fits the eight-second span better than 14 or 18 beat variations, I am finalizing the definitive time signature and tempo.\n\n**Confirming definitive tempo and bar grid**\n\nI am verifying my eight-bar structural breakdown against the sixteen-second audio file. By mapping out exactly two seconds per bar and confirming the eight distinct snare hits leading directly to the second crash marker at eight seconds, I am locking in the exact 120 BPM four-four time signature.\n\n**Confirming precise tempo via bar timestamps**\n\nI am testing the exact bar intervals and drift against the integer second markers up to 00:16. By comparing the 120 BPM hypothesis with alternative 105 or 135 BPM structures, I am verifying whether the hits align precisely with the two-second bar markers or reveal subtle tempo variations across the clip.\n\n**Auditing exact crash timing**\n\nI am testing the exact arrival of the eight-second crash against the 120 BPM hypothesis. By evaluating math models for 118 through 122 BPM, I am checking whether the audio hits land perfectly on the precise second marks or if minor drift confirms a slightly adjusted tempo.\n\n**Mapping final cymbal hits**\n\nI am reviewing the cymbal placement across the sixteen-second audio file, noting the distinct crash hits at 00:00 and 00:08 alongside the closed hi-hat patterns. By confirming the exact absence of a final crash near the sixteen-second mark, I am solidifying the definitive structural map of the entire track.\n\n**Evaluating exact kick placement**\n\nI am examining the precise timestamps for every kick drum hit across all eight bars. By auditing the strict alignment of the low-end thumps on beats one and three, I am verifying that the rhythm maintains a completely steady foundation without any hidden syncopated deviations.\n\n**Refining final structural bar grid**\n\nI am synthesizing all beat placements, kick patterns, and hi-hat subdivisions across the entire sixteen-second audio file. By confirming the precise start and end timestamps for each of the eight bars, I am finalizing the complete, verified rhythmic transcription.\n\n**Synthesizing final rhythmic transcription data**\n\nI am now organizing the verified bar entries and timestamps into the final JSON output format. By mapping out each two-second bar interval with its standard four-four time signature, I am structuring the complete rhythmic transcription to ensure all events and metadata are cleanly aligned.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p05_78_223/isolated_drums.wav",
+ "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:34:40.636093+00:00",
+ "error": null
+}

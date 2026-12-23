@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014705-1QMmfIe1j20FxNsGDh94",
+  "created": 1798014705,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1055,
+   "completion_tokens": 9992,
+   "total_tokens": 11047,
+   "cost": 0.0765225,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 563,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0765225,
+    "upstream_inference_prompt_cost": 0.0015825,
+    "upstream_inference_completions_cost": 0.07494
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7855,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0765225,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 57.143
+   }
+  ],
+  "latency_s": 57.143,
+  "reasoning": "**Synthesizing audio transcription details**\n\nI am currently organizing the JSON structure for the audio transcription. I am focusing on extracting the precise quarter-note BPM and mapping out the required schema to accurately capture the drum patterns alongside the accompanying bass and synth elements for the expert user.\n\n**Mapping audio timestamps and chords**\n\nI am now timing the harmonic progression across the eighteen-second track, tracking each chord transition from the opening E minor to subsequent shifts. Concurrently, I am aligning these timestamps with the structural bar data to ensure precise synchronization for the final JSON output.\n\n**Refining bar and beat timings**\n\nI am carefully auditing the exact duration of each chord and measuring the bar lengths. By breaking down the timestamps from the audio, I am determining whether the underlying meter is standard 4/4 or an alternative time signature to accurately capture that final drum fill.\n\n**Dissecting complex beat structures**\n\nI am counting the rapid eighth-note pulses and auditing the drum hits to decode the meter. By analyzing the kick and snare intervals, I am testing potential tempos around 135 to 180 BPM to resolve whether the groove operates in standard 4/4 or an alternative time signature.\n\n**Verifying exact chord durations**\n\nI am now calculating the precise duration of each harmonic block, noting how each chord reliably spans about 2.7 seconds. By measuring these intervals across the E, G, A, and D progressions, I am solidifying the structural timeline before finalizing the complete JSON transcription for you.\n\n**Calibrating bar meter and duration**\n\nI am testing whether the six-bar structure operates in an unconventional meter like 6/4 or 12/8. By evaluating the subdivision of these 2.66-second intervals, I am checking the pulse of the groove to ensure the final JSON accurately reflects the rhythmic cadence you expect.\n\n**Isolating specific tempo and meter**\n\nI am now testing whether the groove runs at 90 or 135 BPM by analyzing the kick and snare placements within those 2.66-second blocks. By listening closely to the snare hits on beats two and four, I am resolving the exact time signature and tempo for you.\n\n**Decoding rapid synth pulses**\n\nI am now counting the individual synth and drum pulses within the opening bar to definitively choose between a 135 BPM eighth-note groove and a slower tempo. By evaluating whether the phrase contains twelve or sixteen subdivisions, I am locking in the exact rhythmic framework for your transcription.\n\n**Determining the underlying time signature**\n\nI am counting the individual pulses within the opening chord to distinguish between compound meters like 6/4 and 12/8, or alternative signatures like 5/4. By evaluating whether the rhythmic subdivisions point to 90 or 135 BPM, I am narrowing down the exact meter for your musical framework.\n\n**Calculating exact tempo and meter**\n\nI am now evaluating the drum fill at the end of the track and testing various tempos, comparing 180 BPM against 90 and 135 options. By examining the snare roll duration and the chord transition timings, I am pinning down the definitive rhythmic framework for your transcription.\n\n**Tracing final chord decay**\n\nI am examining the final 16.2-second mark to analyze the tail of the second G chord and its accompanying crash. By measuring this decay against the overall eighteen-second duration, I am confirming the exact conclusion of the musical phrase for the final JSON structure.\n\n**Auditing rhythmic beat subdivisions**\n\nI am evaluating the relationship between the final crash at bar seven and the preceding bar lengths. By dividing the 2.67-second bar duration across various beat intervals, I am testing different pulse speeds to isolate whether the true groove operates at 90, 135, or 180 BPM for you.\n\n**Pinning down groove meter and tempo**\n\nI am testing a 90 BPM standard 4/4 framework against the rapid synth notes. By timing the pulses at roughly 0.22 seconds each, I am confirming how the sixteenth-note subdivisions and four-beat bars align with the natural feel of the driving rock groove for your JSON.\n\n**Balancing tempo and meter hypotheses**\n\nI am weighing a 135 BPM compound meter against a 90 BPM 4/4 groove by mapping the snare placement. By testing whether those hits align closer to 0.67 or 0.45 seconds, I am reconciling the rapid synth pulses with the broader rhythmic framework for your transcription.\n\n**Resolving snare hit patterns**\n\nI am counting the exact snare hits within the opening chord's duration to differentiate between a standard 4/4 groove and a compound meter. By mapping these backbeat placements against the 135 BPM pulse, I am reconciling the drum patterns to ensure the final JSON accurately reflects your music.\n\n**Testing sixteenth-note pulse rates**\n\nI am analyzing the rhythmic equivalence between 16th notes at 68 BPM and 8th notes at 136 BPM. By testing these mathematical subdivisions against the rapid synth pulses, I am locking in the exact quarter-note tempo to finalize the JSON output for you.\n\n**Evaluating 135 BPM quarter notes**\n\nI am testing whether a 135 BPM pulse fits the natural feel of the upbeat synth groove. By calculating a 0.444-second quarter note, I am confirming how a 2.67-second chord spans six beats, locking in the tempo framework for the final JSON output.\n\n**Aligning equal bar structures**\n\nI am verifying that the six chords each occupy exactly one bar, culminating on the downbeat of the seventh bar with the final crash. By testing whether these equal divisions align with a 135 BPM 6/4 or an alternative meter, I am ensuring the final JSON precisely captures your musical vision.\n\n**Decoding 135 BPM rhythmic subdivisions**\n\nI am evaluating the 0.444-second quarter note intervals to confirm how the kick and snare syncopation anchors the six-bar phrase. By mapping these exact subdivisions against the 2.67-second bar duration, I am solidifying the 135 BPM framework to generate the precise JSON structure you requested.\n\n**Generating final JSON event list**\n\nI am now putting together the complete event list for the JSON structure, mapping every kick, snare, hi-hat, and cymbal hit against the verified 135 BPM 6/4 framework. By systematically sequencing these exact drum and synth elements, I am preparing the final output for your review.\n\n**Formulating complete JSON event syntax**\n\nI am translating the newly mapped 135 BPM 6/4 rhythmic grid into the final schema syntax, ensuring every kick, snare, and hi-hat timestamp aligns perfectly with the event list. By thoroughly reviewing these exact note intervals, I am preparing the complete transcription for your immediate review.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:31:45.793470+00:00",
+ "error": null
+}
