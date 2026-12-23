@@ -10,6 +10,17 @@ agents: [AGENTS.md](AGENTS.md)
 
 ## Results (grader v0.3, full mix)
 
+![ProgDrumBench v0 score vs average cost per full run](docs/charts/score_vs_cost.svg)
+
+<details>
+<summary>More charts: Score vs Output Tokens &amp; Score vs Latency</summary>
+
+![ProgDrumBench v0 score vs average output tokens per item](docs/charts/score_vs_tokens.svg)
+
+![ProgDrumBench v0 score vs average latency per item](docs/charts/score_vs_latency.svg)
+
+</details>
+
 | config | runs | tempo_acc1 | meter_time_acc | grouping_exact | meter_change_f1 | hits_macro_f1 | v0_score |
 |---|---|---|---|---|---|---|---|
 | onset (signal baseline) | 1 | .70 | .16 | 0 | 0 | .67 | .39 |
@@ -156,11 +167,13 @@ To add your run to this repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
 .venv/bin/python -m benchmark.cli run --model onset --passages p04_78_322 p05_78_223 --conditions full_mix
 .venv/bin/python -m benchmark.cli grade results/<run_dir>   # re-score saved raw responses, no API calls
 .venv/bin/python -m benchmark.repeats                       # results/REPEATS.md + repeats.json (mean ± sd)
+.venv/bin/python viewer/build_charts.py                     # docs/charts/score_vs_*.svg
 .venv/bin/python viewer/build_viewer.py                     # viewer/progdrumbench_viewer.html (needs ffmpeg)
 ```
 
 **Viewer:** [viewer/progdrumbench_viewer.html](viewer/progdrumbench_viewer.html) is one static HTML file; open
-it directly, no server. It shows a leaderboard, plays each passage, has a "guess first" mode that hides the
+it directly, no server. It includes interactive Cost / Tokens / Latency charts (Full mix &amp; Isolated drums),
+a ranked leaderboard, plays each passage, has a "guess first" mode that hides the
 answers until you type your own, and then compares the truth with each model's answer (tempo, meter and
 grouping by section, kick/snare/cymbal hit lanes).
 
