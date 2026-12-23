@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798008592-0wp7W5g8ozLIXqtIanZp",
+  "created": 1798008592,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 964,
+   "completion_tokens": 2076,
+   "total_tokens": 3040,
+   "cost": 0.017016,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.017016,
+    "upstream_inference_prompt_cost": 0.001446,
+    "upstream_inference_completions_cost": 0.01557
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 783,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.017016,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 13.447
+   }
+  ],
+  "latency_s": 13.447,
+  "reasoning": "**Analyzing rhythmic timing and structure**\n\nI am carefully listening to the drum passage to map its precise temporal framework, noting the exact placement of the initial crash cymbal at the onset and identifying the subsequent hit near the nine-second mark to determine the underlying tempo and meter of the performance.\n\n**Calculating precise tempo and meter**\n\nI have successfully established a steady 104 BPM by locking into the eighth-note hi-hat pattern and snare placements. Mapping the initial four-bar phrase to 9.23 seconds aligns the second crash cymbal perfectly, confirming my six-bar structural breakdown for the entire fourteen-second duration.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T06:49:51.992281+00:00",
+ "error": null
+}

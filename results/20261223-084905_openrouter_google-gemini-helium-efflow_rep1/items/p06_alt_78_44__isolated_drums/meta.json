@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798008711-r1gyNENWbcasLOw2Gv8s",
+  "created": 1798008711,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1109,
+   "completion_tokens": 2666,
+   "total_tokens": 3775,
+   "cost": 0.0216585,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 613,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0216585,
+    "upstream_inference_prompt_cost": 0.0016635,
+    "upstream_inference_completions_cost": 0.019995
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 925,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0216585,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 16.396
+   }
+  ],
+  "latency_s": 16.396,
+  "reasoning": "**Analyzing audio clip timing and percussion**\n\nI am examining the eighteen-second audio track, meticulously breaking down the rhythm, tempo, and time signature. My focus is currently on mapping the precise placement of the initial crash cymbal and kick drum at the very beginning, followed by the subsequent snare hit.\n\n**Calculating precise tempo and time signature**\n\nI am evaluating the rhythmic structure to confirm the exact tempo. By mapping the consistent 4/4 groove against the timeline, I suspect a precise 120 BPM, noting how cleanly quantized the kick, snare, and hi-hat hits align with the two-second bar markers across the eighteen-second clip.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p06_alt_78_44/isolated_drums.wav",
+ "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T06:51:51.474703+00:00",
+ "error": null
+}

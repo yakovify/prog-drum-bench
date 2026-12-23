@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798008751-JP5Gzdrgh005ESlPULjI",
+  "created": 1798008751,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1109,
+   "completion_tokens": 3276,
+   "total_tokens": 4385,
+   "cost": 0.0262335,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 613,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0262335,
+    "upstream_inference_prompt_cost": 0.0016635,
+    "upstream_inference_completions_cost": 0.02457
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1184,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0262335,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 19.743
+   }
+  ],
+  "latency_s": 19.743,
+  "reasoning": "**Analyzing audio clip tempo and structure**\n\nI am examining the audio clip's length and establishing the underlying beat. By tracking the chord changes of the bass and synth elements, I am systematically mapping out the initial bars to accurately transcribe the tempo and incoming drum events.\n\n**Map harmonic timeline and tempo**\n\nI am refining the chord progression and timing, noting shifts from E to G, A, and D across the span. By analyzing these harmonic boundaries and reassessing the beat frequency, I am reconciling the bar lengths to pinpoint the exact tempo and rhythmic structure.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T06:52:31.882613+00:00",
+ "error": null
+}

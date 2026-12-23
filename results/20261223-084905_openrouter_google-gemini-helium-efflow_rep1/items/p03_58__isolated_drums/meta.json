@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798008617-7LZDWM5NUf5YN4s1LlzN",
+  "created": 1798008617,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 987,
+   "completion_tokens": 2935,
+   "total_tokens": 3922,
+   "cost": 0.023493,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 499,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.023493,
+    "upstream_inference_prompt_cost": 0.0014805,
+    "upstream_inference_completions_cost": 0.0220125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1232,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.023493,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 18.278
+   }
+  ],
+  "latency_s": 18.278,
+  "reasoning": "**Synthesizing Drum Transcription JSON**\n\nI am now structuring the final JSON output, ensuring accurate mapping of the tempo, bar timings, time signatures, and intricate beat groupings to deliver a precise transcription matching the audio clip's rhythmic structure.\n\n**Mapping Rhythmic Audio Timestamps**\n\nI am examining the audio timing and tempo to refine the drum transcription. By calculating intervals between the initial crash and subsequent beats, I have estimated a faster tempo near 133 BPM, allowing me to precisely align the kick and snare events within a 4/4 time signature.\n\n**Calibrating Final Tempo Metrics**\n\nI am locking in the exact tempo at approximately 133 BPM by verifying the total clip length and bar durations. This precise calculation confirms that an eight-bar sequence fits the fifteen-second timeline, enabling me to accurately map the standard rock beat structures across all measures.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T06:50:17.610723+00:00",
+ "error": null
+}

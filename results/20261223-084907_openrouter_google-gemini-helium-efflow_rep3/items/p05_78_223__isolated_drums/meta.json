@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798008700-IBEO1ctu53sYcfqwnmX7",
+  "created": 1798008700,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1045,
+   "completion_tokens": 2984,
+   "total_tokens": 4029,
+   "cost": 0.0239475,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 553,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0239475,
+    "upstream_inference_prompt_cost": 0.0015675,
+    "upstream_inference_completions_cost": 0.02238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1302,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0239475,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 17.873
+   }
+  ],
+  "latency_s": 17.873,
+  "reasoning": "**Analyzing tempo and rhythm**\n\nI am carefully auditing the audio passage to determine its underlying meter and tempo. By tracking the initial crash cymbal and kick drum at the onset, alongside the secondary crash around the eight-second mark, I am mapping out the precise rhythmic structure of this drum sequence.\n\n**Calculating precise beat timings**\n\nI am now testing specific metronome speeds to pinpoint the tempo, landing squarely around 112 to 114 BPM. By breaking down the first measure into eighth-note subdivisions, I am precisely mapping the kick, snare, and hi-hat grid to confirm this 4/4 time signature.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p05_78_223/isolated_drums.wav",
+ "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T06:51:40.539381+00:00",
+ "error": null
+}
