@@ -26,6 +26,8 @@ sys.path.insert(0, str(ROOT))
 from benchmark.generate import CONDITIONS  # noqa: E402
 from benchmark.paths import DATASET_DIR, RESULTS_DIR  # noqa: E402,F401
 from benchmark.repeats import collect, summarize  # noqa: E402
+from graders.config import GRADER_VERSION  # noqa: E402
+from viewer.build_charts import collect_chart_data  # noqa: E402
 
 OUT = ROOT / "viewer" / "progdrumbench_viewer.html"
 LEADERBOARD_METRICS = ("v0_score", "tempo_acc1", "meter_time_acc", "grouping_exact", "meter_change_f1",
@@ -92,17 +94,30 @@ def _run(run_dir: Path) -> dict:
 
 
 def _models() -> list[dict]:
-    """Every configuration (model or baseline) with its runs and leaderboard numbers, best first."""
+    """Every configuration (model or baseline) with its runs, chart metrics, and leaderboard numbers, best first."""
     groups = collect()
     summary = summarize(groups)
+    chart_index = {m["label"]: m for m in collect_chart_data()["models"]}
     models = []
     for label, run_dirs in groups.items():
         stats = summary[label]["stats"]
         leaderboard = {condition: {metric: stats.get(condition, {}).get(metric) for metric in LEADERBOARD_METRICS}
                        for condition in CONDITIONS}
-        models.append({"label": label, "n_runs": len(run_dirs),
-                       "baseline": "/" not in label,  # model names look like "provider/model"
-                       "lb": leaderboard, "runs": [_run(run_dir) for run_dir in run_dirs]})
+        cm = chart_index.get(label)
+        models.append({
+            "label": label,
+            "n_runs": len(run_dirs),
+            "baseline": cm is None,
+            "family": cm["family"] if cm else label,
+            "display": cm["display"] if cm else label,
+            "effort": cm["effort"] if cm else None,
+            "color": cm["color"] if cm else "#8a857c",
+            "cost_per_run": cm["cost_per_run"] if cm else None,
+            "tokens_per_item": cm["tokens_per_item"] if cm else None,
+            "latency_s": cm["latency_s"] if cm else None,
+            "lb": leaderboard,
+            "runs": [_run(run_dir) for run_dir in run_dirs],
+        })
     models.sort(key=lambda model: -(model["lb"]["full_mix"]["v0_score"] or {}).get("mean", 0))
     return models
 
@@ -111,7 +126,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--kbps", type=int, default=48, help="MP3 bitrate; lower = smaller file")
     args = parser.parse_args()
-    data = {"passages": _passages(args.kbps), "models": _models()}
+    data = {"grader_version": GRADER_VERSION, "passages": _passages(args.kbps), "models": _models()}
     # The template contains the placeholder /*__DATA__*/null; replace it with the real data.
     template = (ROOT / "viewer" / "template.html").read_text()
     OUT.write_text(template.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":"))))
