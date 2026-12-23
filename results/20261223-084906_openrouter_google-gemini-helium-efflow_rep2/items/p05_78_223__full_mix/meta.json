@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798008707-ZuNw2JxAyu25KrYUo3mz",
+  "created": 1798008707,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1045,
+   "completion_tokens": 2184,
+   "total_tokens": 3229,
+   "cost": 0.0179475,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 553,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0179475,
+    "upstream_inference_prompt_cost": 0.0015675,
+    "upstream_inference_completions_cost": 0.01638
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 934,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0179475,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 14.581
+   }
+  ],
+  "latency_s": 14.581,
+  "reasoning": "**Analyzing audio timing and chords**\n\nI am breaking down the audio clip's structure by examining its tempo, meter, and bar events. Currently, I am mapping out the precise timing of the initial chord changes, noting the opening E power chord or synth layer at the very start and tracking its progression through the first few seconds.\n\n**Calculating precise tempo and beats**\n\nI am estimating the track's tempo by testing chord durations against potential metronome markings. Assuming a steady 4/4 meter, I find that a speed of around 150 BPM neatly aligns with the thirty-second chord intervals and the sixteen-second total clip duration.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p05_78_223/full_mix.wav",
+ "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T06:51:47.657930+00:00",
+ "error": null
+}

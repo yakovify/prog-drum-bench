@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798008872-MdIBWEcsd7xsrT2nGfTM",
+  "created": 1798008872,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1055,
+   "completion_tokens": 2817,
+   "total_tokens": 3872,
+   "cost": 0.02271,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 563,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.02271,
+    "upstream_inference_prompt_cost": 0.0015825,
+    "upstream_inference_completions_cost": 0.0211275
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 818,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.02271,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 18.16
+   }
+  ],
+  "latency_s": 18.16,
+  "reasoning": "**Determining audio clip tempo**\n\nI am carefully analyzing the audio clip to capture the rhythm, measuring bars, and transcribing drum events. By examining this 18-second rock and synth-pop groove, I am currently pinpointing the exact tempo from the distorted guitar, bass, and percussion layers.\n\n**Calculating precise bar lengths**\n\nI am now mapping out the structural chord changes and timing the rhythmic intervals in four-four time. By counting the exact durations between the transitions from E to G and beyond, I am confirming a steady tempo around 130 BPM to finalize the overall measure breakdown.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T06:54:32.125648+00:00",
+ "error": null
+}

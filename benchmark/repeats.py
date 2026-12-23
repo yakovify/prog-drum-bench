@@ -58,6 +58,8 @@ def collect(results_dir: Path = RESULTS_DIR) -> dict[str, list[Path]]:
         full_run_items = N_PASSAGES * len(VERSIONS[run.get("bench_version", DEFAULT_VERSION)].conditions)
         if is_openrouter and n_completed != full_run_items:
             continue  # partial runs (cost-capped / smoke) are excluded
+        if any((run_dir / "items").glob("*/error.txt")):
+            continue  # an adapter call crashed (network, out of credits): not a measurement of the model
         groups[config_label(run)].append(run_dir)
     return groups
 

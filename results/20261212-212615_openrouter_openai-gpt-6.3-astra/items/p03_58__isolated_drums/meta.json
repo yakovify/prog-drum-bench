@@ -1,0 +1,66 @@
+{
+ "model_id": "openai/gpt-6.3-astra",
+ "model_version": "openai/gpt-6.3-astra",
+ "request": {
+  "model": "openai/gpt-6.3-astra",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1797103695-C34s8QnxudoyeaKpHqq8",
+  "created": 1797103695,
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 761,
+   "completion_tokens": 2582,
+   "total_tokens": 3343,
+   "cost": 0.109368,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.109368,
+    "upstream_inference_prompt_cost": 0.006088,
+    "upstream_inference_completions_cost": 0.10328
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1008,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.109368,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 38.849
+   }
+  ],
+  "latency_s": 38.849,
+  "reasoning": "**Parsing sound patterns**\n\nI'm working on analyzing a rhythmic pattern with kick and snare sounds. It seems like I'm trying to clarify the timing and mapping of these sounds based on specific measurements."
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-12T19:28:13.368993+00:00",
+ "error": null
+}

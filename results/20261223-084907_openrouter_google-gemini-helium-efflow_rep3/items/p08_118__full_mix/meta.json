@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798008827-tBHkvlYuNAe31iasio0v",
+  "created": 1798008827,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1103,
+   "completion_tokens": 3323,
+   "total_tokens": 4426,
+   "cost": 0.026577,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 607,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.026577,
+    "upstream_inference_prompt_cost": 0.0016545,
+    "upstream_inference_completions_cost": 0.0249225
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1455,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.026577,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 19.87
+   }
+  ],
+  "latency_s": 19.87,
+  "reasoning": "**Transcribing audio stems**\n\nI am currently analyzing the audio clip to extract the structural components. My focus is on identifying the precise tempo in BPM, mapping out the bars including their time signatures and groupings, and cataloging individual events for the drums, bass, and synth instruments to build a complete transcription.\n\n**Calculating tempo and chord timing**\n\nI have determined the track runs at a steady 120 BPM in 4/4 time. By tracking the progression through the E, G, A, and D power chords, I calculated that each chord spans two bars lasting four seconds, perfectly aligning the rhythmic grid with the kick and snare patterns.\n\n**Mapping detailed drum subdivisions**\n\nI am now zooming into the micro-timing, mapping the steady eighth-note hi-hat pulses and backbeat snares against the 120 BPM grid. I noted the specific drum fill bridging bars 7 and 8, and am currently synchronizing these precise percussive hits with the final chord transitions.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T06:53:47.124112+00:00",
+ "error": null
+}

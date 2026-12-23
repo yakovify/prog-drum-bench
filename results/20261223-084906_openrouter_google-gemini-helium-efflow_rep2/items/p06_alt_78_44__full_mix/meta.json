@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "low"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798008739-1Bkq8hyqtJGSfl9gfCQl",
+  "created": 1798008739,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 1109,
+   "completion_tokens": 3368,
+   "total_tokens": 4477,
+   "cost": 0.0269235,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 613,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0269235,
+    "upstream_inference_prompt_cost": 0.0016635,
+    "upstream_inference_completions_cost": 0.02526
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1241,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0269235,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 24.131
+   }
+  ],
+  "latency_s": 24.131,
+  "reasoning": "**Analyzing track tempo and meter**\n\nI am examining the short audio clip, noting its rock and synth instrumentation featuring drums, bass, and chords. By listening closely to the rhythm, I am currently counting the beats and measuring the timing of the initial chord to map out the underlying structure.\n\n**Calculating exact tempo and meter**\n\nI am breaking down the rhythm by analyzing the kick, snare, and chord durations. By dividing the nineteen-second clip into five distinct bar sections of roughly 3.7 seconds each, I\u2019ve deduced a standard 4/4 time signature operating at approximately 130 BPM to match the underlying pulse.\n\n**Mapping detailed beat patterns**\n\nI am validating the 130 BPM and 4/4 timing by mapping exact beat intervals. My breakdown confirms alternating kick and snare hits paired with steady hi-hats, perfectly aligning with ten two-bar chord progressions spanning the entire nineteen-second audio clip.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T06:52:18.040080+00:00",
+ "error": null
+}

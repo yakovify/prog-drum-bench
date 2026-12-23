@@ -19,7 +19,9 @@ agents: [AGENTS.md](AGENTS.md)
 | gemini-4-hydrogen [effort=low] | 3 | .17 | .21 | .04 | 0 | .31 | .19 |
 | gemini-4-neon [effort=low] | 3 | .13 | .21 | .05 | 0 | .34 | .19 |
 | gemini-2.5-pro [think=1024] | 3 | .03 | .31 | .21 | 0 | .24 | .18 |
+| gemini-helium [effort=low] | 3 | .10 | .18 | 0 | 0 | .30 | .16 |
 | hihat_spam (audio-blind) | 1 | .20 | .18 | 0 | 0 | .19 | .15 |
+| gpt-6.3-astra | 3 | .10 | .18 | .07 | .11 | .23 | .15 |
 | gemini-3.8-flash | 1 | .10 | .18 | 0 | 0 | .22 | .13 |
 | gpt-audio | 3 | .20 | .18 | 0 | 0 | .08 | .12 |
 | gemini-3.1-pro-preview [effort=low] | 2 | .05 | .13 | 0 | 0 | .18 | .10 |
@@ -218,7 +220,7 @@ On macOS, run those two commands inside a `linux/amd64` Debian 13 Docker contain
 
 ## Result details
 
-Configs: gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-3.8-flash [effort=low] and
+Configs: gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, gemini-3.8-flash [effort=low] and
 gemini-3.1-pro-preview use `--reasoning-effort low`; gemini-2.5-pro uses `--reasoning-max-tokens 1024` (it
 ignores `effort`); the others use defaults. All through OpenRouter at temperature 0, except gemma4:e4b
 (Ollama). At default reasoning gemini-4-carbon spends all 16000 max tokens reasoning and returns an empty

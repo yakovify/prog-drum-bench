@@ -1,0 +1,66 @@
+{
+ "model_id": "openai/gpt-6.3-astra",
+ "model_version": "openai/gpt-6.3-astra",
+ "request": {
+  "model": "openai/gpt-6.3-astra",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1797101355-oEzXo421ox6sVJ7vdbYG",
+  "created": 1797101355,
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 805,
+   "completion_tokens": 2177,
+   "total_tokens": 2982,
+   "cost": 0.09352,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.09352,
+    "upstream_inference_prompt_cost": 0.00644,
+    "upstream_inference_completions_cost": 0.08708
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1044,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.09352,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 34.873
+   }
+  ],
+  "latency_s": 34.873,
+  "reasoning": "**Mapping audio pulses**\n\nI'm noting the audio timings for the first pulses and various drum hits. I need to make sure everything is carefully timed and mentally replayed for accuracy."
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-12T18:49:15.638216+00:00",
+ "error": null
+}
