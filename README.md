@@ -8,6 +8,22 @@ meter, meter changes, grouping and drum-hit transcription.
 Full definition: [SPEC.md](SPEC.md) · dataset card: [dataset/README.md](dataset/README.md) · for coding
 agents: [AGENTS.md](AGENTS.md)
 
+## Why this benchmark matters
+
+- **Native perceptual hearing, not test-time reasoning or DSP coding:** Each model gets one WAV and one
+  prompt — no shell, no Python, no `librosa` or beat-tracking tools. The question is strictly whether the
+  model's *audio encoder and weights* can actually hear rhythm, tempo (±2%), odd meters (5/8–15/16), bar
+  groupings (`3+2+2` vs `2+2+3`), meter changes, and ±50 ms drum hits.
+- **Exposes a perceptual ceiling that thinking tokens do not fix:** Unlike coding and math benchmarks where
+  ramping reasoning effort lifts scores sharply, sweeping `gemini-helium` from `minimal` → `low` → `medium`
+  → `high` did not improve accuracy (`.22 → .16 → .17 → .16`), and `gemini-4-carbon` scored highest at
+  `minimal` (`.30`). Extra chain-of-thought cannot recover temporal detail dropped by coarse audio
+  tokenization.
+- **Unsaturated and deterministic:** No frontier AI model yet beats a simple classical `onset` detector
+  (`.39`), and most sit at or below the audio-blind `constant` floor (`.19`). Exact MIDI ground truth and
+  deterministic graders leave wide headroom (`.30` → `1.00`) to register real advances in audio-native
+  architectures.
+
 ## Results (grader v0.3, full mix)
 
 ![ProgDrumBench v0 score vs average cost per full run](docs/charts/score_vs_cost.svg)
@@ -77,7 +93,7 @@ Needs Python 3.12+. The audio is committed, so nothing else has to be installed 
 ```bash
 git clone https://github.com/yakovify/prog-drum-bench && cd prog-drum-bench
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest                              # 44 tests, about 5 s
+.venv/bin/python -m pytest                              # 48 tests, about 5 s
 .venv/bin/python -m benchmark.cli run --model onset     # signal baseline -> results/<timestamp>_onset/
 ```
 
