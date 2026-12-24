@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014409-HXqfNdwLoEo7FgRnMWVl",
+  "created": 1798014409,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1045,
+   "completion_tokens": 5703,
+   "total_tokens": 6748,
+   "cost": 0.04434,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 553,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04434,
+    "upstream_inference_prompt_cost": 0.0015675,
+    "upstream_inference_completions_cost": 0.0427725
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3637,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.04434,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 33.274
+   }
+  ],
+  "latency_s": 33.274,
+  "reasoning": "**Analyzing tempo and structural chord progression**\n\nI am examining the audio clip to determine its duration, tempo, meter, and bar structure. Currently, I am mapping out the precise timestamps up to eighteen seconds while closely listening to the underlying chord progression and individual drum hits to understand the rhythmic foundation.\n\n**Dissecting rhythmic beat and timing**\n\nI am now counting the beats and measuring the exact duration of each chord change to calculate the tempo. By breaking down the kick-snare pattern and timing the intervals between the E, G, A, and D chords, I can pinpoint the bar structure and meter.\n\n**Calculate precise tempo and bar timings**\n\nI am testing 144 BPM to align the beat grid with the audio timestamps. By dividing the timeline into 1.67-second increments, I can map out the two-bar chord rotations for E, G, A, and D, verifying that my calculated bar transitions match the markers at 00:03, 00:06, and 00:10.\n\n**Counting snares and synth pulses**\n\nI am evaluating the drum groove and synth pulses to refine my tempo calculations. By isolating the backbeat snares and straight eighth-note patterns from zero to eighteen seconds, I aim to determine whether 140 or 144 BPM precisely aligns with the kick and snare hits.\n\n**Verify tempo and chord duration**\n\nI am testing whether a 4/4 meter at 144 BPM correctly aligns with the kick, snare, and hi-hat placements. By calculating exact quarter-note intervals and comparing total duration against chord rotations, I am confirming the precise tempo and ensuring the bar structure flawlessly matches the audio timeline.\n\n**Validating straight four four meter**\n\nI am evaluating the rhythmic symmetry of each chord to confirm a standard 4/4 meter. By comparing fluctuating BPM estimates from 136 to 140 against snare intervals and quarter-note pacing, I am resolving remaining timing discrepancies to lock in the exact tempo.\n\n**Finalizing exact drum grid mapping**\n\nI am locking in the 144 BPM grid and mapping out precise eighth-note events for each of the ten bars. By aligning kicks, snares, and hi-hats to intervals of 0.208 seconds, I am establishing the exact placement of crashes and beat hits across the entire seventeen-second timeline.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p05_78_223/full_mix.wav",
+ "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:26:49.572384+00:00",
+ "error": null
+}

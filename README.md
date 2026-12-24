@@ -10,15 +10,30 @@ agents: [AGENTS.md](AGENTS.md)
 
 ## Results (grader v0.3, full mix)
 
+![ProgDrumBench v0 score vs average cost per full run](docs/charts/score_vs_cost.svg)
+
+<details>
+<summary>More charts: Score vs Output Tokens &amp; Score vs Latency</summary>
+
+![ProgDrumBench v0 score vs average output tokens per item](docs/charts/score_vs_tokens.svg)
+
+![ProgDrumBench v0 score vs average latency per item](docs/charts/score_vs_latency.svg)
+
+</details>
+
 | config | runs | tempo_acc1 | meter_time_acc | grouping_exact | meter_change_f1 | hits_macro_f1 | v0_score |
 |---|---|---|---|---|---|---|---|
 | onset (signal baseline) | 1 | .70 | .16 | 0 | 0 | .67 | .39 |
+| gemini-4-carbon [effort=minimal] | 1 | .20 | .41 | .33 | 0 | .27 | .30 |
 | gemini-4-carbon [effort=low] | 3 | .23 | .32 | .23 | .03 | .34 | .29 |
 | gemini-4-argon | 3 | .13 | .30 | .20 | .11 | .27 | .23 |
+| gemini-helium [effort=minimal] | 1 | .30 | .18 | 0 | 0 | .33 | .22 |
 | constant (audio-blind) | 1 | .20 | .18 | 0 | 0 | .33 | .19 |
 | gemini-4-hydrogen [effort=low] | 3 | .17 | .21 | .04 | 0 | .31 | .19 |
 | gemini-4-neon [effort=low] | 3 | .13 | .21 | .05 | 0 | .34 | .19 |
 | gemini-2.5-pro [think=1024] | 3 | .03 | .31 | .21 | 0 | .24 | .18 |
+| gemini-helium [effort=medium] | 1 | .10 | .15 | 0 | 0 | .36 | .17 |
+| gemini-helium [effort=high] | 1 | .10 | .15 | 0 | 0 | .32 | .16 |
 | gemini-helium [effort=low] | 3 | .10 | .18 | 0 | 0 | .30 | .16 |
 | hihat_spam (audio-blind) | 1 | .20 | .18 | 0 | 0 | .19 | .15 |
 | gpt-6.3-astra | 3 | .10 | .18 | .07 | .11 | .23 | .15 |
@@ -45,9 +60,12 @@ the runs. The table is sorted by `v0_score`.
 Three rows are reference points, not AI models. `constant` and `hihat_spam` never listen to the audio and
 give the same answer every time, so their scores are the floor. `onset` is a classic signal-processing script.
 
-No model beats a simple onset detector. Only gemini-4-carbon and gemini-4-argon clear the audio-blind
-`constant` floor, and only on full mix (on isolated drums both score .20 against the floor's .19). Model event
-lists are mostly evenly spaced grids, not transcriptions.
+No model beats a simple onset detector. Only gemini-4-carbon, gemini-4-argon, and single-run
+gemini-helium [effort=minimal] clear the audio-blind `constant` floor (.19) on full mix (on isolated drums
+gemini-4-carbon [effort=minimal] reaches .26, while carbon [effort=low] and argon sit at .20). Increasing
+reasoning effort on gemini-helium (`minimal` → `low` → `medium` → `high`) did not improve accuracy — at
+`high` it spent all 32,000 tokens reasoning on three meter-change items and returned empty answers. Model
+event lists are mostly evenly spaced grids, not transcriptions.
 
 Every run is in [results/](results/); mean ± sd across repeats for both conditions is in
 [results/REPEATS.md](results/REPEATS.md). Run settings are listed under [Result details](#result-details).
@@ -156,11 +174,13 @@ To add your run to this repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
 .venv/bin/python -m benchmark.cli run --model onset --passages p04_78_322 p05_78_223 --conditions full_mix
 .venv/bin/python -m benchmark.cli grade results/<run_dir>   # re-score saved raw responses, no API calls
 .venv/bin/python -m benchmark.repeats                       # results/REPEATS.md + repeats.json (mean ± sd)
+.venv/bin/python viewer/build_charts.py                     # docs/charts/score_vs_*.svg
 .venv/bin/python viewer/build_viewer.py                     # viewer/progdrumbench_viewer.html (needs ffmpeg)
 ```
 
 **Viewer:** [viewer/progdrumbench_viewer.html](viewer/progdrumbench_viewer.html) is one static HTML file; open
-it directly, no server. It shows a leaderboard, plays each passage, has a "guess first" mode that hides the
+it directly, no server. It includes interactive Cost / Tokens / Latency charts (Full mix &amp; Isolated drums),
+a ranked leaderboard, plays each passage, has a "guess first" mode that hides the
 answers until you type your own, and then compares the truth with each model's answer (tempo, meter and
 grouping by section, kick/snare/cymbal hit lanes).
 
@@ -220,11 +240,11 @@ On macOS, run those two commands inside a `linux/amd64` Debian 13 Docker contain
 
 ## Result details
 
-Configs: gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, gemini-3.8-flash [effort=low] and
-gemini-3.1-pro-preview use `--reasoning-effort low`; gemini-2.5-pro uses `--reasoning-max-tokens 1024` (it
-ignores `effort`); the others use defaults. All through OpenRouter at temperature 0, except gemma4:e4b
-(Ollama). At default reasoning gemini-4-carbon spends all 16000 max tokens reasoning and returns an empty
-answer, and it ignores `--reasoning-max-tokens`.
+Configs: `[effort=...]` rows pass `--reasoning-effort <level>` (gemini-helium `medium`/`high` also pass
+`--max-tokens 32000` so reasoning does not truncate JSON output); gemini-2.5-pro uses
+`--reasoning-max-tokens 1024` (it ignores `effort`); the others use defaults. All through OpenRouter at
+temperature 0, except gemma4:e4b (Ollama). At `medium`, `high`, or default reasoning, gemini-4-carbon spends
+all output tokens reasoning (or exceeds the 300 s request timeout) and ignores `--reasoning-max-tokens`.
 
 Grader history (scores from different grader versions are not comparable; `grade <run_dir>` rescores saved
 responses):

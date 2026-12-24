@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014231-gAaGADdXXOvxldWIuois",
+  "created": 1798014231,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 964,
+   "completion_tokens": 3519,
+   "total_tokens": 4483,
+   "cost": 0.0278385,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 478,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0278385,
+    "upstream_inference_prompt_cost": 0.001446,
+    "upstream_inference_completions_cost": 0.0263925
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2390,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0278385,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 20.943
+   }
+  ],
+  "latency_s": 20.943,
+  "reasoning": "**Analyzing initial drum beat structure**\n\nI am carefully auditing the audio clip, noting the approximately fifteen-second duration of the straightforward drum pattern. My focus is zeroed in on the downbeats, specifically mapping the initial crash cymbal and kick combination anchoring the very first bar at the zero timestamp.\n\n**Calculate exact tempo and subdivision**\n\nI am counting the temporal distance between the opening crash and the subsequent marker around nine seconds in. By mapping the intervening snare hits and estimating the bar lengths, I have deduced a steady four-four groove operating at approximately one hundred beats per minute.\n\n**Dissecting precise rhythmic subdivisions**\n\nI am zooming in on the hi-hat patterns and snare placements, calculating exact timestamp intervals to determine whether the hi-hats operate on eighth or sixteenth notes. By testing bar-length alignments against the secondary crash at nine point six seconds, I am refining my tempo calculations for absolute accuracy.\n\n**Pinpoint precise tempo and bar lengths**\n\nI am verifying my mathematical models against the audio timeline, confirming that a strict one hundred beats per minute perfectly aligns the secondary crash at nine point six seconds and matches the total fourteen point four second duration. I am now mapping individual hits across the first bar.\n\n**Map individual drum hit timestamps**\n\nI am charting the exact micro-timing for the opening bars, detailing kicks, snares, and eighth-note hi-hats. By establishing these precise temporal markers across the first four bars, I am ensuring my rhythmic grid accurately captures every dynamic nuance of the performance before moving onward.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p02_68/isolated_drums.wav",
+ "audio_sha256": "93dbd61cb2f848b2dfb7784add6647d291da767c4c0cc87d9fc5058750518780",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:23:51.583988+00:00",
+ "error": null
+}

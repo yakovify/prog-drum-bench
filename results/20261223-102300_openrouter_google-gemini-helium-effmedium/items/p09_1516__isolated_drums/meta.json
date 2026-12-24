@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014627-5Avmrsp74LH2qEyYRtJj",
+  "created": 1798014627,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1082,
+   "completion_tokens": 3971,
+   "total_tokens": 5053,
+   "cost": 0.0314055,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 588,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0314055,
+    "upstream_inference_prompt_cost": 0.001623,
+    "upstream_inference_completions_cost": 0.0297825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2252,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0314055,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 24.291
+   }
+  ],
+  "latency_s": 24.291,
+  "reasoning": "**Analyzing audio beat and rhythm**\n\nI am carefully examining the audio clip's timing and structure. Having noted the opening crash, kick, and subsequent hi-hat and snare groove, I am now focusing on mapping out the precise tempo, meter, and drum events across the eighteen-second duration to understand its rhythmic foundation.\n\n**Calculating exact tempo and meter**\n\nI am validating the rhythmic structure by tracking bar lengths against the recurrent crash cymbals. By measuring the intervals between downbeats, I've confirmed a steady four-bar cycle leading up to the second crash at 8.9 seconds, pointing directly to a solid groove operating near 108 BPM.\n\n**Determining final bar timings**\n\nI am now verifying the exact placement of the tom fill in bar seven and the final crash at 15.56 seconds. By calculating the precise 2.22-second bar length at 108 BPM, I have successfully mapped out the eighth-note groove and confirmed the structural alignment of all remaining beats.\n\n**Isolating specific drum fill hits**\n\nI am scrutinizing the transitional tom fill at the fourteen-second mark. By breaking down the sixteenth-note subdivisions against the established 108 BPM grid, I am pinpointing the exact beat entry where the snare transitions into the rapid drum roll during bar seven.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p09_1516/isolated_drums.wav",
+ "audio_sha256": "4cecabcd409e6294b54738d93d4191371a1d9352f4dc2a0584f20b50b280ebc3",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:30:27.673840+00:00",
+ "error": null
+}

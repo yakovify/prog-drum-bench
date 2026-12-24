@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014302-CfFcq8ngYEwhPIUFJrSC",
+  "created": 1798014302,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 987,
+   "completion_tokens": 4303,
+   "total_tokens": 5290,
+   "cost": 0.033753,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 499,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.033753,
+    "upstream_inference_prompt_cost": 0.0014805,
+    "upstream_inference_completions_cost": 0.0322725
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2603,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.033753,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 25.654
+   }
+  ],
+  "latency_s": 25.654,
+  "reasoning": "**Analyzing tempo and initial chord**\n\nI am carefully listening to the audio clip to determine its tempo, meter, and bar structure. I've just noted the opening chord, kick drum, and cymbal crash at the very start of the track, and I am now focusing on mapping out the foundational groove and harmonic progression.\n\n**Calculating precise track tempo**\n\nI am now timing the harmonic cycle, observing that chords repeat roughly every 1.9 seconds. By measuring four-bar intervals against the 15-second duration, I am zeroing in on an exact tempo around 126 to 128 BPM, while simultaneously auditing the underlying beat and synth patterns.\n\n**Deconstructing the rhythmic pattern**\n\nI am examining the underlying drum and synth rhythms, identifying a classic 3+3+2 tresillo pattern in the synth hits alongside a steady backbeat with kicks on beats one and three, and snares on two and four, while fine-tuning my calculations to nail down the exact tempo.\n\n**Verifying exact bar timings**\n\nI am confirming my tempo calculations by mapping exact bar timings against the audio transcript timestamps. With 126 BPM proven dead-on, I am now detailing the specific drum events, including kicks, snares, and hi-hats across the first eight bars, while checking for any fills or variations in the groove.\n\n**Mapping precise millisecond timestamps**\n\nI am mapping out precise millisecond timestamps for the first three bars at 126 BPM. By analyzing the eighth-note grid, I am meticulously aligning every kick, snare, and hi-hat hit to ensure absolute rhythmic accuracy across the groove's progression.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p03_58/full_mix.wav",
+ "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:25:02.065066+00:00",
+ "error": null
+}

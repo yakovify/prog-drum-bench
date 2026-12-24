@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-helium",
+ "model_version": "google/gemini-helium",
+ "request": {
+  "model": "google/gemini-helium",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798014570-d0PDtqOsQg7qsR9JGFQn",
+  "created": 1798014570,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 1103,
+   "completion_tokens": 4523,
+   "total_tokens": 5626,
+   "cost": 0.035577,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 607,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.035577,
+    "upstream_inference_prompt_cost": 0.0016545,
+    "upstream_inference_completions_cost": 0.0339225
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2923,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.035577,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 27.228
+   }
+  ],
+  "latency_s": 27.228,
+  "reasoning": "**Analyzing tempo and duration**\n\nI am examining the audio clip to determine its duration, overall feel, and structure, noting the 19-second length while I carefully listen to establish the tempo, time signature, and individual drum hits.\n\n**Mapping out the rhythmic structure**\n\nI am breaking down the groove by tracking the precise crash timestamps at zero, eight, and sixteen seconds. By analyzing these intervals, I've calculated a likely 120 BPM tempo and am currently verifying the bar lengths and beat distribution against the fast fill leading into the final measure.\n\n**Validating exact tempo and meter**\n\nI am closely auditing the internal beat subdivisions to confirm the tempo. By counting the snare and hi-hat placements against the eight-second crash markers, I am verifying whether the rhythm holds a strict 120 BPM across these four-bar phrases or fluctuates slightly.\n\n**Transcribing kick and snare patterns**\n\nHaving confirmed the 120 BPM tempo, I am mapping out the precise placement of kicks, snares, and eighth-note hi-hats across the opening bars to decode the fundamental drum pattern before tackling the fill.\n\n**Decoding sixteenth note fill variations**\n\nI am detailing the micro-timing of the groove, noting the consistent eighth-note hi-hat and backbeat placement across the repeating bars. I am currently auditing the rapid sixteenth-note progression spanning the final beats of bar eight to verify the exact tom and snare descent leading into the next crash.\n\n**Translating fill to final JSON**\n\nI am isolating the descending fill from fifteen to sixteen seconds, verifying the precise split of four snare hits followed by four toms. Having fully validated the 120 BPM timing across all sixteen seconds, I am now compiling the complete event data into the final structured JSON format.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p08_118/isolated_drums.wav",
+ "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-23T08:29:30.758968+00:00",
+ "error": null
+}

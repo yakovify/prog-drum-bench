@@ -1,49 +1,188 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>ProgDrumBench viewer</title>
+<html lang="en"><head><meta charset="utf-8"><title>ProgDrumBench v0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font:14px/1.4 system-ui,sans-serif;margin:16px auto;max-width:1150px;padding:0 12px;color:#222}
-h1{font-size:20px;margin:0 0 4px} h2{font-size:16px;margin:18px 0 6px}
-table{border-collapse:collapse;margin:6px 0} td,th{border:1px solid #ddd;padding:3px 7px;text-align:left;white-space:nowrap}
-th{background:#f4f4f4} td.num{text-align:right;font-variant-numeric:tabular-nums}
-.small{font-size:12px;color:#666} .box{border:1px solid #ddd;border-radius:6px;padding:10px;margin:10px 0;background:#fafafa}
-.ok{color:#0a7d22;font-weight:600} .bad{color:#b3261e;font-weight:600} .meh{color:#a66b00;font-weight:600}
-input[type=text]{width:90px} button{padding:4px 12px;cursor:pointer} label{margin-right:12px}
-.lanes{width:100%;display:block;cursor:pointer} .src{font-weight:600;margin-top:8px}
-#reveal[hidden]{display:none} .wrap{overflow-x:auto}
+:root{
+  --bg:#faf9f6; --surface:#ffffff; --surface-alt:#f4f2ec; --border:#e6e3db; --border-strong:#d4cfc4;
+  --ink:#1f1e1b; --ink-muted:#6f6b63; --ink-soft:#969187; --accent:#c96b43;
+  --ok:#0f7b30; --bad:#b82e25; --meh:#9e6508;
+}
+*{box-sizing:border-box}
+body{
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;
+  margin:0; padding:32px 16px 56px; background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1080px;margin:0 auto}
+header.hero{text-align:center;margin:0 auto 24px;max-width:680px}
+header.hero h1{font-size:30px;font-weight:600;letter-spacing:-0.025em;margin:0 0 8px}
+header.hero p{margin:0;color:var(--ink-muted);font-size:14.5px;line-height:1.5}
+.hero-meta{margin-top:6px;font-size:12px;color:var(--ink-soft)}
+.cond-bar{display:flex;justify-content:center;gap:6px;margin-top:16px}
+.pill-tabs{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border)}
+.pill-tabs button{
+  appearance:none; border:1px solid transparent; background:transparent; color:var(--ink-muted);
+  font:500 12.5px/1 inherit; padding:7px 14px; border-radius:999px; cursor:pointer;
+  position:relative; transition:color .12s ease, background .12s ease;
+}
+.pill-tabs button:hover{color:var(--ink)}
+.pill-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill-tabs button[aria-selected="true"]{
+  background:var(--surface); color:var(--ink); border-color:var(--border-strong);
+  box-shadow:0 1px 2px rgba(0,0,0,.05); font-weight:600;
+}
+.pt-lbl,.ref-lbl{paint-order:stroke;stroke:#ffffff;stroke-width:3.2px;stroke-linejoin:round}
+.chart-card{
+  position:relative; background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:12px 14px 10px; box-shadow:0 1px 3px rgba(31,30,27,.03);
+}
+#chart-svg{width:100%;height:auto;display:block}
+.axis-bar{display:flex;justify-content:center;margin:14px 0 26px}
+.chart-tip{
+  position:absolute; pointer-events:none; z-index:10; min-width:200px; max-width:270px;
+  background:var(--surface); border:1px solid var(--border-strong); border-radius:8px;
+  padding:9px 11px; box-shadow:0 8px 24px rgba(31,30,27,.10); font-size:12px;
+  color:var(--ink); line-height:1.45;
+}
+.chart-tip[hidden]{display:none}
+.chart-tip .t-head{display:flex;align-items:center;gap:6px;font-weight:600;margin-bottom:4px}
+.chart-tip .t-grid{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-variant-numeric:tabular-nums}
+.chart-tip .t-k{color:var(--ink-muted)}
+.chart-tip .t-v{text-align:right;font-weight:500}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.effort-tag{
+  display:inline-block; font-size:10.5px; color:var(--ink-muted); background:var(--surface-alt);
+  border:1px solid var(--border); border-radius:4px; padding:0 5px; margin-left:6px; vertical-align:1px;
+}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 10px;flex-wrap:wrap}
+h2{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0}
+.small{font-size:12px;color:var(--ink-muted)}
+.wrap{overflow-x:auto;border-radius:10px;background:var(--surface);border:1px solid var(--border)}
+.wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:0;font-size:13px}
+thead th{
+  position:sticky; top:0; z-index:1; background:var(--surface);
+  font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--ink-soft); padding:10px 10px; border-bottom:1px solid var(--border);
+  text-align:left; white-space:nowrap;
+}
+thead th.num{text-align:right}
+tbody td, tbody th{
+  padding:8px 10px; border-bottom:1px solid #f2f0ea; white-space:nowrap; text-align:left; font-weight:400;
+}
+tbody tr:last-child td, tbody tr:last-child th{border-bottom:none}
+tbody tr.is-hl{background:#f7f4ec}
+tbody tr.is-base td, tbody tr.is-base th{color:var(--ink-muted);background:#fcfbf8}
+tbody tr.clickable{cursor:pointer}
+tbody tr.clickable:hover{background:#f8f6f0}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.rank{color:var(--ink-soft);width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.m-cell{display:inline-flex;align-items:center;gap:7px;font-weight:500}
+.box{
+  background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  padding:14px 16px; margin:12px 0;
+}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.controls label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-muted)}
+select, input[type=text]{
+  font:inherit; font-size:13px; color:var(--ink); background:var(--bg);
+  border:1px solid var(--border-strong); border-radius:6px; padding:5px 8px;
+}
+input[type=text]{width:96px}
+button.primary{
+  font:500 13px/1 inherit; color:#fff; background:var(--ink); border:none;
+  border-radius:6px; padding:7px 14px; cursor:pointer;
+}
+button.primary:hover{opacity:.88}
+.ok{color:var(--ok);font-weight:600} .bad{color:var(--bad);font-weight:600} .meh{color:var(--meh);font-weight:600}
+.lanes{width:100%;display:block;cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:6px}
+.src{font-weight:600;font-size:12.5px;margin:12px 0 4px}
+#reveal[hidden]{display:none}
+.pt{cursor:pointer;outline:none}
+.pt:focus-visible circle.pt-dot{stroke:var(--ink);stroke-width:2.2}
+@media (max-width:640px){
+  header.hero h1{font-size:24px}
+  .chart-card{padding:8px}
+}
 </style></head><body>
-<h1>ProgDrumBench v0 viewer</h1>
-<div class="small">10 synthetic drum passages × 2 conditions. Scores: grader v0.2 (meter-change F1 only on change passages). Mean ± sd across repeated runs.</div>
+<div class="page">
+  <header class="hero">
+    <h1>ProgDrumBench v0</h1>
+    <p>We evaluate audio models on progressive-metal drumming across 10 synthetic passages × 2 conditions. Higher scores are better.</p>
+    <div class="hero-meta" id="hero-meta"></div>
+    <div class="cond-bar">
+      <div class="pill-tabs" id="cond-tabs" role="tablist" aria-label="Audio condition">
+        <button type="button" role="tab" data-cond="full_mix" aria-selected="true">Full mix</button>
+        <button type="button" role="tab" data-cond="isolated_drums" aria-selected="false">Isolated drums</button>
+      </div>
+    </div>
+  </header>
 
-<h2>Leaderboard</h2>
-<div class="wrap"><table id="lb"></table></div>
+  <section aria-label="Pareto performance chart">
+    <div class="chart-card" id="chart-card">
+      <svg id="chart-svg" viewBox="0 0 900 500" role="img" aria-label="ProgDrumBench v0 score chart"></svg>
+      <div id="chart-tip" class="chart-tip" role="tooltip" hidden></div>
+    </div>
+    <div class="axis-bar">
+      <div class="pill-tabs" id="axis-tabs" role="tablist" aria-label="Horizontal axis metric">
+        <button type="button" role="tab" data-axis="cost" aria-selected="true">Cost</button>
+        <button type="button" role="tab" data-axis="tokens" aria-selected="false">Tokens</button>
+        <button type="button" role="tab" data-axis="latency" aria-selected="false">Latency</button>
+      </div>
+    </div>
+  </section>
 
-<h2>Listen</h2>
-<div class="box">
-  <label>Passage <select id="psel"></select></label>
-  <label>Condition <select id="csel"><option value="isolated_drums">isolated drums</option><option value="full_mix">full mix</option></select></label>
-  <label>Model run <select id="rsel"></select></label>
-  <label><input type="checkbox" id="guessmode" checked> guess first</label>
-  <div style="margin-top:8px"><audio id="audio" controls preload="auto" style="width:100%"></audio></div>
+  <section aria-labelledby="lb-heading">
+    <div class="section-head">
+      <h2 id="lb-heading">Leaderboard</h2>
+      <span class="small" id="lb-sub">Mean ± sd across repeated runs · sorted by v0 score</span>
+    </div>
+    <div class="wrap" tabindex="0" role="region" aria-labelledby="lb-heading">
+      <table id="lb"></table>
+    </div>
+  </section>
+
+  <section aria-labelledby="listen-heading">
+    <div class="section-head">
+      <h2 id="listen-heading">Listen &amp; inspect</h2>
+      <span class="small">Play any passage, guess first, or inspect bar-by-bar predictions and hit lanes</span>
+    </div>
+    <div class="box">
+      <div class="controls">
+        <label>Passage <select id="psel"></select></label>
+        <label>Condition <select id="csel"><option value="full_mix">full mix</option><option value="isolated_drums">isolated drums</option></select></label>
+        <label>Model run <select id="rsel"></select></label>
+        <label><input type="checkbox" id="guessmode" checked> guess first</label>
+      </div>
+      <div style="margin-top:10px"><audio id="audio" controls preload="auto" style="width:100%"></audio></div>
+    </div>
+
+    <div class="box" id="guessbox">
+      <div style="font-weight:600;margin-bottom:8px">Your guess <span class="small" style="font-weight:400">(before revealing)</span></div>
+      <div class="controls">
+        <label>BPM (quarter) <input type="text" id="g_bpm" placeholder="e.g. 120"></label>
+        <label>Time signature <input type="text" id="g_ts" placeholder="e.g. 7/8"></label>
+        <label>Grouping <input type="text" id="g_grp" placeholder="e.g. 3+2+2"></label>
+        <button type="button" class="primary" id="revealbtn">Reveal</button>
+      </div>
+    </div>
+
+    <div id="reveal" hidden>
+      <div class="section-head">
+        <h2 id="ptitle"></h2>
+        <span class="small" id="pdesc"></span>
+      </div>
+      <div id="yours"></div>
+      <div class="wrap" tabindex="0" role="region" aria-label="Passage model comparison"><table id="cmp"></table></div>
+      <div class="section-head">
+        <h2>Hits timeline</h2>
+        <span class="small">K = kick, S = snare, C = hi-hat/cymbal · green = within ±50 ms of GT, red = miss · grey = GT bar lines · click to seek</span>
+      </div>
+      <div id="lanes"></div>
+    </div>
+  </section>
+  <div id="errs" hidden></div>
 </div>
-
-<div class="box" id="guessbox">
-  <b>Your guess</b> <span class="small">(before revealing)</span><br>
-  <label>BPM (quarter) <input type="text" id="g_bpm" placeholder="e.g. 120"></label>
-  <label>Time signature <input type="text" id="g_ts" placeholder="e.g. 7/8"></label>
-  <label>Grouping <input type="text" id="g_grp" placeholder="e.g. 3+2+2"></label>
-  <button id="revealbtn">Reveal</button>
-</div>
-
-<div id="reveal" hidden>
-  <h2 id="ptitle"></h2>
-  <div class="small" id="pdesc"></div>
-  <div id="yours"></div>
-  <div class="wrap"><table id="cmp"></table></div>
-  <h2>Hits timeline <span class="small">K = kick, S = snare, C = hi-hat/cymbal · model hits green = within ±50 ms of a GT hit of the same class, red = not · grey lines = GT bar lines · click to seek</span></h2>
-  <div id="lanes"></div>
-</div>
-<div id="errs" hidden></div>
 
 <script>
 const DATA = /*__DATA__*/null;
@@ -52,22 +191,299 @@ window.addEventListener('error', e => { errs.push(String(e.message)); document.g
 const $ = id => document.getElementById(id);
 const CLS = {kick: 'K', snare: 'S', hihat: 'C', cymbal: 'C'};
 const LANES = ['K', 'S', 'C'];
+const EFFORT_ORDER = {none: -2, minimal: -1, low: 0, medium: 1, default: 2, high: 3, xhigh: 4, max: 5};
 let revealed = false;
+let activeAxis = 'cost';
+let pinnedLabel = null;
+let hoverLabel = null;
+
+const AXES = {
+  cost: {
+    field: 'cost_per_run',
+    label: 'Average cost per full run (USD) — cheaper to the right →',
+    ticks: [2.0, 1.5, 1.0, 0.5, 0.0],
+    fmt: v => v > 0 ? `$${v.toFixed(2)}` : '$0',
+    fmtVal: v => v == null ? '—' : `$${v.toFixed(2)}`,
+  },
+  tokens: {
+    field: 'tokens_per_item',
+    label: 'Average output tokens per item — fewer to the right →',
+    ticks: [6000, 5000, 4000, 3000, 2000, 1000, 0],
+    fmt: v => v >= 1000 ? `${Math.round(v / 1000)}k` : '0',
+    fmtVal: v => v == null ? '—' : Math.round(v).toLocaleString(),
+  },
+  latency: {
+    field: 'latency_s',
+    label: 'Average latency per item — faster to the right →',
+    ticks: [150, 120, 90, 60, 30, 0],
+    fmt: v => v > 0 ? `${Math.round(v)}s` : '0s',
+    fmtVal: v => v == null ? '—' : `${v.toFixed(1)}s`,
+  },
+};
 
 function fmt(x, d = 2) { return x == null ? '—' : x.toFixed(d); }
+function fmtPct(x) { return x == null ? '—' : `${(x * 100).toFixed(1)}%`; }
 function ms(s) { return !s ? '—' : (s.n > 1 ? `${fmt(s.mean)} ± ${fmt(s.sd)}` : fmt(s.mean)); }
-function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
 
-function buildLeaderboard() {  // shows the condition selected below
+function placeLabels(points, left, right, top, bottom, reserved = []) {
+  const placed = [...reserved];
+  const dots = points.map(p => [p.px - 6, p.py - 6, p.px + 6, p.py + 6]);
+  const cands = [
+    [10, 4, 'start'], [-10, 4, 'end'], [0, -11, 'middle'], [0, 17, 'middle'],
+    [10, -9, 'start'], [-10, -9, 'end'], [10, 15, 'start'], [-10, 15, 'end'],
+    [14, -17, 'start'], [-14, -17, 'end'], [14, 21, 'start'], [-14, 21, 'end'],
+    [0, -23, 'middle'], [0, 28, 'middle'],
+  ];
+  const area = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const out = [];
+  for (const p of [...points].sort((a, b) => a.py - b.py)) {
+    const w = Math.max(36, p.text.length * 6.5 + 4), h = 13;
+    let best = null, bestCost = Infinity;
+    for (const [dx, dy, anchor] of cands) {
+      const tx = p.px + dx, ty = p.py + dy;
+      const x0 = anchor === 'start' ? tx : (anchor === 'end' ? tx - w : tx - w / 2);
+      const b = [x0, ty - h + 3, x0 + w, ty + 3];
+      const oob = (Math.max(0, (left - 4) - b[0]) + Math.max(0, b[2] - (right + 14)) +
+                   Math.max(0, (top + 12) - b[1]) + Math.max(0, b[3] - (bottom - 2))) * 50;
+      const eb = [b[0] - 3, b[1] - 2, b[2] + 3, b[3] + 2];
+      let hit = 0;
+      for (const pb of placed) hit += area(eb, pb) * 20;
+      for (const db of dots) hit += area(b, db) * 15;
+      const cost = oob + hit + Math.hypot(dx, dy) * 0.15;
+      if (cost < bestCost) { bestCost = cost; best = {p, tx, ty, anchor, b, leader: Math.hypot(dx, dy) > 15.5}; }
+    }
+    placed.push(best.b);
+    out.push(best);
+  }
+  return out;
+}
+
+function niceTicks(actualMax, defaultTicks) {
+  if (actualMax <= defaultTicks[0]) return [...defaultTicks];
+  const raw = actualMax / 6;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const n = raw / mag;
+  const step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+  const top = Math.ceil(actualMax / step) * step;
+  const count = Math.round(top / step);
+  return Array.from({length: count + 1}, (_, i) => Math.max(0, Math.round((top - i * step) * 10000) / 10000));
+}
+
+function renderChart() {
   const c = $('csel').value;
-  const cols = [['v0_score', 'v0 score'], ['tempo_acc1', 'tempo acc'], ['meter_time_acc', 'meter acc'],
-                ['grouping_exact', 'grouping exact'], ['meter_change_f1', 'meter-change F1'], ['hits_macro_f1', 'hits macro-F1']];
-  let h = `<tr><th>config <span class="small">(${c.replace('_', ' ')})</span></th><th>runs</th>` + cols.map(([, n]) => `<th>${n}</th>`).join('') + '</tr>';
-  const ms_ = [...DATA.models].sort((a, b) => ((b.lb[c].v0_score || {}).mean || 0) - ((a.lb[c].v0_score || {}).mean || 0));
-  for (const m of ms_)
-    h += `<tr><td>${esc(m.label)}${m.baseline ? ' <span class="small">(baseline)</span>' : ''}</td><td class="num">${m.n_runs}</td>` +
-      cols.map(([k]) => `<td class="num">${ms(m.lb[c][k])}</td>`).join('') + '</tr>';
+  const ax = AXES[activeAxis];
+  const field = ax.field;
+  const valid = DATA.models.filter(m => !m.baseline && m[field] != null && m.lb[c] && m.lb[c].v0_score);
+  let ticksX = [...ax.ticks];
+  if (valid.length) ticksX = niceTicks(Math.max(...valid.map(m => m[field])), ticksX);
+  const maxX = ticksX[0];
+
+  const W = 900, H = 500, padL = 74, padR = 42, padT = 56, padB = 72;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const yMin = 0, yMax = 0.45;
+  const sx = v => padL + (1 - v / maxX) * pw;
+  const sy = s => padT + (1 - (s - yMin) / (yMax - yMin)) * ph;
+
+  const focus = hoverLabel || pinnedLabel;
+  let svg = '';
+  for (let i = 0; i <= 9; i++) {
+    const yt = i * 0.05, y = sy(yt);
+    svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${i === 0 ? '#e6e3db' : '#f2f0ea'}"/>`;
+    svg += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11.5" fill="#76726a">${Math.round(yt * 100)}%</text>`;
+  }
+  for (const xt of ticksX) {
+    const x = sx(xt);
+    svg += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="#f5f3ee"/>`;
+    svg += `<text x="${x.toFixed(1)}" y="${H - padB + 20}" text-anchor="middle" font-size="11.5" fill="#76726a">${esc(ax.fmt(xt))}</text>`;
+  }
+
+  const condLabel = c === 'full_mix' ? 'full mix' : 'isolated drums';
+  svg += `<text x="${padL + 4}" y="${padT - 18}" font-size="13" font-weight="600" fill="#44403c">ProgDrumBench v0 score (${condLabel})</text>`;
+  svg += `<text x="${W - padR}" y="${padT - 18}" text-anchor="end" font-size="11.5" fill="#8a857c">Better → top-right · hover or focus a point for details</text>`;
+  svg += `<text x="${padL + pw / 2}" y="${H - 22}" text-anchor="middle" font-size="12.5" font-weight="500" fill="#57534e">${esc(ax.label)}</text>`;
+
+  // Reference baseline horizontal lines
+  const refBoxes = [];
+  for (const [key, rname, rcol] of [['onset', 'onset signal baseline', '#9b968d'], ['constant', 'audio-blind floor (constant)', '#b5afa5']]) {
+    const b = DATA.models.find(m => m.baseline && m.label === key);
+    const val = b && b.lb[c] && b.lb[c].v0_score && b.lb[c].v0_score.mean;
+    if (val == null) continue;
+    const ry = sy(val);
+    const rtxt = `${rname} (${(val * 100).toFixed(1)}%)`;
+    svg += `<line x1="${padL}" y1="${ry.toFixed(1)}" x2="${W - padR}" y2="${ry.toFixed(1)}" stroke="${rcol}" stroke-width="1.1" stroke-dasharray="4 4"/>`;
+    svg += `<text class="ref-lbl" x="${padL + 6}" y="${(ry - 5).toFixed(1)}" font-size="10.5" font-style="italic" fill="#8a857c">${esc(rtxt)}</text>`;
+    refBoxes.push([padL + 4, ry - 18, padL + 6 + rtxt.length * 6, ry + 2]);
+  }
+
+  // Group by model family
+  const byFam = new Map();
+  for (const m of valid) {
+    if (!byFam.has(m.family)) byFam.set(m.family, []);
+    byFam.get(m.family).push(m);
+  }
+
+  const labelPts = [];
+  let linesSvg = '', ptsSvg = '';
+  for (const [, members] of byFam) {
+    members.sort((a, b) => (EFFORT_ORDER[a.effort] ?? 99) - (EFFORT_ORDER[b.effort] ?? 99) || a[field] - b[field]);
+    const color = members[0].color;
+    const famActive = !focus || members.some(m => m.label === focus);
+    if (members.length > 1) {
+      const pts = members.map(m => `${sx(m[field]).toFixed(1)},${sy(m.lb[c].v0_score.mean).toFixed(1)}`).join(' ');
+      linesSvg += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5" stroke-opacity="${famActive ? 0.55 : 0.16}"/>`;
+    }
+    const best = members.reduce((a, b) => (b.lb[c].v0_score.mean > a.lb[c].v0_score.mean ? b : a), members[0]);
+    for (const m of members) {
+      const sc = m.lb[c].v0_score.mean, sd = m.lb[c].v0_score.sd || 0;
+      const px = sx(m[field]), py = sy(sc);
+      const isPrimary = m === best;
+      const isFocused = focus === m.label;
+      const dim = focus && !isFocused && !famActive;
+      const r = isFocused ? 6.2 : (isPrimary ? 4.4 : 3.4);
+      const op = dim ? 0.22 : (isPrimary || isFocused ? 1 : 0.6);
+      const aria = `${m.display} (${m.effort || 'default'}): ${fmtPct(sc)}, ${ax.fmtVal(m[field])}`;
+      ptsSvg += `<g class="pt" tabindex="0" role="button" data-label="${esc(m.label)}" aria-label="${esc(aria)}">`;
+      if (m.n_runs > 1 && sd > 0.004) {
+        const yHi = sy(Math.min(yMax, sc + sd)), yLo = sy(Math.max(yMin, sc - sd));
+        ptsSvg += `<line x1="${px.toFixed(1)}" y1="${yHi.toFixed(1)}" x2="${px.toFixed(1)}" y2="${yLo.toFixed(1)}" stroke="${color}" stroke-width="${isFocused ? 1.8 : 1.2}" stroke-opacity="${dim ? 0.1 : (isFocused ? 0.65 : 0.32)}"/>`;
+      }
+      ptsSvg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="12" fill="transparent"/>`;
+      ptsSvg += `<circle class="pt-dot" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${color}" fill-opacity="${op}" stroke="#ffffff" stroke-width="${isFocused ? 2 : 1.1}"/>`;
+      ptsSvg += `</g>`;
+      if (isPrimary) labelPts.push({px, py, color, text: m.display, label: m.label, dim});
+    }
+  }
+
+  let labelsSvg = '';
+  for (const pl of placeLabels(labelPts, padL, W - padR, padT, H - padB, refBoxes)) {
+    const p = pl.p, op = p.dim ? 0.25 : 1;
+    if (pl.leader) {
+      labelsSvg += `<line x1="${p.px.toFixed(1)}" y1="${p.py.toFixed(1)}" x2="${pl.tx.toFixed(1)}" y2="${(pl.ty - 3).toFixed(1)}" stroke="${p.color}" stroke-width="0.8" stroke-opacity="${p.dim ? 0.1 : 0.45}"/>`;
+    }
+    labelsSvg += `<text class="pt-lbl" x="${pl.tx.toFixed(1)}" y="${pl.ty.toFixed(1)}" text-anchor="${pl.anchor}" font-size="11" font-weight="500" fill="${p.color}" fill-opacity="${op}" style="pointer-events:none">${esc(p.text)}</text>`;
+  }
+
+  const svgEl = $('chart-svg');
+  svgEl.setAttribute('aria-label', `ProgDrumBench v0 score vs ${activeAxis} (${condLabel})`);
+  svgEl.innerHTML = svg + linesSvg + labelsSvg + ptsSvg;
+
+  svgEl.querySelectorAll('.pt').forEach(el => {
+    const lbl = el.dataset.label;
+    el.addEventListener('mouseenter', () => showTip(lbl, el));
+    el.addEventListener('focus', () => showTip(lbl, el));
+    el.addEventListener('mouseleave', () => { hoverLabel = null; hideTip(); syncRowHighlight(); });
+    el.addEventListener('blur', () => { hoverLabel = null; hideTip(); syncRowHighlight(); });
+    el.addEventListener('click', () => { pinnedLabel = pinnedLabel === lbl ? null : lbl; renderChart(); syncRowHighlight(); });
+    el.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape') { hoverLabel = null; pinnedLabel = null; hideTip(); renderChart(); syncRowHighlight(); }
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pinnedLabel = pinnedLabel === lbl ? null : lbl; renderChart(); syncRowHighlight(); }
+    });
+  });
+}
+
+function showTip(label, anchorEl) {
+  hoverLabel = label;
+  syncRowHighlight();
+  const m = DATA.models.find(x => x.label === label);
+  if (!m) return;
+  const c = $('csel').value;
+  const st = m.lb[c];
+  const sc = st && st.v0_score;
+  const tip = $('chart-tip');
+  const eff = m.effort && m.effort !== 'default' ? ` <span class="effort-tag">${esc(m.effort)}</span>` : '';
+  tip.innerHTML =
+    `<div class="t-head"><span class="dot" style="background:${m.color}"></span><span>${esc(m.display)}${eff}</span></div>` +
+    `<div class="t-grid">` +
+    `<span class="t-k">v0 score</span><span class="t-v">${sc ? (sc.n > 1 ? `${fmtPct(sc.mean)} ± ${fmtPct(sc.sd)}` : fmtPct(sc.mean)) : '—'}</span>` +
+    `<span class="t-k">Cost / run</span><span class="t-v">${AXES.cost.fmtVal(m.cost_per_run)}</span>` +
+    `<span class="t-k">Tokens / item</span><span class="t-v">${AXES.tokens.fmtVal(m.tokens_per_item)}</span>` +
+    `<span class="t-k">Latency / item</span><span class="t-v">${AXES.latency.fmtVal(m.latency_s)}</span>` +
+    `<span class="t-k">Runs</span><span class="t-v">${m.n_runs}</span>` +
+    `</div>`;
+  tip.hidden = false;
+  const card = $('chart-card').getBoundingClientRect();
+  const r = anchorEl.getBoundingClientRect();
+  let left = r.left - card.left + r.width / 2 + 12;
+  let top = r.top - card.top - 12;
+  if (left + tip.offsetWidth > card.width - 12) left = r.left - card.left - tip.offsetWidth - 12;
+  if (left < 12) left = 12;
+  if (top + tip.offsetHeight > card.height - 12) top = card.height - tip.offsetHeight - 12;
+  if (top < 12) top = 12;
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
+}
+
+function hideTip() { $('chart-tip').hidden = true; }
+
+function syncRowHighlight() {
+  const target = hoverLabel || pinnedLabel;
+  $('lb').querySelectorAll('tbody tr').forEach(tr => tr.classList.toggle('is-hl', !!target && tr.dataset.label === target));
+}
+
+function buildLeaderboard() {
+  const c = $('csel').value;
+  const cols = [
+    ['v0_score', 'Score'], ['tempo_acc1', 'Tempo'], ['meter_time_acc', 'Meter'],
+    ['grouping_exact', 'Grouping'], ['meter_change_f1', 'Changes'], ['hits_macro_f1', 'Hits F1'],
+  ];
+  let h = `<thead><tr><th class="num">#</th><th>Model</th><th class="num">Score</th><th class="num">Cost / run</th><th class="num">Tokens</th><th class="num">Latency</th>` +
+          cols.slice(1).map(([, n]) => `<th class="num">${n}</th>`).join('') + `<th class="num">Runs</th></tr></thead><tbody>`;
+  const rows = [...DATA.models].sort((a, b) => ((b.lb[c].v0_score || {}).mean || 0) - ((a.lb[c].v0_score || {}).mean || 0));
+  let rank = 0;
+  for (const m of rows) {
+    const isBase = m.baseline;
+    if (!isBase) rank++;
+    const dot = isBase ? `<span class="dot" style="background:transparent;border:1.5px solid #9b968d"></span>` : `<span class="dot" style="background:${m.color}"></span>`;
+    const eff = !isBase && m.effort && m.effort !== 'default' ? `<span class="effort-tag">${esc(m.effort)}</span>` : '';
+    const baseTag = isBase ? ` <span class="small">(baseline)</span>` : '';
+    const sc = m.lb[c].v0_score;
+    const scStr = !sc ? '—' : (sc.n > 1 ? `<b>${fmtPct(sc.mean)}</b> <span class="small">± ${(sc.sd * 100).toFixed(0)}%</span>` : `<b>${fmtPct(sc.mean)}</b>`);
+    h += `<tr data-label="${esc(m.label)}" class="${isBase ? 'is-base' : 'clickable'}">` +
+         `<td class="rank">${isBase ? '—' : rank}</td>` +
+         `<th scope="row"><span class="m-cell">${dot}<span>${esc(m.display)}${eff}${baseTag}</span></span></th>` +
+         `<td class="num">${scStr}</td>` +
+         `<td class="num">${AXES.cost.fmtVal(m.cost_per_run)}</td>` +
+         `<td class="num">${AXES.tokens.fmtVal(m.tokens_per_item)}</td>` +
+         `<td class="num">${AXES.latency.fmtVal(m.latency_s)}</td>` +
+         cols.slice(1).map(([k]) => `<td class="num">${ms(m.lb[c][k])}</td>`).join('') +
+         `<td class="num">${m.n_runs}</td></tr>`;
+  }
+  h += '</tbody>';
   $('lb').innerHTML = h;
+  $('lb-sub').textContent = `${c === 'full_mix' ? 'Full mix' : 'Isolated drums'} · mean ± sd across repeated runs · sorted by v0 score`;
+
+  $('lb').querySelectorAll('tbody tr.clickable').forEach(tr => {
+    const lbl = tr.dataset.label;
+    tr.addEventListener('mouseenter', () => { hoverLabel = lbl; renderChart(); syncRowHighlight(); });
+    tr.addEventListener('mouseleave', () => { hoverLabel = null; renderChart(); syncRowHighlight(); });
+    tr.addEventListener('click', () => { pinnedLabel = pinnedLabel === lbl ? null : lbl; renderChart(); syncRowHighlight(); });
+  });
+  syncRowHighlight();
+}
+
+function wireTablist(container, onSelect) {
+  const tabs = [...container.querySelectorAll('[role="tab"]')];
+  const activate = tab => {
+    tabs.forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+    onSelect(tab);
+  };
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('keydown', ev => {
+      let next = null;
+      if (ev.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      else if (ev.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (ev.key === 'Home') next = tabs[0];
+      else if (ev.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { ev.preventDefault(); next.focus(); activate(next); }
+    });
+  });
+}
+
+function syncCondTabs() {
+  const c = $('csel').value;
+  $('cond-tabs').querySelectorAll('[role="tab"]').forEach(t => t.setAttribute('aria-selected', t.dataset.cond === c ? 'true' : 'false'));
 }
 
 function passageLabel(p) { return guessMode() && !revealed ? `Passage ${p.n} (${p.difficulty})` : `${p.n}. ${p.title}`; }
@@ -83,7 +499,7 @@ function fillRuns() {
 }
 function cur() { return {p: DATA.passages[+$('psel').value], c: $('csel').value, r: +$('rsel').value}; }
 
-function segs(bars) {  // collapse consecutive identical (ts, grouping)
+function segs(bars) {
   const out = [];
   for (const b of [...bars].sort((a, b) => a.start - b.start)) {
     const key = b.ts + '|' + (b.g || []).join('+');
@@ -110,7 +526,7 @@ function meterVerdict(bars, gtBars) {
   return `<span class="${cls}">${esc(meterStr(bars))}</span>`;
 }
 
-function matchFlags(pred, gt) {  // greedy ±50 ms same-class match; returns array of booleans for pred hits
+function matchFlags(pred, gt) {
   const used = new Set(), flags = [];
   for (const [t, ins] of pred) {
     const L = CLS[ins]; let best = -1, bd = 0.05;
@@ -124,14 +540,14 @@ function matchFlags(pred, gt) {  // greedy ±50 ms same-class match; returns arr
 function laneSVG(events, flags, p, isGT) {
   const W = 1100, H = 54, lh = 16, x = t => 30 + (W - 40) * t / p.duration;
   let s = `<svg class="lanes" viewBox="0 0 ${W} ${H}" data-dur="${p.duration}">`;
-  LANES.forEach((L, i) => { s += `<text x="4" y="${i * lh + 13}" font-size="11">${L}</text><line x1="30" x2="${W - 10}" y1="${i * lh + 9}" y2="${i * lh + 9}" stroke="#eee"/>`; });
-  for (const b of p.bars) s += `<line x1="${x(b.start)}" x2="${x(b.start)}" y1="0" y2="${3 * lh}" stroke="#ccc"/>`;
+  LANES.forEach((L, i) => { s += `<text x="4" y="${i * lh + 13}" font-size="11" fill="#6f6b63">${L}</text><line x1="30" x2="${W - 10}" y1="${i * lh + 9}" y2="${i * lh + 9}" stroke="#f0eee9"/>`; });
+  for (const b of p.bars) s += `<line x1="${x(b.start)}" x2="${x(b.start)}" y1="0" y2="${3 * lh}" stroke="#d6d2c9"/>`;
   events.forEach(([t, ins], k) => {
     const L = CLS[ins]; if (!L || t > p.duration) return;
-    const i = LANES.indexOf(L), col = isGT ? '#222' : (flags[k] ? '#0a7d22' : '#d33');
+    const i = LANES.indexOf(L), col = isGT ? '#1f1e1b' : (flags[k] ? '#0f7b30' : '#cc332b');
     s += `<rect x="${x(t) - 1}" y="${i * lh + 2}" width="2.5" height="13" fill="${col}"/>`;
   });
-  s += `<line class="ph" x1="30" x2="30" y1="0" y2="${H}" stroke="#06c" stroke-width="1.5"/></svg>`;
+  s += `<line class="ph" x1="30" x2="30" y1="0" y2="${H}" stroke="#c96b43" stroke-width="1.5"/></svg>`;
   return s;
 }
 
@@ -142,7 +558,6 @@ function render() {
   $('reveal').hidden = showGuess;
   $('ptitle').textContent = `${p.n}. ${p.title} — ${c.replace('_', ' ')}`;
   $('pdesc').textContent = `${p.id} · ${p.difficulty} · ${p.description}`;
-  // your guess
   const gb = parseFloat($('g_bpm').value), gts = $('g_ts').value.trim(), gg = $('g_grp').value.trim().replace(/\s/g, '');
   let y = '';
   if (gb || gts || gg) {
@@ -152,21 +567,21 @@ function render() {
         ` · grouping ${gg ? `<span class="${gOk ? 'ok' : 'bad'}">${esc(gg)}</span>` : '—'}</div>`;
   }
   $('yours').innerHTML = y;
-  // comparison table + lanes
   const key = `${p.id}__${c}`;
-  let t = '<tr><th>source</th><th>tempo (BPM)</th><th>meter / grouping by section</th><th># hits</th><th>hits macro-F1</th><th>item v0</th></tr>';
-  t += `<tr><td><b>Ground truth</b></td><td class="num">${p.tempo_bpm}</td><td>${esc(meterStr(p.bars))}</td><td class="num">${p.events.length}</td><td></td><td></td></tr>`;
+  let t = '<thead><tr><th>Source</th><th class="num">Tempo (BPM)</th><th>Meter / grouping by section</th><th class="num"># hits</th><th class="num">Hits macro-F1</th><th class="num">Item v0</th></tr></thead><tbody>';
+  t += `<tr><th scope="row"><b>Ground truth</b></th><td class="num">${p.tempo_bpm}</td><td>${esc(meterStr(p.bars))}</td><td class="num">${p.events.length}</td><td></td><td></td></tr>`;
   let lanes = `<div class="src">Ground truth</div>` + laneSVG(p.events, [], p, true);
   for (const m of DATA.models) {
     const run = m.runs[Math.min(r, m.runs.length - 1)], it = run && run.items[key];
     if (!it) continue;
     const pr = it.pred, rep = Math.min(r, m.runs.length - 1) + 1;
     const name = `${esc(m.label)} <span class="small">rep ${rep}</span>`;
-    if (!pr) { t += `<tr><td>${name}</td><td colspan="5" class="bad">parse failure: <span class="small">…${esc((it.raw_head || '').slice(-80))}</span></td></tr>`; continue; }
-    t += `<tr><td>${name}</td><td class="num">${tempoVerdict(pr.tempo_bpm, p.tempo_bpm)}</td><td>${meterVerdict(pr.bars, p.bars)}</td>` +
+    if (!pr) { t += `<tr><th scope="row">${name}</th><td colspan="5" class="bad">parse failure: <span class="small">…${esc((it.raw_head || '').slice(-80))}</span></td></tr>`; continue; }
+    t += `<tr><th scope="row">${name}</th><td class="num">${tempoVerdict(pr.tempo_bpm, p.tempo_bpm)}</td><td>${meterVerdict(pr.bars, p.bars)}</td>` +
          `<td class="num">${pr.events.length}</td><td class="num">${fmt(it.hitsF1)}</td><td class="num">${fmt(it.v0)}</td></tr>`;
     lanes += `<div class="src">${name}</div>` + laneSVG(pr.events, matchFlags(pr.events, p.events), p, false);
   }
+  t += '</tbody>';
   $('cmp').innerHTML = t;
   $('lanes').innerHTML = lanes;
   document.querySelectorAll('svg.lanes').forEach(svg => svg.addEventListener('click', ev => {
@@ -181,16 +596,32 @@ function tick() {
   document.querySelectorAll('svg.lanes .ph').forEach(l => { l.setAttribute('x1', xx); l.setAttribute('x2', xx); });
   requestAnimationFrame(tick);
 }
-function newItem() { revealed = false; buildLeaderboard(); ['g_bpm', 'g_ts', 'g_grp'].forEach(i => $(i).value = ''); fillPassages(); loadAudio(); render(); }
+function newItem() {
+  revealed = false; syncCondTabs(); renderChart(); buildLeaderboard();
+  ['g_bpm', 'g_ts', 'g_grp'].forEach(i => $(i).value = '');
+  fillPassages(); loadAudio(); render();
+}
 
-buildLeaderboard(); fillPassages(); fillRuns(); loadAudio(); render(); requestAnimationFrame(tick);
+const gv = (DATA.grader_version || 'v0.3').replace(/^progdrumbench\.grader\./, '');
+$('hero-meta').textContent = `Grader ${gv} · ${DATA.models.filter(m => !m.baseline).length} model configs · ${DATA.passages.length} passages`;
+wireTablist($('axis-tabs'), tab => { activeAxis = tab.dataset.axis; hideTip(); renderChart(); });
+wireTablist($('cond-tabs'), tab => { $('csel').value = tab.dataset.cond; newItem(); });
+window.addEventListener('keydown', ev => { if (ev.key === 'Escape') { hoverLabel = null; hideTip(); syncRowHighlight(); } });
+
+syncCondTabs(); renderChart(); buildLeaderboard(); fillPassages(); fillRuns(); loadAudio(); render(); requestAnimationFrame(tick);
 $('psel').onchange = newItem; $('csel').onchange = newItem;
 $('rsel').onchange = render; $('guessmode').onchange = () => { fillPassages(); render(); };
 $('revealbtn').onclick = () => { revealed = true; fillPassages(); render(); };
 
-if (location.hash === '#selftest') {  // headless check: guess -> reveal, every view renders, audio decodes
+if (location.hash === '#selftest') {
   const res = [];
   if (!$('reveal').hidden || $('guessbox').hidden) errs.push('guess mode should hide answers before reveal');
+  if (!document.querySelectorAll('#chart-svg .pt').length) errs.push('chart rendered no model points');
+  for (const ax of ['cost', 'tokens', 'latency']) {
+    activeAxis = ax; renderChart();
+    if (!document.querySelectorAll('#chart-svg .pt').length) errs.push('chart empty for axis ' + ax);
+  }
+  activeAxis = 'cost'; renderChart();
   $('g_bpm').value = '120'; $('g_ts').value = '7/8'; $('g_grp').value = '3+2+2'; $('revealbtn').click();
   if ($('reveal').hidden || !$('yours').textContent.includes('You')) errs.push('reveal did not show answers/guess');
   let n = 0;
