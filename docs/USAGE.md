@@ -5,8 +5,8 @@ Running baselines and real models, scoring your own answers, and every other com
 
 ## Baselines and run output
 
-The run prints a score table and writes `summary.md`, `summary.json` and one folder per item (prompt, raw
-answer, parsed answer, scores) into its results folder.
+The quick start ends with a run of the `onset` baseline. A run prints a score table and writes `summary.md`,
+`summary.json` and one folder per item (prompt, raw answer, parsed answer, scores) into its results folder.
 
 Other built-in baselines: `constant` (always answers 120 BPM, 4/4 rock beat), `hihat_spam` (a hi-hat every
 100 ms) and `oracle` (returns the correct answer, must score 1.0).
@@ -48,8 +48,8 @@ string the provider returned, and usage and cost.
 ## Score your own model
 
 **Without writing code:** produce one JSON file per item, named `<passage_id>__<condition>.json` (for example
-`p01_44_basic__full_mix.json`), in the format above
-([schema/model_output.schema.json](../schema/model_output.schema.json)). The audio files are
+`p01_44_basic__full_mix.json`), in the
+[answer format](../README.md#how-it-is-measured) from the README ([schema/model_output.schema.json](../schema/model_output.schema.json)). The audio files are
 `dataset/passages/<passage_id>/<condition>.wav`. Then:
 
 ```bash
