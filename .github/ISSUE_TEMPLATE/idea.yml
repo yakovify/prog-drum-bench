@@ -1,0 +1,25 @@
+name: Idea
+description: Suggest a change to the benchmark, the code or the docs
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas for new passages, drum kits or audio conditions fit best as a comment on [issue 8](https://github.com/yakovify/prog-drum-bench/issues/8).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you suggest
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Effect on existing results
+      description: Would it change the prompt, the dataset or the graders? Each of those needs a new version so that old results stay comparable.

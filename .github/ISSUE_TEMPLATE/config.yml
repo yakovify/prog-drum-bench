@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem or leaked key
+    url: https://github.com/yakovify/prog-drum-bench/security/advisories/new
+    about: Report it privately here. Please do not open a public issue for it.
