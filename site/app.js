@@ -26,9 +26,11 @@ const color = m => `var(--${{Google: 'google', OpenAI: 'openai'}[m.maker] || 'ot
 const fullName = m => m.effort ? `${m.name} (${m.effort})` : m.name;
 
 // ---------- state and URL ----------
-const DEFAULTS = {condition: 'full_mix', axis: 'cost', sort: '-score', maker: '', baselines: '1', q: '', model: '', passage: '1', run: '1'};
+// `condition` is the audio the scores are for; `clip` is the audio played and compared under "Listen and guess".
+const isCondition = v => v === 'full_mix' || v === 'isolated_drums';
+const DEFAULTS = {condition: 'full_mix', clip: 'isolated_drums', axis: 'cost', sort: '-score', maker: '', baselines: '1', q: '', model: '', passage: '1', run: '1'};
 const VALID = {
-  condition: v => v === 'full_mix' || v === 'isolated_drums', axis: v => Object.hasOwn(AXES, v), baselines: v => v === '0' || v === '1',
+  condition: isCondition, clip: isCondition, axis: v => Object.hasOwn(AXES, v), baselines: v => v === '0' || v === '1',
   maker: v => v === '' || makers.includes(v), model: v => v === '' || DATA.models.some(m => m.label === v),
   passage: v => DATA.passages.some(p => String(p.n) === v), run: v => /^[1-9]\d?$/.test(v),
   sort: v => Object.hasOwn(SORTS, v.replace(/^-/, '')), q: () => true,
@@ -46,7 +48,7 @@ function set(changes) {
   for (const k in DEFAULTS) if (state[k] !== DEFAULTS[k]) params.set(k, state[k]);
   const query = params.toString();
   history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
-  if ('passage' in changes || 'condition' in changes) loadPassage();
+  if ('passage' in changes || 'clip' in changes) loadPassage();
   draw();
 }
 
@@ -196,7 +198,7 @@ let loadedSrc = '', lane = null, pendingSeek = null;
 const passage = () => DATA.passages.find(p => String(p.n) === state.passage);
 
 function loadPassage() {
-  const src = `audio/${state.passage}-${state.condition}.mp3?v=${VERSION}`;
+  const src = `audio/${state.passage}-${state.clip}.mp3?v=${VERSION}`;
   if (src === loadedSrc) return;
   loadedSrc = src;
   pendingSeek = null;
@@ -255,18 +257,19 @@ function drawPassage() {
     + `<div><dt>${meters.length > 1 ? 'Time signatures, in order of appearance' : 'Time signature'}</dt><dd class="truth">${meters.join(', ')}</dd>${said(ts, meters.includes(ts))}</div>`
     + `<div><dt>Grouping</dt><dd class="truth">${groups.join(', ') || 'None defined'}</dd>${groups.length ? said(gr, groups.includes(gr)) : ''}</div>`;
 
-  const best = native.reduce((x, y) => score(y) > score(x) ? y : x);
+  const clipScore = o => score(o, 'v0_score', state.clip);
+  const best = native.reduce((x, y) => clipScore(y) > clipScore(x) ? y : x);
   const m = DATA.models.find(o => o.label === state.model) || best;
-  const runs = a.answers[state.condition][m.label], r = Math.min(+state.run, runs.length) - 1;
+  const runs = a.answers[state.clip][m.label], r = Math.min(+state.run, runs.length) - 1;
   const option = o => `<option value="${esc(o.label)}"${o === m ? ' selected' : ''}>${esc(fullName(o))}</option>`;
-  const byScore = list => [...list].sort((x, y) => score(y) - score(x)).map(option).join('');
+  const byScore = list => [...list].sort((x, y) => clipScore(y) - clipScore(x)).map(option).join('');
   $('compare').innerHTML = `<optgroup label="Models">${byScore(native)}</optgroup><optgroup label="Baselines">${byScore(baselines)}</optgroup><optgroup label="Coding agents">${byScore(agents)}</optgroup>`;
   $('run').innerHTML = runs.map((_, i) => `<option value="${i + 1}"${i === r ? ' selected' : ''}>${i + 1} of ${runs.length}</option>`).join('');
   $('run').disabled = runs.length < 2;
   drawLanes(a, runs[r], m);
 
   // One answer per model: the run chosen above for the selected model, run 1 for the others.
-  const shown = list => list.map(o => [o, a.answers[state.condition][o.label][o === m ? r : 0]]).sort((x, y) => y[1].scores.v0_score - x[1].scores.v0_score);
+  const shown = list => list.map(o => [o, a.answers[state.clip][o.label][o === m ? r : 0]]).sort((x, y) => y[1].scores.v0_score - x[1].scores.v0_score);
   const row = ([o, one]) => {
     const missing = o.track === 'agent_harness' ? 'Not finished in time' : 'No readable answer';
     const said = one.bars ? `<td>${one.tempo == null ? '–' : esc(+(+one.tempo).toFixed(1))}</td><td>${pct(one.scores.hits_macro_f1)}</td><td class="l">${esc(meterText(one.bars)) || '–'}</td>` : `<td>–</td><td>0%</td><td class="l bad">${missing}</td>`;
