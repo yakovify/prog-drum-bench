@@ -216,7 +216,7 @@ async function reveal(n) {
     }
     revealed.add(n);
   } catch {
-    if (state.passage === n) $('answer-status').textContent = 'The answer did not load. Check your connection and try again.';
+    if (state.passage === n && !revealed.has(n)) $('answer-status').textContent = 'The answer did not load. Check your connection and try again.';
     return;
   }
   if (state.passage !== n) return;  // the visitor has moved on; the answer is kept for when they return
