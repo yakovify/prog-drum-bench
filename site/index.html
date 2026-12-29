@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProgDrumBench: can AI models hear prog-metal drumming?</title>
+<meta name="description" content="An open benchmark of how well audio models hear tempo, odd meters and drum hits in progressive metal. Compare scores, play the clips and guess for yourself.">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgDrumBench">
+<meta property="og:title" content="Can AI models hear prog-metal drumming?">
+<meta property="og:description" content="Compare model scores, play the clips and guess the meter before you see the answer.">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{URL}}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ProgDrumBench: a bar of 7/8 drawn as drum hits grouped 3+2+2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v={{V}}">
+</head>
+<body data-version="{{V}}">
+<a class="skip" href="#results">Skip to results</a>
+<header class="top wrap">
+  <a class="brand" href="./">ProgDrumBench <span>v0</span></a>
+  <nav aria-label="Main">
+    <a href="#results">Results</a>
+    <a href="#listen">Listen</a>
+    <a href="#method">Method</a>
+    <a href="https://github.com/yakovify/prog-drum-bench">GitHub</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Can AI models hear <span class="keep">prog-metal</span> drumming?</h1>
+    <p>Each model listens to ten short drum passages, from plain 4/4 to 15/16, and writes down the tempo, the meter and every drum hit. The passages are generated from MIDI, so the right answer is known exactly.</p>
+    <p id="finding"></p>
+    <p><a class="button" href="#listen">Try a passage yourself</a></p>
+  </section>
+
+  <section id="results" aria-labelledby="results-h">
+    <div class="head">
+      <h2 id="results-h">Score against cost, tokens and latency</h2>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Audio" data-control="condition">
+          <button type="button" data-value="full_mix">Full mix</button><button type="button" data-value="isolated_drums">Drums only</button>
+        </div>
+        <div class="seg" role="group" aria-label="Horizontal axis" data-control="axis">
+          <button type="button" data-value="cost">Cost</button><button type="button" data-value="tokens">Tokens</button><button type="button" data-value="latency">Latency</button>
+        </div>
+      </div>
+    </div>
+    <div class="chart" id="chart"></div>
+    <div class="legend" id="legend"></div>
+    <p class="note">Up and to the right is better. A line joins the same model at different reasoning settings. Whiskers show ± one standard deviation across repeated runs. Select a point to highlight it in the table.</p>
+  </section>
+
+  <section aria-labelledby="table-h">
+    <div class="head">
+      <h2 id="table-h">Leaderboard</h2>
+      <div class="controls">
+        <label class="field">Find a model <input type="search" id="q" autocomplete="off" spellcheck="false"></label>
+        <label class="field">Maker <select id="maker"></select></label>
+        <label class="check"><input type="checkbox" id="baselines"> Baselines</label>
+      </div>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="table-h"><table id="board"></table></div>
+    <p class="note" id="board-note" role="status"></p>
+    <p class="note">With 20 clips, a gap of a few points between models is noise. Each number under Runs opens that run's raw files on GitHub.</p>
+  </section>
+
+  <section aria-labelledby="agents-h" id="agents">
+    <div class="head"><h2 id="agents-h">Coding agents, scored separately</h2></div>
+    <p class="lede">These agents could write and run signal-processing code on the clips for up to 20 minutes. The models above get one listen and no tools, so the two tables should not be compared.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="agents-h"><table id="agent-board"></table></div>
+    <p class="note">Rules and isolation checks are in the <a href="https://github.com/yakovify/prog-drum-bench/blob/main/docs/HARNESS_PROTOCOL.md">harness protocol</a>.</p>
+  </section>
+
+  <section id="listen" aria-labelledby="listen-h">
+    <div class="head">
+      <h2 id="listen-h">Listen and guess</h2>
+      <div class="seg" role="group" aria-label="Audio" data-control="condition">
+        <button type="button" data-value="full_mix">Full mix</button><button type="button" data-value="isolated_drums">Drums only</button>
+      </div>
+    </div>
+    <p class="lede">Pick a passage, play it and write down what you hear. The answer and the models' attempts stay hidden until you ask.</p>
+    <div class="passages" id="passages" role="group" aria-label="Passage"></div>
+    <div class="player">
+      <h3 id="p-title" tabindex="-1"></h3>
+      <p id="p-desc" class="note"></p>
+      <audio id="audio" controls preload="none"></audio>
+      <p id="audio-error" class="note" role="alert" hidden>The audio did not load. Check your connection and press play again.</p>
+      <form id="guess">
+        <label class="field">Tempo in BPM <input id="g-bpm" inputmode="decimal" placeholder="120" autocomplete="off"></label>
+        <label class="field">Time signature <input id="g-ts" placeholder="7/8" autocomplete="off"></label>
+        <label class="field">Grouping <input id="g-gr" placeholder="3+2+2" autocomplete="off"></label>
+        <button class="button" id="reveal">Show the answer</button>
+      </form>
+      <p id="answer-status" class="note" role="status"></p>
+      <div id="answer" hidden>
+        <dl class="verdict" id="verdict"></dl>
+        <div class="head">
+          <h3>Drum hits</h3>
+          <div class="controls">
+            <label class="field">Compare <select id="compare"></select></label>
+            <label class="field">Run <select id="run"></select></label>
+          </div>
+        </div>
+        <div class="lanes" id="lanes"></div>
+        <p class="note lane-key"><span><i class="k ok"></i>matches a true hit within 50 ms</span> <span><i class="k no"></i>does not</span> <span>Click the timeline to jump there.</span></p>
+        <h3>Every answer to this passage</h3>
+        <div class="scroll" tabindex="0" role="region" aria-label="Every answer to this passage"><table id="answers"></table></div>
+        <p class="note">Shows the first run of each model, and the run you picked for the selected one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="method-h">
+    <div class="head"><h2 id="method-h">How it is scored</h2></div>
+    <div class="prose">
+      <p>A model gets one audio file and one fixed prompt, and must answer in JSON. Fixed rules score the answer, with no AI judge. The overall score is the plain average of the parts that apply to a passage, and an answer that cannot be read scores zero.</p>
+      <dl class="defs">
+        <dt>Tempo</dt><dd>Share of passages where the tempo is within 2% of the truth.</dd>
+        <dt>Meter</dt><dd>Share of the playing time with the right time signature.</dd>
+        <dt>Grouping</dt><dd>Share of bars split the right way, such as 7/8 as 3+2+2 and not 2+2+3.</dd>
+        <dt>Changes</dt><dd>How well it finds where the meter changes, on the two passages where it does.</dd>
+        <dt>Hits</dt><dd>Kick, snare and cymbal hits placed within 50 ms, averaged over the three.</dd>
+      </dl>
+      <p>Three rows are reference points. <code>onset</code> is a simple signal-processing script. <code>constant</code> and <code>hihat_spam</code> give the same answer every time without listening, so they mark the floor.</p>
+      <p>Cost is what the provider charged for a full run of 20 clips, averaged over runs. Tokens and latency are averages per clip.</p>
+      <p>The benchmark is small and synthetic: one drum kit, exact timing, no ghost notes. The answers are public, so newer models may have seen them. A good score does not prove that a model can transcribe a real recording.</p>
+      <p class="links"><a href="https://github.com/yakovify/prog-drum-bench#readme">README</a> <a href="https://github.com/yakovify/prog-drum-bench/blob/main/SPEC.md">Full specification</a> <a href="https://github.com/yakovify/prog-drum-bench/blob/main/CONTRIBUTING.md">Add a model</a></p>
+    </div>
+  </section>
+
+  <section id="changelog" aria-labelledby="log-h">
+    <div class="head"><h2 id="log-h">Changelog</h2></div>
+    <div class="cols">
+      <div><h3>First results by date</h3><ul class="log">
+{{RESULTS_LOG}}
+      </ul></div>
+      <div><h3>Benchmark and scoring</h3><ul class="log">
+{{SPEC_CHANGELOG}}
+      </ul></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Scored with grader {{GRADER}}. Code, audio and results are <a href="https://github.com/yakovify/prog-drum-bench/blob/main/LICENSE">MIT licensed</a>.</footer>
+<noscript><p class="wrap">The charts need JavaScript. The same scores are in <a href="https://github.com/yakovify/prog-drum-bench/blob/main/results/REPEATS.md">REPEATS.md</a>.</p></noscript>
+<script type="application/json" id="data">{{DATA}}</script>
+<script src="app.js?v={{V}}"></script>
+</body>
+</html>
