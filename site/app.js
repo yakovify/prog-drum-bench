@@ -307,7 +307,7 @@ function drawLanes(a, answer, m) {
   });
   const late = (answer.hits || []).flat().filter(([t]) => t > dur).length;
   $('late').hidden = !late;
-  $('late').textContent = `${late} more ${late === 1 ? 'hit falls' : 'hits fall'} after the clip ends. ${late === 1 ? 'It is' : 'They are'} not drawn, but count as wrong.`;
+  $('late').textContent = `${late} more ${late === 1 ? 'hit falls' : 'hits fall'} after the clip ends. ${late === 1 ? 'It is not drawn, but counts' : 'They are not drawn, but count'} as wrong.`;
   lane = {line: box.querySelector('.head-line'), scroller, x};
   movePlayhead();
 }
