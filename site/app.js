@@ -371,7 +371,10 @@ audio.addEventListener('playing', () => { $('audio-error').hidden = true; });
 
 $('maker').innerHTML = '<option value="">All</option>' + makers.map(m => `<option>${esc(m)}</option>`).join('');
 $('maker').value = state.maker; $('q').value = state.q; $('baselines').checked = state.baselines === '1';
-$('legend').innerHTML = makers.map(m => `<span><span class="dot" style="background:${color({maker: m})}"></span>${esc(m)}</span>`).join('') + '<span><span class="dash"></span>Baselines</span>';
+// Makers without a color of their own share one, so they share a legend entry too.
+const legend = new Map();
+for (const maker of makers) legend.set(color({maker}), [...(legend.get(color({maker})) || []), maker]);
+$('legend').innerHTML = [...legend].map(([c, names]) => `<span><span class="dot" style="background:${c}"></span>${esc(names.join(', '))}</span>`).join('') + '<span><span class="dash"></span>Baselines</span>';
 let width = 0;
 new ResizeObserver(() => { if ($('chart').clientWidth !== width) { width = $('chart').clientWidth; drawChart(); if (revealed.has(state.passage)) drawPassage(); } }).observe($('chart'));
 loadPassage();

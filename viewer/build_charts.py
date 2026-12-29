@@ -86,11 +86,18 @@ def _group_track(run_dirs: list[Path], label: str) -> str:
     return "native_audio"
 
 
+def readable_name(slug: str) -> str:
+    """A display name for a model without an entry in FAMILY_STYLE: 'claude-audio-5-6' -> 'Claude Audio 5.6'."""
+    slug = re.sub(r"(?<!\d-)(?<!\d)(\d{1,2})-(\d{1,2})(?![\w-])", r"\1.\2", slug)  # a version, not a date
+    words = [word[:1].upper() + word[1:] for word in re.split(r"[-_: ]+", slug) if word]
+    return re.sub(r"\bGpt ", "GPT-", " ".join(words))
+
+
 def _family_display_and_color(base: str, idx: int) -> tuple[str, str]:
     if base in FAMILY_STYLE:
         return FAMILY_STYLE[base]
     short = base.split("/", 1)[-1]
-    return short, FALLBACK_COLORS[idx % len(FALLBACK_COLORS)]
+    return readable_name(short), FALLBACK_COLORS[idx % len(FALLBACK_COLORS)]
 
 
 def collect_chart_data(results_dir: Path = RESULTS_DIR) -> dict:
@@ -132,7 +139,8 @@ def collect_chart_data(results_dir: Path = RESULTS_DIR) -> dict:
         run_latencies: list[float] = []
         for run_dir in run_dirs:
             run_meta = json.loads((run_dir / "run.json").read_text())
-            if run_meta.get("total_cost_usd") is not None:
+            # The OpenAI API reports tokens but no price, so its total of 0 means "unknown", not "free".
+            if run_meta.get("total_cost_usd") is not None and run_meta["adapter"].get("adapter") != "openai":
                 run_costs.append(float(run_meta["total_cost_usd"]))
             item_tokens: list[float] = []
             item_lats: list[float] = []
