@@ -191,20 +191,22 @@ function drawFinding() {
 }
 
 // ---------- passage explorer ----------
-const audio = $('audio'), revealed = new Set(), answers = new Map();
-let loadedSrc = '', lane = null;
+const audio = $('audio'), revealed = new Set(), answers = new Map(), guesses = new Map();
+let loadedSrc = '', lane = null, pendingSeek = null;
 const passage = () => DATA.passages.find(p => String(p.n) === state.passage);
 
 function loadPassage() {
   const src = `audio/${state.passage}-${state.condition}.mp3?v=${VERSION}`;
   if (src === loadedSrc) return;
   loadedSrc = src;
+  pendingSeek = null;
   audio.pause();
   audio.src = src;  // preload="none": nothing is downloaded until play is pressed
   $('audio-error').hidden = true;
 }
 
 async function reveal(n) {
+  guesses.set(n, {bpm: parseFloat($('g-bpm').value.replace(',', '.')), ts: $('g-ts').value.replace(/\s/g, ''), gr: $('g-gr').value.replace(/\s/g, '')});
   $('answer-status').textContent = 'Loading the answer…';
   try {
     if (!answers.has(n)) {
@@ -213,12 +215,12 @@ async function reveal(n) {
       answers.set(n, await response.json());
     }
     revealed.add(n);
-    $('answer-status').textContent = '';
   } catch {
-    $('answer-status').textContent = 'The answer did not load. Check your connection and try again.';
+    if (state.passage === n) $('answer-status').textContent = 'The answer did not load. Check your connection and try again.';
     return;
   }
-  if (state.passage !== n) return;
+  if (state.passage !== n) return;  // the visitor has moved on; the answer is kept for when they return
+  $('answer-status').textContent = '';
   drawPassage();
   $('p-title').focus({preventScroll: true});
 }
@@ -246,7 +248,7 @@ function drawPassage() {
   $('answer').hidden = !open;
   if (!open) { lane = null; return; }
 
-  const bpm = parseFloat($('g-bpm').value.replace(',', '.')), ts = $('g-ts').value.replace(/\s/g, ''), gr = $('g-gr').value.replace(/\s/g, '');
+  const {bpm, ts, gr} = guesses.get(n);
   const said = (text, ok) => `<dd>${text ? `You said ${esc(text)}: ${ok ? 'right' : '<span class="bad">not this time</span>'}` : ''}</dd>`;
   const meters = [...new Set(a.bars.map(b => b[1]))], groups = [...new Set(a.bars.filter(b => b[2]).map(b => b[2].join('+')))];
   $('verdict').innerHTML = `<div><dt>Tempo</dt><dd class="truth">${a.tempo} BPM</dd>${said(isFinite(bpm) ? `${bpm}` : '', Math.abs(bpm - a.tempo) <= 0.02 * a.tempo)}</div>`
@@ -303,13 +305,16 @@ function drawLanes(a, answer, m) {
     const t = (e.clientX - scroller.firstChild.getBoundingClientRect().left - 10) / (W - 20) * dur;
     seek(Math.max(0, Math.min(dur, t)));
   });
+  const late = (answer.hits || []).flat().filter(([t]) => t > dur).length;
+  $('late').hidden = !late;
+  $('late').textContent = `${late} more ${late === 1 ? 'hit falls' : 'hits fall'} after the clip ends. ${late === 1 ? 'It is' : 'They are'} not drawn, but count as wrong.`;
   lane = {line: box.querySelector('.head-line'), scroller, x};
   movePlayhead();
 }
 
 function seek(t) {
   if (audio.readyState > 0) audio.currentTime = t;
-  else audio.addEventListener('loadedmetadata', () => { audio.currentTime = t; }, {once: true});
+  else pendingSeek = t;  // applied once this clip has loaded; dropped if another clip is chosen first
   audio.play().catch(() => {});  // a failed download is reported by the "error" listener
 }
 function movePlayhead() {
@@ -354,6 +359,7 @@ $('run').addEventListener('change', e => set({run: e.target.value}));
 $('q').addEventListener('input', e => set({q: e.target.value}));
 $('maker').addEventListener('change', e => set({maker: e.target.value}));
 $('baselines').addEventListener('change', e => set({baselines: e.target.checked ? '1' : '0'}));
+audio.addEventListener('loadedmetadata', () => { if (pendingSeek != null) audio.currentTime = pendingSeek; pendingSeek = null; });
 audio.addEventListener('play', follow);
 audio.addEventListener('seeked', movePlayhead);
 audio.addEventListener('error', () => { $('audio-error').hidden = false; });

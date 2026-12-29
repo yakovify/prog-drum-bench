@@ -68,6 +68,36 @@ def test_audio_is_small_and_keeps_its_length(tmp_path):
 
 def test_build_refuses_to_replace_an_unrelated_folder(tmp_path):
     (tmp_path / "keep.txt").write_text("mine")
+    (tmp_path / "answers").mkdir()
     with pytest.raises(SystemExit):
         build_site.build(tmp_path, audio=False)
     assert (tmp_path / "keep.txt").exists()
+
+
+def test_partial_runs_are_left_out(tmp_path):
+    """A `run --model local --limit 2` smoke test must not end up in the averages or break the site build."""
+    def add_run(name: str, n_items: int) -> None:
+        run = {"run_id": name, "adapter": {"adapter": "local", "model": "m"}, "n_items": n_items,
+               "n_items_completed": n_items}
+        (tmp_path / name / "items").mkdir(parents=True)
+        (tmp_path / name / "run.json").write_text(json.dumps(run))
+        (tmp_path / name / "summary.json").write_text("{}")
+
+    add_run("full", 20)
+    add_run("smoke", 2)
+    assert [run_dir.name for run_dir in collect(tmp_path)["m"]] == ["full"]
+
+
+def test_site_leaves_out_partial_baseline_runs(tmp_path):
+    for name, items in {"full": ["a", "b"], "partial": ["a"]}.items():
+        for item in items:
+            (tmp_path / name / "items" / item).mkdir(parents=True)
+            (tmp_path / name / "items" / item / "scores.json").touch()
+    full, partial = tmp_path / "full", tmp_path / "partial"
+    assert build_site.complete_runs({"onset": [full, partial], "x": [partial]}, ["a", "b"]) == {"onset": [full]}
+
+
+def test_results_log_skips_runs_without_a_date():
+    model = {"track": "native_audio", "name": "M", "effort": None}
+    models = [{**model, "runs": [{"id": "nightly_m"}]}, {**model, "runs": [{"id": "nightly_m"}, {"id": "20261104-1_m"}]}]
+    assert build_site.results_log(models) == [{"date": "2026-11-04", "added": ["M"]}]

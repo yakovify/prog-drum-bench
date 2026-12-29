@@ -42,6 +42,7 @@ SITE_DIR = ROOT / "site"
 SITE_URL = "https://yakovify.github.io/prog-drum-bench/"
 STATIC_FILES = ("style.css", "app.js", "favicon.svg", "og.png")
 METRICS = ("v0_score", "tempo_acc1", "meter_time_acc", "grouping_exact", "meter_change_f1", "hits_macro_f1")
+MARKER = ".progdrumbench-site"  # a file that says "this folder was written by this script and may be replaced"
 AGENT_NAMES = {"claude": "Claude Code", "codex": "Codex", "antigravity": "Antigravity"}
 
 
@@ -60,6 +61,14 @@ def _run_entry(run_dir: Path) -> dict:
         entry["wall_s"] = harness.get("wall_clock_s")
         entry["done"] = (harness.get("coverage") or {}).get("present")
     return entry
+
+
+def complete_runs(groups: dict[str, list[Path]], items: list[str]) -> dict[str, list[Path]]:
+    """Only the runs that answered every item. `collect` lets partial baseline runs through (--limit, --passages)."""
+    kept = {label: [run_dir for run_dir in run_dirs
+                    if all((run_dir / "items" / item / "scores.json").is_file() for item in items)]
+            for label, run_dirs in groups.items()}
+    return {label: run_dirs for label, run_dirs in kept.items() if run_dirs}
 
 
 def build_models(groups: dict[str, list[Path]]) -> list[dict]:
@@ -144,7 +153,10 @@ def results_log(models: list[dict]) -> list[dict]:
     for model in models:
         if model["track"] == "baseline":
             continue
-        day = min(run["id"] for run in model["runs"])[:8]
+        stamps = [run["id"][:8] for run in model["runs"] if re.match(r"\d{8}-", run["id"])]
+        if not stamps:
+            continue  # a run saved under a custom name has no date to show
+        day = min(stamps)
         name = f"{model['name']} ({model['effort']})" if model["effort"] else model["name"]
         days.setdefault(f"{day[:4]}-{day[4:6]}-{day[6:]}", []).append(name)
     return [{"date": day, "added": sorted(names)} for day, names in sorted(days.items(), reverse=True)]
@@ -175,16 +187,19 @@ def _json(data) -> str:
 def build(out: Path, audio: bool = True) -> None:
     """Write the whole site into `out`, replacing what a previous build left there."""
     if out.exists():
-        if not (out / "answers").is_dir():
+        if not (out / MARKER).is_file():
             raise SystemExit(f"{out} exists and is not an earlier build of the site; choose another --out")
         shutil.rmtree(out)
     for folder in ("answers", "audio", "fonts"):
         (out / folder).mkdir(parents=True)
+    (out / MARKER).touch()
 
-    groups = collect(RESULTS_DIR)
+    entries = json.loads((DATASET_DIR / "manifest.json").read_text())["passages"]
+    groups = complete_runs(collect(RESULTS_DIR),
+                           [f"{entry['passage_id']}__{condition}" for entry in entries for condition in CONDITIONS])
     models = build_models(groups)
     passages = []
-    for number, entry in enumerate(json.loads((DATASET_DIR / "manifest.json").read_text())["passages"], 1):
+    for number, entry in enumerate(entries, 1):
         answers = build_answers(entry, groups)
         (out / "answers" / f"{number}.json").write_text(_json(answers), encoding="utf-8")
         gt = json.loads((DATASET_DIR / "passages" / entry["passage_id"] / "gt.json").read_text())

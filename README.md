@@ -144,7 +144,7 @@ Needs Python 3.12+. The audio is committed, so nothing else has to be installed 
 ```bash
 git clone https://github.com/yakovify/prog-drum-bench && cd prog-drum-bench
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest                              # 57 tests, about 10 s
+.venv/bin/python -m pytest                              # 60 tests, about 10 s
 .venv/bin/python -m benchmark.cli run --model onset     # signal baseline -> results/<timestamp>_onset/
 ```
 
@@ -255,7 +255,7 @@ grouping by section, kick/snare/cymbal hit lanes).
 **Website:** [yakovify.github.io/prog-drum-bench](https://yakovify.github.io/prog-drum-bench/) is built from
 `results/`, `dataset/` and the SPEC changelog by `site/build_site.py`, and redeployed on every merge to `main`
 ([.github/workflows/site.yml](.github/workflows/site.yml)). To see it locally, build it and run
-`python -m http.server -d _site`.
+`.venv/bin/python -m http.server -d _site`.
 
 **Benchmark versions:** a version ([benchmark/versions.py](benchmark/versions.py)) pins the prompt and the
 conditions a run uses; `v0` is the default. To try a new prompt or condition, add a new entry (never edit an

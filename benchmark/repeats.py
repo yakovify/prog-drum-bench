@@ -71,12 +71,10 @@ def collect(results_dir: Path = RESULTS_DIR) -> dict[str, list[Path]]:
         if not (run_dir / "summary.json").exists():
             continue
         run = json.loads((run_dir / "run.json").read_text())
-        track = run_track(run)
-        is_openrouter = run.get("adapter", {}).get("adapter") == "openrouter"
         n_completed = run.get("n_items_completed", run.get("n_items"))
         full_run_items = N_PASSAGES * len(VERSIONS[run.get("bench_version", DEFAULT_VERSION)].conditions)
-        if (is_openrouter or track == "agent_harness") and n_completed != full_run_items:
-            continue  # partial runs (cost-capped / smoke) are excluded
+        if run_track(run) != "baseline" and n_completed != full_run_items:
+            continue  # partial runs (cost-capped, --limit, --passages) are excluded
         if any((run_dir / "items").glob("*/error.txt")):
             continue  # an adapter call crashed (network, out of credits): not a measurement of the model
         groups[config_label(run)].append(run_dir)
