@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from benchmark.generate import CONDITIONS  # noqa: E402
 from benchmark.paths import RESULTS_DIR  # noqa: E402
-from benchmark.repeats import collect, summarize  # noqa: E402
+from benchmark.repeats import BASELINE_ADAPTERS, collect, run_track, summarize  # noqa: E402
 
 CHARTS_DIR = ROOT / "docs" / "charts"
 
@@ -74,18 +74,16 @@ def parse_config_label(label: str) -> tuple[str, str]:
     return base, effort
 
 
-BASELINE_ADAPTERS = {"constant", "hihat_spam", "onset", "oracle"}
-
-
-def _is_model(run_dirs: list[Path], label: str) -> bool:
+def _group_track(run_dirs: list[Path], label: str) -> str:
     for d in run_dirs:
         rj = d / "run.json"
         if rj.exists():
-            adapter = json.loads(rj.read_text()).get("adapter") or {}
-            name = adapter.get("adapter")
-            if name:
-                return name not in BASELINE_ADAPTERS
-    return "/" in label or ":" in label
+            return run_track(json.loads(rj.read_text()))
+    if label in BASELINE_ADAPTERS:
+        return "baseline"
+    if label.startswith("harness_"):
+        return "agent_harness"
+    return "native_audio"
 
 
 def _family_display_and_color(base: str, idx: int) -> tuple[str, str]:
@@ -96,16 +94,17 @@ def _family_display_and_color(base: str, idx: int) -> tuple[str, str]:
 
 
 def collect_chart_data(results_dir: Path = RESULTS_DIR) -> dict:
-    """Return structured chart data (models + reference baselines) for all complete runs."""
+    """Return structured chart data (native models + reference baselines + separate harnesses)."""
     groups = collect(results_dir)
     summary = summarize(groups)
 
     models: list[dict] = []
     baselines: dict[str, dict] = {}
+    harnesses: list[dict] = []
     color_idx = 0
 
     for label, run_dirs in sorted(groups.items()):
-        is_model = _is_model(run_dirs, label)
+        track = _group_track(run_dirs, label)
         stats = summary[label]["stats"]
         scores = {
             c: {
@@ -115,8 +114,17 @@ def collect_chart_data(results_dir: Path = RESULTS_DIR) -> dict:
             for c in CONDITIONS
         }
 
-        if not is_model:
+        if track == "baseline":
             baselines[label] = {"label": label, "scores": scores}
+            continue
+
+        if track == "agent_harness":
+            harnesses.append({
+                "label": label,
+                "n_runs": len(run_dirs),
+                "harness": summary[label].get("harness"),
+                "scores": scores,
+            })
             continue
 
         run_costs: list[float] = []
@@ -164,7 +172,8 @@ def collect_chart_data(results_dir: Path = RESULTS_DIR) -> dict:
         })
 
     models.sort(key=lambda m: -(m["scores"]["full_mix"]["mean"] or 0.0))
-    return {"models": models, "baselines": baselines}
+    harnesses.sort(key=lambda h: -(h["scores"]["full_mix"]["mean"] or 0.0))
+    return {"models": models, "baselines": baselines, "harnesses": harnesses}
 
 
 METRICS = {

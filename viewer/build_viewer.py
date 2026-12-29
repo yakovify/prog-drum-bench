@@ -93,25 +93,47 @@ def _run(run_dir: Path) -> dict:
     return {"run_id": run_dir.name, "items": items}
 
 
+def _harness_display(label: str, harness: dict | None) -> str:
+    if harness and harness.get("agent"):
+        agent = str(harness["agent"]).capitalize()
+        model = harness.get("model") or ""
+        return f"{agent} ({model})" if model else agent
+    return label
+
+
 def _models() -> list[dict]:
-    """Every configuration (model or baseline) with its runs, chart metrics, and leaderboard numbers, best first."""
+    """Every configuration (native model, baseline, or agent harness) with runs and leaderboard numbers."""
     groups = collect()
     summary = summarize(groups)
     chart_index = {m["label"]: m for m in collect_chart_data()["models"]}
     models = []
     for label, run_dirs in groups.items():
-        stats = summary[label]["stats"]
+        group = summary[label]
+        track = group.get("track", "native_audio")
+        stats = group["stats"]
         leaderboard = {condition: {metric: stats.get(condition, {}).get(metric) for metric in LEADERBOARD_METRICS}
                        for condition in CONDITIONS}
         cm = chart_index.get(label)
+        harness = group.get("harness")
+        if track == "agent_harness":
+            display = _harness_display(label, harness)
+            color = "#2f6f5e"
+        elif cm:
+            display = cm["display"]
+            color = cm["color"]
+        else:
+            display = label
+            color = "#8a857c"
         models.append({
             "label": label,
+            "track": track,
             "n_runs": len(run_dirs),
-            "baseline": cm is None,
+            "baseline": track == "baseline",
+            "harness": harness,
             "family": cm["family"] if cm else label,
-            "display": cm["display"] if cm else label,
+            "display": display,
             "effort": cm["effort"] if cm else None,
-            "color": cm["color"] if cm else "#8a857c",
+            "color": color,
             "cost_per_run": cm["cost_per_run"] if cm else None,
             "tokens_per_item": cm["tokens_per_item"] if cm else None,
             "latency_s": cm["latency_s"] if cm else None,

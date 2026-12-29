@@ -126,12 +126,20 @@ class FileAdapter(Adapter):
     name = "file"
     VERSION = "file.v1"
 
-    def __init__(self, pred_dir: str | Path, label: str | None = None):
+    def __init__(self, pred_dir: str | Path, label: str | None = None, meta_path: str | Path | None = None):
         self.pred_dir = Path(pred_dir)
         self.label = label or f"file:{self.pred_dir.name}"
+        candidate = Path(meta_path) if meta_path else (self.pred_dir / "harness_meta.json")
+        self.harness_meta = json.loads(candidate.read_text()) if candidate.exists() else None
 
     def describe(self) -> dict:
-        return {"adapter": self.name, "pred_dir": str(self.pred_dir), "label": self.label}
+        desc: dict = {"adapter": self.name, "pred_dir": str(self.pred_dir), "label": self.label}
+        if self.harness_meta:
+            desc["track"] = self.harness_meta.get("track", "agent_harness")
+            desc["harness"] = self.harness_meta
+        elif self.label.startswith("harness_"):
+            desc["track"] = "agent_harness"
+        return desc
 
     def predict(self, item: Item) -> AdapterResult:
         path = self.pred_dir / f"{item.passage_id}__{item.condition}.json"
