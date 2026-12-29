@@ -5,6 +5,8 @@ meter changes) are generated from MIDI, so the correct answer is known exactly. 
 conditions (drums only, full mix), a model listens and answers in JSON, and deterministic graders score tempo,
 meter, meter changes, grouping and drum-hit transcription.
 
+**[Explore the results and listen to the clips](https://yakovify.github.io/prog-drum-bench/)**
+
 Full definition: [SPEC.md](SPEC.md) · dataset card: [dataset/README.md](dataset/README.md) · agent-harness
 protocol: [docs/HARNESS_PROTOCOL.md](docs/HARNESS_PROTOCOL.md) · for coding agents: [AGENTS.md](AGENTS.md)
 
@@ -144,7 +146,7 @@ Needs Python 3.12+. The audio is committed, so nothing else has to be installed 
 ```bash
 git clone https://github.com/yakovify/prog-drum-bench && cd prog-drum-bench
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest                              # 52 tests, about 5 s
+.venv/bin/python -m pytest                              # 60 tests, about 10 s
 .venv/bin/python -m benchmark.cli run --model onset     # signal baseline -> results/<timestamp>_onset/
 ```
 
@@ -243,6 +245,7 @@ To add your run to this repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
 .venv/bin/python -m benchmark.repeats                       # results/REPEATS.md + repeats.json (mean ± sd)
 .venv/bin/python viewer/build_charts.py                     # docs/charts/score_vs_*.svg
 .venv/bin/python viewer/build_viewer.py                     # viewer/progdrumbench_viewer.html (needs ffmpeg)
+.venv/bin/python site/build_site.py                      # _site/, the results website
 ```
 
 **Viewer:** [viewer/progdrumbench_viewer.html](viewer/progdrumbench_viewer.html) is one static HTML file; open
@@ -250,6 +253,11 @@ it directly, no server. It includes interactive Cost / Tokens / Latency charts (
 a ranked leaderboard, plays each passage, has a "guess first" mode that hides the
 answers until you type your own, and then compares the truth with each model's answer (tempo, meter and
 grouping by section, kick/snare/cymbal hit lanes).
+
+**Website:** [yakovify.github.io/prog-drum-bench](https://yakovify.github.io/prog-drum-bench/) is built from
+`results/`, `dataset/` and the SPEC changelog by `site/build_site.py`, and redeployed on every merge to `main`
+([.github/workflows/site.yml](.github/workflows/site.yml)). To see it locally, build it and run
+`.venv/bin/python -m http.server -d _site`.
 
 **Benchmark versions:** a version ([benchmark/versions.py](benchmark/versions.py)) pins the prompt and the
 conditions a run uses; `v0` is the default. To try a new prompt or condition, add a new entry (never edit an
@@ -267,6 +275,7 @@ dataset/        manifest.json + passages/<id>/{gt.json, *.mid, *.wav}
 results/        one folder per recorded run
 schema/         JSON Schemas for the model output and the ground truth
 viewer/         builds the single-file HTML viewer
+site/           builds the results website
 tests/          pytest suite
 ```
 
