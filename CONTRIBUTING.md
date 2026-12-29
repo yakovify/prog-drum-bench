@@ -2,6 +2,7 @@
 
 This is a small side project, maintained on a best-effort basis. Issues and pull requests are welcome.
 Planned work is tracked in [GitHub Issues](https://github.com/yakovify/prog-drum-bench/issues).
+Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Setup
 
