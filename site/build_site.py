@@ -1,0 +1,241 @@
+"""Build the public results website: a folder of static files that any web server can host.
+
+    python site/build_site.py [--out _site]
+    python -m http.server -d _site        # then open http://localhost:8000
+
+Everything on the site comes from results/, dataset/ and SPEC.md, so nothing is copied by hand and the
+output folder is never committed. The page itself carries only the scores. The answers for a passage and
+its audio are separate files that the browser downloads when a visitor asks for them:
+
+    index.html            the page + scores (from site/index.html)
+    answers/<n>.json      passage n: the true drum hits and every model's answer
+    audio/<n>-<cond>.mp3  passage n in one condition
+
+Passages are numbered in these file names, not named: an id like p04_78_322 would give away the answer.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import soundfile as sf
+
+# This script lives outside the `benchmark` package, so Python must first be told where the
+# project root is before `import benchmark...` works.
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from benchmark.generate import CONDITIONS  # noqa: E402
+from benchmark.paths import DATASET_DIR, RESULTS_DIR  # noqa: E402
+from benchmark.repeats import collect, summarize  # noqa: E402
+from graders.config import GRADER_VERSION, ONSET_TOL_S, PRIMARY_CLASS_MAP, SCORED_CLASSES  # noqa: E402
+from graders.hits import _times_by_class  # noqa: E402
+from graders.matching import match_events  # noqa: E402
+from viewer.build_charts import collect_chart_data  # noqa: E402
+
+SITE_DIR = ROOT / "site"
+SITE_URL = "https://yakovify.github.io/prog-drum-bench/"
+STATIC_FILES = ("style.css", "app.js", "favicon.svg", "og.png")
+METRICS = ("v0_score", "tempo_acc1", "meter_time_acc", "grouping_exact", "meter_change_f1", "hits_macro_f1")
+MARKER = ".progdrumbench-site"  # a file that says "this folder was written by this script and may be replaced"
+AGENT_NAMES = {"claude": "Claude Code", "codex": "Codex", "antigravity": "Antigravity"}
+
+
+def _maker(label: str) -> str:
+    """Who made a model, from its label ("google/gemini-..." or a local "gemma4:e4b")."""
+    if "/" in label:
+        return {"google": "Google", "openai": "OpenAI"}.get(label.split("/")[0], label.split("/")[0])
+    return "Google" if label.startswith("gemma") else "Other"
+
+
+def _run_entry(run_dir: Path) -> dict:
+    """What the page needs to link to one run folder, plus the agent's time and cost if it has any."""
+    harness = json.loads((run_dir / "run.json").read_text())["adapter"].get("harness") or {}
+    entry = {"id": run_dir.name}
+    if harness:
+        entry["wall_s"] = harness.get("wall_clock_s")
+        entry["done"] = (harness.get("coverage") or {}).get("present")
+    return entry
+
+
+def complete_runs(groups: dict[str, list[Path]], items: list[str]) -> dict[str, list[Path]]:
+    """Only the runs that answered every item. `collect` lets partial baseline runs through (--limit, --passages)."""
+    kept = {label: [run_dir for run_dir in run_dirs
+                    if all((run_dir / "items" / item / "scores.json").is_file() for item in items)]
+            for label, run_dirs in groups.items()}
+    return {label: run_dirs for label, run_dirs in kept.items() if run_dirs}
+
+
+def build_models(groups: dict[str, list[Path]]) -> list[dict]:
+    """Every configuration with its scores, cost, tokens, latency and run folders."""
+    summary = summarize(groups)
+    chart = {model["label"]: model for model in collect_chart_data()["models"]}
+    models = []
+    for label, run_dirs in groups.items():
+        group = summary[label]
+        harness, point = group.get("harness") or {}, chart.get(label, {})
+        if group["track"] == "agent_harness":
+            name = AGENT_NAMES.get(harness.get("agent"), harness.get("agent") or label)
+        else:
+            name = point.get("display", label)
+        effort = point.get("effort", "default")
+        models.append({
+            "label": label, "track": group["track"], "name": name,
+            "effort": harness.get("model") if harness else (None if effort == "default" else effort),
+            "modality": harness.get("modality"),
+            "family": point.get("family", label), "maker": _maker(label) if point else None,
+            "cost": point.get("cost_per_run"), "tokens": point.get("tokens_per_item"),
+            "latency": point.get("latency_s"),
+            "scores": {condition: {metric: [round(stat["mean"], 4), round(stat["sd"], 4)]
+                                   for metric in METRICS
+                                   if (stat := group["stats"].get(condition, {}).get(metric))}
+                       for condition in CONDITIONS},
+            "runs": [_run_entry(run_dir) for run_dir in run_dirs],
+        })
+    return models
+
+
+def _bars(bars: list[dict]) -> list[list]:
+    return [[round(bar["start"], 3), bar.get("time_signature"), bar.get("grouping")] for bar in bars]
+
+
+def _hits(gt_events: list[dict], events: list[dict]) -> list[list]:
+    """Per drum class, a list of [time, 1 if it matches a true hit else 0], paired by the grader's own code."""
+    truth = _times_by_class(gt_events, SCORED_CLASSES, PRIMARY_CLASS_MAP)
+    predicted = _times_by_class(events, SCORED_CLASSES, PRIMARY_CLASS_MAP)
+    rows = []
+    for cls in SCORED_CLASSES:
+        matched = {pred_i for _, pred_i in match_events(truth[cls], predicted[cls], ONSET_TOL_S)}
+        rows.append([[round(time, 3), int(i in matched)] for i, time in enumerate(predicted[cls])])
+    return rows
+
+
+def _answer(item_dir: Path, gt: dict) -> dict:
+    """One model's answer to one item, with the scores the grader gave it."""
+    headline = json.loads((item_dir / "scores.json").read_text())["headline"]
+    answer = {"scores": {metric: round(headline[metric], 4) for metric in METRICS if headline.get(metric) is not None}}
+    prediction_path = item_dir / "prediction.json"
+    prediction = json.loads(prediction_path.read_text()) if prediction_path.exists() else None
+    if prediction:
+        answer.update(tempo=prediction.get("tempo_bpm"), bars=_bars(prediction.get("bars", [])),
+                      hits=_hits(gt["events"], prediction.get("events", [])))
+    return answer
+
+
+def build_answers(entry: dict, groups: dict[str, list[Path]]) -> dict:
+    """Everything that is hidden until a visitor reveals a passage."""
+    passage_id = entry["passage_id"]
+    gt = json.loads((DATASET_DIR / "passages" / passage_id / "gt.json").read_text())
+    return {
+        "id": passage_id, "title": gt["title"], "description": gt["description"], "tempo": gt["tempo_bpm"],
+        "bars": _bars(gt["bars"]), "hits": _hits(gt["events"], gt["events"]),
+        "answers": {condition: {label: [_answer(run_dir / "items" / f"{passage_id}__{condition}", gt)
+                                        for run_dir in run_dirs]
+                                for label, run_dirs in groups.items()}
+                    for condition in CONDITIONS},
+    }
+
+
+def spec_changelog(spec: str) -> list[str]:
+    """The bullet points of the SPEC "Changelog" section, as plain Markdown strings."""
+    section = re.split(r"^## \d+\. Changelog$", spec, flags=re.M)[1].split("\n## ")[0]
+    return [" ".join(item.split()) for item in re.split(r"^- ", section, flags=re.M)[1:]]
+
+
+def results_log(models: list[dict]) -> list[dict]:
+    """Which configurations were first run on which day, newest day first."""
+    days: dict[str, list[str]] = {}
+    for model in models:
+        if model["track"] == "baseline":
+            continue
+        stamps = [run["id"][:8] for run in model["runs"] if re.match(r"\d{8}-", run["id"])]
+        if not stamps:
+            continue  # a run saved under a custom name has no date to show
+        day = min(stamps)
+        name = f"{model['name']} ({model['effort']})" if model["effort"] else model["name"]
+        days.setdefault(f"{day[:4]}-{day[4:6]}-{day[6:]}", []).append(name)
+    return [{"date": day, "added": sorted(names)} for day, names in sorted(days.items(), reverse=True)]
+
+
+def _changelog_html(models: list[dict]) -> tuple[str, str]:
+    def inline(text: str) -> str:
+        return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text))
+
+    spec = "\n".join(f"<li>{inline(item)}</li>"
+                     for item in reversed(spec_changelog((ROOT / "SPEC.md").read_text())))
+    results = "\n".join(f'<li><time datetime="{day["date"]}">{day["date"]}</time> '
+                        f'{html.escape(", ".join(day["added"]))}</li>' for day in results_log(models))
+    return spec, results
+
+
+def write_mp3(wav: Path, mp3: Path) -> None:
+    """Compress a WAV (about 1.5 MB) to an MP3 (about 0.1 MB)."""
+    samples, rate = sf.read(wav)
+    sf.write(mp3, samples, rate, format="MP3", subtype="MPEG_LAYER_III",
+             compression_level=0.7, bitrate_mode="VARIABLE")
+
+
+def _json(data) -> str:
+    return json.dumps(data, separators=(",", ":"), ensure_ascii=False)
+
+
+def build(out: Path, audio: bool = True) -> None:
+    """Write the whole site into `out`, replacing what a previous build left there."""
+    if out.exists():
+        if not (out / MARKER).is_file():
+            raise SystemExit(f"{out} exists and is not an earlier build of the site; choose another --out")
+        shutil.rmtree(out)
+    for folder in ("answers", "audio", "fonts"):
+        (out / folder).mkdir(parents=True)
+    (out / MARKER).touch()
+
+    entries = json.loads((DATASET_DIR / "manifest.json").read_text())["passages"]
+    groups = complete_runs(collect(RESULTS_DIR),
+                           [f"{entry['passage_id']}__{condition}" for entry in entries for condition in CONDITIONS])
+    models = build_models(groups)
+    passages = []
+    for number, entry in enumerate(entries, 1):
+        answers = build_answers(entry, groups)
+        (out / "answers" / f"{number}.json").write_text(_json(answers), encoding="utf-8")
+        gt = json.loads((DATASET_DIR / "passages" / entry["passage_id"] / "gt.json").read_text())
+        passages.append({"n": number, "difficulty": gt["difficulty"], "duration": gt["duration_s"]})
+        if audio:
+            for condition in CONDITIONS:
+                write_mp3(DATASET_DIR / entry["conditions"][condition]["wav"], out / "audio" / f"{number}-{condition}.mp3")
+
+    for name in STATIC_FILES:
+        shutil.copy(SITE_DIR / name, out / name)
+    for font in (SITE_DIR / "fonts").iterdir():
+        shutil.copy(font, out / "fonts" / font.name)
+
+    # The ?v= suffix changes whenever the site does, so browsers never mix old and new files.
+    version = hashlib.sha256()
+    for path in sorted(path for path in out.rglob("*") if path.is_file()):
+        version.update(path.read_bytes())
+    spec_log, results = _changelog_html(models)
+    page = (SITE_DIR / "index.html").read_text(encoding="utf-8")
+    for placeholder, value in {
+        "{{DATA}}": _json({"models": models, "passages": passages}).replace("<", "\\u003c"),
+        "{{SPEC_CHANGELOG}}": spec_log, "{{RESULTS_LOG}}": results, "{{URL}}": SITE_URL,
+        "{{GRADER}}": GRADER_VERSION.rsplit("grader.", 1)[-1], "{{V}}": version.hexdigest()[:10],
+    }.items():
+        page = page.replace(placeholder, value)
+    (out / "index.html").write_text(page, encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build the results website.")
+    parser.add_argument("--out", type=Path, default=ROOT / "_site", help="output folder (replaced on every build)")
+    args = parser.parse_args()
+    build(args.out)
+    size = sum(path.stat().st_size for path in args.out.rglob("*") if path.is_file())
+    print(f"wrote {args.out} ({size / 1e6:.1f} MB; index.html {(args.out / 'index.html').stat().st_size / 1e3:.0f} kB)")
+
+
+if __name__ == "__main__":  # true only when this file is run directly
+    main()

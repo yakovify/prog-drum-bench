@@ -13,6 +13,7 @@ dataset/        manifest.json + passages/<id>/{gt.json, *.mid, *.wav}
 results/        one folder per recorded run
 schema/         JSON Schemas for the model output and the ground truth
 viewer/         builds the single-file HTML viewer
+site/           builds the results website
 tests/          pytest suite
 docs/           results, usage guide, code tour, harness protocol, charts
 ```

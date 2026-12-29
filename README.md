@@ -5,6 +5,8 @@ meter changes) are generated from MIDI, so the correct answer is known exactly. 
 conditions (drums only, full mix), a model listens and answers in JSON, and deterministic graders score tempo,
 meter, meter changes, grouping and drum-hit transcription.
 
+**[Explore the results and listen to the clips](https://yakovify.github.io/prog-drum-bench/)**
+
 ![ProgDrumBench v0 score vs average cost per full run](docs/charts/score_vs_cost.svg)
 
 - **One-shot track** (one WAV, one prompt, no tools): no AI model yet beats `onset`, a simple signal-processing
@@ -23,16 +25,12 @@ Needs Python 3.12+. The audio is committed, so nothing else has to be installed 
 ```bash
 git clone https://github.com/yakovify/prog-drum-bench && cd prog-drum-bench
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest                              # 52 tests, about 5 s
+.venv/bin/python -m pytest                              # 60 tests, about 10 s
 .venv/bin/python -m benchmark.cli run --model onset     # signal baseline -> results/<timestamp>_onset/
 ```
 
 To run a real model (OpenRouter, OpenAI or a local one), score answers you already have, or see every other
 command, read the [usage guide](docs/USAGE.md).
-
-You can also explore the results without installing anything: download
-[viewer/progdrumbench_viewer.html](viewer/progdrumbench_viewer.html) and open it in a browser. It plays each
-passage and compares the truth with each model's answer.
 
 ## How it is measured
 
@@ -76,7 +74,7 @@ More in [SPEC.md §10](SPEC.md).
 | read this | for |
 |---|---|
 | [docs/RESULTS.md](docs/RESULTS.md) | full results, why the benchmark matters, agent-harness track, run settings |
-| [docs/USAGE.md](docs/USAGE.md) | running models, scoring your own, viewer, benchmark versions, re-rendering the audio |
+| [docs/USAGE.md](docs/USAGE.md) | running models, scoring your own, viewer and website, benchmark versions, re-rendering the audio |
 | [docs/CODE_TOUR.md](docs/CODE_TOUR.md) | repository layout, reading order, vocabulary |
 | [SPEC.md](SPEC.md) | the full definition: tasks, schemas, scoring rules |
 | [dataset/README.md](dataset/README.md) | dataset card |
