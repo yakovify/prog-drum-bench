@@ -10,19 +10,21 @@ protocol: [docs/HARNESS_PROTOCOL.md](docs/HARNESS_PROTOCOL.md) · for coding age
 
 ## Why this benchmark matters
 
-- **Native perceptual hearing, not test-time reasoning or DSP coding:** Each model gets one WAV and one
-  prompt — no shell, no Python, no `librosa` or beat-tracking tools. The question is strictly whether the
-  model's *audio encoder and weights* can actually hear rhythm, tempo (±2%), odd meters (5/8–15/16), bar
-  groupings (`3+2+2` vs `2+2+3`), meter changes, and ±50 ms drum hits.
+- **Native perceptual hearing, not test-time reasoning or DSP coding:** In the main one-shot track, each
+  model gets one WAV and one prompt — no shell, no Python, no `librosa` or beat-tracking tools. The question
+  is strictly whether the model's *audio encoder and weights* can actually hear rhythm, tempo (±2%), odd meters
+  (5/8–15/16), bar groupings (`3+2+2` vs `2+2+3`), meter changes, and ±50 ms drum hits. Coding agents that
+  can use those tools are scored in a separate
+  [agent-harness track](#agent-harness-track-isolated-dsp--tool-assisted).
 - **Exposes a perceptual ceiling that thinking tokens do not fix:** Unlike coding and math benchmarks where
   ramping reasoning effort lifts scores sharply, sweeping `gemini-helium` from `minimal` → `low` → `medium`
   → `high` did not improve accuracy (`.22 → .16 → .17 → .16`), and `gemini-4-carbon` scored highest at
   `minimal` (`.30`). Extra chain-of-thought cannot recover temporal detail dropped by coarse audio
   tokenization.
-- **Unsaturated and deterministic:** No frontier AI model yet beats a simple classical `onset` detector
-  (`.39`), and most sit at or below the audio-blind `constant` floor (`.19`). Exact MIDI ground truth and
-  deterministic graders leave wide headroom (`.30` → `1.00`) to register real advances in audio-native
-  architectures.
+- **Unsaturated and deterministic:** In the one-shot track, no frontier AI model yet beats a simple
+  classical `onset` detector (`.39`), and most sit at or below the audio-blind `constant` floor (`.19`).
+  Exact MIDI ground truth and deterministic graders leave wide headroom (`.30` → `1.00`) to register real
+  advances in audio-native architectures.
 
 ## Results (grader v0.3, full mix)
 
