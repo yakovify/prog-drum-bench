@@ -28,7 +28,7 @@ const fullName = m => m.effort ? `${m.name} (${m.effort})` : m.name;
 // ---------- state and URL ----------
 // `condition` is the audio the scores are for; `clip` is the audio played and compared under "Listen and guess".
 const isCondition = v => v === 'full_mix' || v === 'isolated_drums';
-const DEFAULTS = {condition: 'full_mix', clip: 'isolated_drums', axis: 'cost', sort: '-score', maker: '', baselines: '1', q: '', model: '', passage: '1', run: '1'};
+const DEFAULTS = {condition: 'isolated_drums', clip: 'isolated_drums', axis: 'cost', sort: '-score', maker: '', baselines: '1', q: '', model: '', passage: '1', run: '1'};
 const VALID = {
   condition: isCondition, clip: isCondition, axis: v => Object.hasOwn(AXES, v), baselines: v => v === '0' || v === '1',
   maker: v => v === '' || makers.includes(v), model: v => v === '' || DATA.models.some(m => m.label === v),
@@ -331,6 +331,7 @@ function follow() { movePlayhead(); if (!audio.paused) requestAnimationFrame(fol
 // ---------- wiring ----------
 function draw() {
   document.querySelectorAll('[data-control] button').forEach(b => b.setAttribute('aria-pressed', String(state[b.parentNode.dataset.control] === b.dataset.value)));
+  document.querySelectorAll('.scored').forEach(p => { p.textContent = state.condition === 'full_mix' ? 'Scores on the full mix: drums with the other instruments.' : 'Scores on the drums-only clips.'; });
   drawFinding(); drawChart(); drawBoard(); drawAgents(); drawPassage();
 }
 document.querySelectorAll('[data-control]').forEach(g => g.addEventListener('click', e => {

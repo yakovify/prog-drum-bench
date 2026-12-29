@@ -39,6 +39,7 @@ section{padding-block:36px;scroll-margin-top:8px}
 .lede,.prose{max-width:68ch}
 .lede{margin:0 0 18px}
 .note{color:var(--muted);font-size:.875rem;max-width:80ch;margin:10px 0 0}
+.note.scored { margin: 0 0 10px; }
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
 .controls{min-width:0;max-width:100%;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 
