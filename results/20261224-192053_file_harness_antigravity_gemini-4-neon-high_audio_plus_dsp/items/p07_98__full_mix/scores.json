@@ -1,0 +1,18 @@
+{
+ "grader_version": "progdrumbench.grader.v0.3",
+ "parse_ok": false,
+ "headline": {
+  "tempo_acc1": 0.0,
+  "tempo_acc2": 0.0,
+  "meter_time_acc": 0.0,
+  "meter_seq_exact": 0.0,
+  "meter_change_f1": null,
+  "meter_false_change": 0.0,
+  "downbeat_f1": 0.0,
+  "grouping_exact": 0.0,
+  "hits_macro_f1": 0.0,
+  "hits_micro_f1": 0.0,
+  "hits_strict4_micro_f1": 0.0,
+  "v0_score": 0.0
+ }
+}

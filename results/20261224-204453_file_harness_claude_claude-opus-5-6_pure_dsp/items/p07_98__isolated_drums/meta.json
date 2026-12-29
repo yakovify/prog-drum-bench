@@ -1,0 +1,18 @@
+{
+ "model_id": "harness_claude_claude-opus-5-6_pure_dsp",
+ "model_version": "file.v1",
+ "request": {
+  "source_file": "/tmp/pdb_pred_claude_opus56_pure_dsp/p07_98__isolated_drums.json",
+  "exists": true
+ },
+ "response_meta": {},
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2026-12-24T18:44:53.553125+00:00",
+ "error": null
+}

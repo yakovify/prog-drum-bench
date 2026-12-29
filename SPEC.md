@@ -161,7 +161,7 @@ Same `tempo_bpm`/`bars`/`events` shape (every bar listed; events carry `gm_note`
 
 ### 6.3 Drum hits
 - Classes (primary): **kick**, **snare**, **cymbal** where *cymbal = hi-hat ∪ crash ∪ ride ∪ china ∪ splash*
-  (the issue's "cymbal/hi-hat" class; MIREX-style coarse mapping). `tom` is accepted but ignored on both sides
+  (one combined "cymbal/hi-hat" class; MIREX-style coarse mapping). `tom` is accepted but ignored on both sides
   (neither TP nor FP). Diagnostic `strict_4class` scores hi-hat and cymbal separately.
 - Within a class, events closer than 30 ms are merged into the earliest (both sides) — e.g. crash + hi-hat at
   the same instant is one cymbal-class onset; flams/duplicates are not double-counted.
@@ -220,6 +220,12 @@ run ≥ 3 repeats and report mean ± std (`python -m benchmark.repeats` -> `resu
    first-downbeat time, then saved as `<passage>__<condition>.json` in the model-output schema.
 5. Time cap 10 min per clip; record time spent. Scored with `run --model file --pred-dir human/<name>`, exactly
    like a model. Report per person and the median person.
+
+### 9.1 Isolated agent-harness track (Track 2)
+Coding agents (Codex, Antigravity, Claude Code) may be evaluated as a separate MIR/DSP engineering track in
+strict blind isolation (shuffled neutral WAV filenames, scrubbed schema, no repo/network access), scored with
+`--model file` and reported separately from one-shot native audio models. See
+[docs/HARNESS_PROTOCOL.md](docs/HARNESS_PROTOCOL.md) and `scripts/export_harness_bundle.py`.
 
 ## 10. Known limitations / deferred
 Single synthetic GM kit (timbre is easy and clean vs. real recordings); no tempo changes, swing, ghost notes or

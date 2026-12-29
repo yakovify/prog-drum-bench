@@ -34,7 +34,7 @@ def make_adapter(name: str, **options) -> Adapter:
         from .baselines import FileAdapter
         if not options.get("pred_dir"):
             raise ValueError("--pred-dir is required for the file adapter")
-        return FileAdapter(options["pred_dir"], options.get("label"))
+        return FileAdapter(options["pred_dir"], options.get("label"), options.get("meta"))
     if name == "openai":
         from .openai_audio import OpenAIAudioAdapter
         return OpenAIAudioAdapter(model=options.get("model_id"), temperature=options.get("temperature", 0.0))

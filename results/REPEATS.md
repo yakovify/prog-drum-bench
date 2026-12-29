@@ -42,3 +42,18 @@ meter_change_f1 = change passages only (p06, p10); meter_false_change = steady p
 | google/gemini-3.8-flash [effort=low] | 3 | full | 1.00 ± 0.00 | 0.00 ± 0.00 | 0.17 ± 0.06 | 0.18 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.19 ± 0.02 | 0.21 ± 0.02 | 0.10 ± 0.00 |
 | gemma4:e4b | 1 | iso | 1.00 | 0.00 | 0.00 | 0.28 | 0.00 | 0.00 | 0.11 | 0.14 | 0.12 | 0.13 |
 | gemma4:e4b | 1 | full | 1.00 | 0.00 | 0.00 | 0.18 | 0.00 | 0.00 | 0.14 | 0.17 | 0.10 | 0.09 |
+
+## Agent-harness track (isolated DSP / tool-assisted)
+
+Isolated coding-agent runs scored via `--model file` (separate track from one-shot native audio perception).
+
+| config | runs | condition | parse_ok_rate | tempo_acc1 | tempo_acc2 | meter_time_acc | meter_change_f1 | meter_false_change | grouping_exact | downbeat_f1 | hits_macro_f1 | v0_score |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| harness_claude_claude-opus-5-6_pure_dsp | 2 | iso | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 0.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 |
+| harness_claude_claude-opus-5-6_pure_dsp | 2 | full | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 0.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 ± 0.00 |
+| harness_antigravity_gemini-4-neon-medium_pure_dsp | 1 | iso | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| harness_antigravity_gemini-4-neon-medium_pure_dsp | 1 | full | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| harness_codex_gpt-6-astra_pure_dsp | 1 | iso | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 0.99 | 1.00 |
+| harness_codex_gpt-6-astra_pure_dsp | 1 | full | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 0.99 | 1.00 |
+| harness_antigravity_gemini-4-neon-high_audio_plus_dsp | 1 | iso | 0.60 | 0.60 | 0.60 | 0.50 | 1.00 | 0.00 | 0.56 | 0.57 | 0.60 | 0.55 |
+| harness_antigravity_gemini-4-neon-high_audio_plus_dsp | 1 | full | 0.30 | 0.30 | 0.30 | 0.30 | 0.00 | 0.00 | 0.33 | 0.30 | 0.30 | 0.30 |
