@@ -1,0 +1,59 @@
+{
+ "run_id": "20261228-093612_file_harness_claude_claude-opus-5-6_pure_dsp",
+ "started_utc": "2026-12-28T07:36:12.724288+00:00",
+ "adapter": {
+  "adapter": "file",
+  "pred_dir": "/tmp/pdb_pred_claude_opus56_pure_dsp",
+  "label": "harness_claude_claude-opus-5-6_pure_dsp",
+  "track": "agent_harness",
+  "harness": {
+   "track": "agent_harness",
+   "agent": "claude",
+   "agent_version": "2.1.358 (Claude Code)",
+   "model": "claude-opus-5-6",
+   "modality": "pure_dsp",
+   "isolation": {
+    "network_disabled": true,
+    "sandbox_mode": "claude_seatbelt_sandbox",
+    "transcript_audited": true,
+    "blind_filenames": true
+   },
+   "packages": [
+    "numpy",
+    "scipy",
+    "librosa",
+    "soundfile",
+    "jsonschema"
+   ],
+   "wall_clock_s": 341.1,
+   "total_tokens": 2402127,
+   "cost_usd": 2.1095,
+   "notes": "20/20 cold-start blind pure-DSP; sandboxed Claude Code 2.1.358 (STFT bands + per-clip onset/accent inspection + closed-hat vs ride spectral decay)",
+   "bundle_sha256": "593ef50ee70991b082813be873d188014fbeca1be27658d8d03777c00ad6cec4",
+   "bench_version": "v0",
+   "prompt_id": "progdrumbench.prompt.v0.1",
+   "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+   "coverage": {
+    "present": 20,
+    "expected": 20,
+    "missing": []
+   }
+  }
+ },
+ "is_model": true,
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "grader_version": "progdrumbench.grader.v0.3",
+ "git_commit": null,
+ "manifest_sha256": "11dcca99b2af2e711877bc09021aa0a5a5214f942bb01f9c1fcdd03bf59abbe9",
+ "python": "3.14.5",
+ "n_items": 20,
+ "finished_utc": "2026-12-28T07:36:12.857494+00:00",
+ "total_cost_usd": 0.0,
+ "n_items_completed": 20,
+ "stopped": null,
+ "model_versions": [
+  "file.v1"
+ ]
+}

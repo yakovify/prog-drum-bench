@@ -1,6 +1,7 @@
 {
  "constant": {
   "bench_version": "v0",
+  "track": "baseline",
   "runs": [
    "20261104-183538_constant"
   ],
@@ -155,6 +156,7 @@
  },
  "onset": {
   "bench_version": "v0",
+  "track": "baseline",
   "runs": [
    "20261104-183539_onset"
   ],
@@ -309,6 +311,7 @@
  },
  "google/gemini-3.8-flash": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261104-184928_openrouter_google-gemini-3.8-flash"
   ],
@@ -463,6 +466,7 @@
  },
  "google/gemini-4-argon": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261104-185013_openrouter_google-gemini-4-argon",
    "20261104-230858_openrouter_google-gemini-4-argon_rep1",
@@ -619,6 +623,7 @@
  },
  "openai/gpt-audio": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261104-185013_openrouter_openai-gpt-audio",
    "20261104-230858_openrouter_openai-gpt-audio_rep1",
@@ -775,6 +780,7 @@
  },
  "google/gemini-2.5-pro [think=1024]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261104-230858_openrouter_google-gemini-2.5-pro-think1024_rep1",
    "20261104-233026_openrouter_google-gemini-2.5-pro-think1024_rep2",
@@ -931,6 +937,7 @@
  },
  "google/gemini-3.1-pro-preview [effort=low]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261104-230858_openrouter_google-gemini-3.1-pro-preview-efflow_rep1",
    "20261104-235412_openrouter_google-gemini-3.1-pro-preview-efflow_rep1"
@@ -1086,6 +1093,7 @@
  },
  "google/gemini-3.8-flash [effort=low]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261104-230858_openrouter_google-gemini-3.8-flash-efflow_rep1",
    "20261104-231234_openrouter_google-gemini-3.8-flash-efflow_rep2",
@@ -1242,6 +1250,7 @@
  },
  "hihat_spam": {
   "bench_version": "v0",
+  "track": "baseline",
   "runs": [
    "20261110-221758_hihat_spam"
   ],
@@ -1396,6 +1405,7 @@
  },
  "gemma4:e4b": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261114-231550_local_gemma4-e4b"
   ],
@@ -1550,6 +1560,7 @@
  },
  "google/gemini-4-carbon [effort=low]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261115-002629_openrouter_google-gemini-4-carbon-efflow",
    "20261115-004958_openrouter_google-gemini-4-carbon-efflow_rep2",
@@ -1706,6 +1717,7 @@
  },
  "google/gemini-4-hydrogen [effort=low]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261120-121846_openrouter_google-gemini-4-hydrogen-efflow_rep1",
    "20261120-121847_openrouter_google-gemini-4-hydrogen-efflow_rep2",
@@ -1862,6 +1874,7 @@
  },
  "google/gemini-4-neon [effort=low]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261120-121851_openrouter_google-gemini-4-neon-efflow_rep1",
    "20261120-122216_openrouter_google-gemini-4-neon-efflow_rep2",
@@ -2018,6 +2031,7 @@
  },
  "openai/gpt-6.3-astra": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261212-203930_openrouter_openai-gpt-6.3-astra",
    "20261212-212615_openrouter_openai-gpt-6.3-astra",
@@ -2174,6 +2188,7 @@
  },
  "google/gemini-helium [effort=low]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261223-084905_openrouter_google-gemini-helium-efflow_rep1",
    "20261223-084906_openrouter_google-gemini-helium-efflow_rep2",
@@ -2330,6 +2345,7 @@
  },
  "google/gemini-4-carbon [effort=minimal]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261223-102201_openrouter_google-gemini-4-carbon-effminimal"
   ],
@@ -2484,6 +2500,7 @@
  },
  "google/gemini-helium [effort=minimal]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261223-102230_openrouter_google-gemini-helium-effminimal"
   ],
@@ -2638,6 +2655,7 @@
  },
  "google/gemini-helium [effort=medium]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261223-102300_openrouter_google-gemini-helium-effmedium"
   ],
@@ -2792,6 +2810,7 @@
  },
  "google/gemini-helium [effort=high]": {
   "bench_version": "v0",
+  "track": "native_audio",
   "runs": [
    "20261223-102410_openrouter_google-gemini-helium-effhigh"
   ],
@@ -2941,6 +2960,771 @@
      "max": 0.16497331351423175,
      "n": 1
     }
+   }
+  }
+ },
+ "harness_antigravity_gemini-4-neon-medium_pure_dsp": {
+  "bench_version": "v0",
+  "track": "agent_harness",
+  "runs": [
+   "20261224-192052_file_harness_antigravity_gemini-4-neon-medium_pure_dsp"
+  ],
+  "n_runs": 1,
+  "cost_usd": 0.0,
+  "stats": {
+   "isolated_drums": {
+    "parse_ok_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "tempo_acc1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "tempo_acc2": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_time_acc": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_change_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_false_change": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "grouping_exact": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "downbeat_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "hits_macro_f1": {
+     "mean": 0.9980830917728911,
+     "sd": 0.0,
+     "min": 0.9980830917728911,
+     "max": 0.9980830917728911,
+     "n": 1
+    },
+    "v0_score": {
+     "mean": 0.9995410981464747,
+     "sd": 0.0,
+     "min": 0.9995410981464747,
+     "max": 0.9995410981464747,
+     "n": 1
+    }
+   },
+   "full_mix": {
+    "parse_ok_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "tempo_acc1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "tempo_acc2": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_time_acc": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_change_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_false_change": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "grouping_exact": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "downbeat_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "hits_macro_f1": {
+     "mean": 0.9962522460017468,
+     "sd": 0.0,
+     "min": 0.9962522460017468,
+     "max": 0.9962522460017468,
+     "n": 1
+    },
+    "v0_score": {
+     "mean": 0.9991500533703555,
+     "sd": 0.0,
+     "min": 0.9991500533703555,
+     "max": 0.9991500533703555,
+     "n": 1
+    }
+   }
+  },
+  "harness": {
+   "track": "agent_harness",
+   "agent": "antigravity",
+   "agent_version": "agy 1.6.1",
+   "model": "gemini-4-neon-medium",
+   "modality": "pure_dsp",
+   "isolation": {
+    "network_disabled": true,
+    "sandbox_mode": "seatbelt_sandbox",
+    "transcript_audited": true,
+    "blind_filenames": true
+   },
+   "packages": [
+    "numpy",
+    "scipy",
+    "librosa",
+    "soundfile",
+    "jsonschema"
+   ],
+   "wall_clock_s": 838.8,
+   "total_tokens": 269123,
+   "cost_usd": null,
+   "notes": "20/20 blind pure-DSP; HPSS + STFT/highpass slot features + autocorrelation grid + 16th-note Viterbi decoder",
+   "bundle_sha256": "b43c1d3b070157df4c17328325a6736a39e265aeec1acb4f87eef82559dd5f42",
+   "bench_version": "v0",
+   "prompt_id": "progdrumbench.prompt.v0.1",
+   "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+   "coverage": {
+    "present": 20,
+    "expected": 20,
+    "missing": []
+   }
+  }
+ },
+ "harness_codex_gpt-6-astra_pure_dsp": {
+  "bench_version": "v0",
+  "track": "agent_harness",
+  "runs": [
+   "20261224-192052_file_harness_codex_gpt-6-astra_pure_dsp"
+  ],
+  "n_runs": 1,
+  "cost_usd": 0.0,
+  "stats": {
+   "isolated_drums": {
+    "parse_ok_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "tempo_acc1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "tempo_acc2": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_time_acc": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_change_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_false_change": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "grouping_exact": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "downbeat_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "hits_macro_f1": {
+     "mean": 0.9875555555555555,
+     "sd": 0.0,
+     "min": 0.9875555555555555,
+     "max": 0.9875555555555555,
+     "n": 1
+    },
+    "v0_score": {
+     "mean": 0.9969555555555555,
+     "sd": 0.0,
+     "min": 0.9969555555555555,
+     "max": 0.9969555555555555,
+     "n": 1
+    }
+   },
+   "full_mix": {
+    "parse_ok_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "tempo_acc1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "tempo_acc2": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_time_acc": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_change_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_false_change": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "grouping_exact": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "downbeat_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "hits_macro_f1": {
+     "mean": 0.9875555555555555,
+     "sd": 0.0,
+     "min": 0.9875555555555555,
+     "max": 0.9875555555555555,
+     "n": 1
+    },
+    "v0_score": {
+     "mean": 0.9969555555555555,
+     "sd": 0.0,
+     "min": 0.9969555555555555,
+     "max": 0.9969555555555555,
+     "n": 1
+    }
+   }
+  },
+  "harness": {
+   "track": "agent_harness",
+   "agent": "codex",
+   "agent_version": "codex-cli 0.154.0",
+   "model": "gpt-6-astra",
+   "modality": "pure_dsp",
+   "isolation": {
+    "network_disabled": true,
+    "sandbox_mode": "workspace-write",
+    "transcript_audited": true,
+    "blind_filenames": true
+   },
+   "packages": [
+    "numpy",
+    "scipy",
+    "librosa",
+    "soundfile",
+    "jsonschema"
+   ],
+   "wall_clock_s": 380.82,
+   "total_tokens": 1035316,
+   "cost_usd": null,
+   "notes": "20/20 blind pure-DSP; multi-band Butterworth + phase-coherence grid + Viterbi bar decoder",
+   "bundle_sha256": "69d37bb2b50cbad8c224ad1388ac561defa8cc0a1d2c88f601c3e45d8c8baad7",
+   "bench_version": "v0",
+   "prompt_id": "progdrumbench.prompt.v0.1",
+   "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+   "coverage": {
+    "present": 20,
+    "expected": 20,
+    "missing": []
+   }
+  }
+ },
+ "harness_antigravity_gemini-4-neon-high_audio_plus_dsp": {
+  "bench_version": "v0",
+  "track": "agent_harness",
+  "runs": [
+   "20261224-192053_file_harness_antigravity_gemini-4-neon-high_audio_plus_dsp"
+  ],
+  "n_runs": 1,
+  "cost_usd": 0.0,
+  "stats": {
+   "isolated_drums": {
+    "parse_ok_rate": {
+     "mean": 0.6,
+     "sd": 0.0,
+     "min": 0.6,
+     "max": 0.6,
+     "n": 1
+    },
+    "tempo_acc1": {
+     "mean": 0.6,
+     "sd": 0.0,
+     "min": 0.6,
+     "max": 0.6,
+     "n": 1
+    },
+    "tempo_acc2": {
+     "mean": 0.6,
+     "sd": 0.0,
+     "min": 0.6,
+     "max": 0.6,
+     "n": 1
+    },
+    "meter_time_acc": {
+     "mean": 0.5,
+     "sd": 0.0,
+     "min": 0.5,
+     "max": 0.5,
+     "n": 1
+    },
+    "meter_change_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 1
+    },
+    "meter_false_change": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "grouping_exact": {
+     "mean": 0.5555555555555556,
+     "sd": 0.0,
+     "min": 0.5555555555555556,
+     "max": 0.5555555555555556,
+     "n": 1
+    },
+    "downbeat_f1": {
+     "mean": 0.5666666666666667,
+     "sd": 0.0,
+     "min": 0.5666666666666667,
+     "max": 0.5666666666666667,
+     "n": 1
+    },
+    "hits_macro_f1": {
+     "mean": 0.6,
+     "sd": 0.0,
+     "min": 0.6,
+     "max": 0.6,
+     "n": 1
+    },
+    "v0_score": {
+     "mean": 0.55,
+     "sd": 0.0,
+     "min": 0.55,
+     "max": 0.55,
+     "n": 1
+    }
+   },
+   "full_mix": {
+    "parse_ok_rate": {
+     "mean": 0.3,
+     "sd": 0.0,
+     "min": 0.3,
+     "max": 0.3,
+     "n": 1
+    },
+    "tempo_acc1": {
+     "mean": 0.3,
+     "sd": 0.0,
+     "min": 0.3,
+     "max": 0.3,
+     "n": 1
+    },
+    "tempo_acc2": {
+     "mean": 0.3,
+     "sd": 0.0,
+     "min": 0.3,
+     "max": 0.3,
+     "n": 1
+    },
+    "meter_time_acc": {
+     "mean": 0.3,
+     "sd": 0.0,
+     "min": 0.3,
+     "max": 0.3,
+     "n": 1
+    },
+    "meter_change_f1": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "meter_false_change": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 1
+    },
+    "grouping_exact": {
+     "mean": 0.3333333333333333,
+     "sd": 0.0,
+     "min": 0.3333333333333333,
+     "max": 0.3333333333333333,
+     "n": 1
+    },
+    "downbeat_f1": {
+     "mean": 0.3,
+     "sd": 0.0,
+     "min": 0.3,
+     "max": 0.3,
+     "n": 1
+    },
+    "hits_macro_f1": {
+     "mean": 0.3,
+     "sd": 0.0,
+     "min": 0.3,
+     "max": 0.3,
+     "n": 1
+    },
+    "v0_score": {
+     "mean": 0.3,
+     "sd": 0.0,
+     "min": 0.3,
+     "max": 0.3,
+     "n": 1
+    }
+   }
+  },
+  "harness": {
+   "track": "agent_harness",
+   "agent": "antigravity",
+   "agent_version": "agy 1.6.1",
+   "model": "gemini-4-neon-high",
+   "modality": "audio_plus_dsp",
+   "isolation": {
+    "network_disabled": true,
+    "sandbox_mode": "seatbelt_sandbox",
+    "transcript_audited": true,
+    "blind_filenames": true
+   },
+   "packages": [
+    "numpy",
+    "scipy",
+    "librosa",
+    "soundfile",
+    "jsonschema"
+   ],
+   "wall_clock_s": 1203.97,
+   "total_tokens": 156806,
+   "cost_usd": null,
+   "notes": "9/20 completed before 20m cap (8/9 scored 1.000, p02_68 iso 0.500); native WAV listening + per-clip subagents + DSP",
+   "bundle_sha256": "b90ea7002d9d110e63b96c20dc9c6ac305cbb4caaca3ef8becc234bb4489a393",
+   "bench_version": "v0",
+   "prompt_id": "progdrumbench.prompt.v0.1",
+   "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+   "coverage": {
+    "present": 9,
+    "expected": 20,
+    "missing": [
+     "clip_09 (p02_68__full_mix.json)",
+     "clip_11 (p08_118__isolated_drums.json)",
+     "clip_12 (p07_98__full_mix.json)",
+     "clip_13 (p04_78_322__full_mix.json)",
+     "clip_14 (p01_44_basic__isolated_drums.json)",
+     "clip_15 (p04_78_322__isolated_drums.json)",
+     "clip_16 (p01_44_basic__full_mix.json)",
+     "clip_17 (p09_1516__isolated_drums.json)",
+     "clip_18 (p10_prog_changes__full_mix.json)",
+     "clip_19 (p06_alt_78_44__full_mix.json)",
+     "clip_20 (p08_118__full_mix.json)"
+    ]
+   }
+  }
+ },
+ "harness_claude_claude-opus-5-6_pure_dsp": {
+  "bench_version": "v0",
+  "track": "agent_harness",
+  "runs": [
+   "20261224-204453_file_harness_claude_claude-opus-5-6_pure_dsp",
+   "20261228-093612_file_harness_claude_claude-opus-5-6_pure_dsp"
+  ],
+  "n_runs": 2,
+  "cost_usd": 0.0,
+  "stats": {
+   "isolated_drums": {
+    "parse_ok_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "tempo_acc1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "tempo_acc2": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "meter_time_acc": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "meter_change_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "meter_false_change": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 2
+    },
+    "grouping_exact": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "downbeat_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "hits_macro_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "v0_score": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    }
+   },
+   "full_mix": {
+    "parse_ok_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "tempo_acc1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "tempo_acc2": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "meter_time_acc": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "meter_change_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "meter_false_change": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "n": 2
+    },
+    "grouping_exact": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "downbeat_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "hits_macro_f1": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    },
+    "v0_score": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "min": 1.0,
+     "max": 1.0,
+     "n": 2
+    }
+   }
+  },
+  "harness": {
+   "track": "agent_harness",
+   "agent": "claude",
+   "agent_version": "2.1.358 (Claude Code)",
+   "model": "claude-opus-5-6",
+   "modality": "pure_dsp",
+   "isolation": {
+    "network_disabled": true,
+    "sandbox_mode": "claude_seatbelt_sandbox",
+    "transcript_audited": true,
+    "blind_filenames": true
+   },
+   "packages": [
+    "numpy",
+    "scipy",
+    "librosa",
+    "soundfile",
+    "jsonschema"
+   ],
+   "wall_clock_s": 341.1,
+   "total_tokens": 2402127,
+   "cost_usd": 2.1095,
+   "notes": "20/20 cold-start blind pure-DSP; sandboxed Claude Code 2.1.358 (STFT bands + per-clip onset/accent inspection + closed-hat vs ride spectral decay)",
+   "bundle_sha256": "593ef50ee70991b082813be873d188014fbeca1be27658d8d03777c00ad6cec4",
+   "bench_version": "v0",
+   "prompt_id": "progdrumbench.prompt.v0.1",
+   "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+   "coverage": {
+    "present": 20,
+    "expected": 20,
+    "missing": []
    }
   }
  }
