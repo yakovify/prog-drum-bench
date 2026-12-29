@@ -8,7 +8,7 @@ passages, rendered to WAV in two conditions (20 items), scored by deterministic 
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.12+
-.venv/bin/python -m pytest                                # 44 tests, about 5 s, no network, no API keys
+.venv/bin/python -m pytest                                # 52 tests, about 5 s, no network, no API keys
 .venv/bin/python -m benchmark.cli doctor                  # what is installed, which keys are set
 .venv/bin/python -m benchmark.cli run --model onset       # run a baseline -> results/<timestamp>_onset/
 .venv/bin/python -m benchmark.cli run --model oracle --out /tmp/oracle   # sanity check: must score 1.0
@@ -37,7 +37,9 @@ The WAVs are committed, so none of this needs FluidSynth. Real models need `OPEN
 3. Test with `run --model <name> --limit 2`.
 
 No code needed if you already have answers: write one `<passage_id>__<condition>.json` per item (format:
-`schema/model_output.schema.json`) and run `run --model file --pred-dir <dir>`.
+`schema/model_output.schema.json`) and run `run --model file --pred-dir <dir>`. For isolated coding-agent
+harness runs (Track 2: blind WAVs + DSP sandbox), see [docs/HARNESS_PROTOCOL.md](docs/HARNESS_PROTOCOL.md)
+and `scripts/export_harness_bundle.py`.
 
 ## Do not break these
 

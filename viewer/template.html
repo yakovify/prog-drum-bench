@@ -142,6 +142,16 @@ button.primary:hover{opacity:.88}
     </div>
   </section>
 
+  <section id="harness-section" aria-labelledby="harness-heading" hidden>
+    <div class="section-head">
+      <h2 id="harness-heading">Agent-harness track <span class="effort-tag">isolated DSP / tool-assisted</span></h2>
+      <span class="small" id="harness-sub">Separate from one-shot native audio perception · blind WAVs + Python/shell sandbox</span>
+    </div>
+    <div class="wrap" tabindex="0" role="region" aria-labelledby="harness-heading">
+      <table id="harness-lb"></table>
+    </div>
+  </section>
+
   <section aria-labelledby="listen-heading">
     <div class="section-head">
       <h2 id="listen-heading">Listen &amp; inspect</h2>
@@ -270,11 +280,14 @@ function niceTicks(actualMax, defaultTicks) {
   return Array.from({length: count + 1}, (_, i) => Math.max(0, Math.round((top - i * step) * 10000) / 10000));
 }
 
+function isNative(m) { return m.track ? m.track === 'native_audio' : !m.baseline; }
+function isHarness(m) { return m.track === 'agent_harness'; }
+
 function renderChart() {
   const c = $('csel').value;
   const ax = AXES[activeAxis];
   const field = ax.field;
-  const valid = DATA.models.filter(m => !m.baseline && m[field] != null && m.lb[c] && m.lb[c].v0_score);
+  const valid = DATA.models.filter(m => isNative(m) && m[field] != null && m.lb[c] && m.lb[c].v0_score);
   let ticksX = [...ax.ticks];
   if (valid.length) ticksX = niceTicks(Math.max(...valid.map(m => m[field])), ticksX);
   const maxX = ticksX[0];
@@ -429,7 +442,7 @@ function buildLeaderboard() {
   ];
   let h = `<thead><tr><th class="num">#</th><th>Model</th><th class="num">Score</th><th class="num">Cost / run</th><th class="num">Tokens</th><th class="num">Latency</th>` +
           cols.slice(1).map(([, n]) => `<th class="num">${n}</th>`).join('') + `<th class="num">Runs</th></tr></thead><tbody>`;
-  const rows = [...DATA.models].sort((a, b) => ((b.lb[c].v0_score || {}).mean || 0) - ((a.lb[c].v0_score || {}).mean || 0));
+  const rows = DATA.models.filter(m => !isHarness(m)).sort((a, b) => ((b.lb[c].v0_score || {}).mean || 0) - ((a.lb[c].v0_score || {}).mean || 0));
   let rank = 0;
   for (const m of rows) {
     const isBase = m.baseline;
@@ -460,6 +473,31 @@ function buildLeaderboard() {
     tr.addEventListener('click', () => { pinnedLabel = pinnedLabel === lbl ? null : lbl; renderChart(); syncRowHighlight(); });
   });
   syncRowHighlight();
+
+  const hRows = DATA.models.filter(isHarness).sort((a, b) => ((b.lb[c].v0_score || {}).mean || 0) - ((a.lb[c].v0_score || {}).mean || 0));
+  const hSec = $('harness-section');
+  hSec.hidden = !hRows.length;
+  if (hRows.length) {
+    let hh = `<thead><tr><th class="num">#</th><th>Harness</th><th>Modality</th><th class="num">Wall clock</th><th class="num">Score</th>` +
+             cols.slice(1).map(([, n]) => `<th class="num">${n}</th>`).join('') + `<th class="num">Runs</th></tr></thead><tbody>`;
+    hRows.forEach((m, idx) => {
+      const hm = m.harness || {};
+      const mod = hm.modality || '—';
+      const wall = hm.wall_clock_s != null ? `${Math.round(hm.wall_clock_s)}s` : '—';
+      const sc = m.lb[c].v0_score;
+      const scStr = !sc ? '—' : (sc.n > 1 ? `<b>${fmtPct(sc.mean)}</b> <span class="small">± ${(sc.sd * 100).toFixed(0)}%</span>` : `<b>${fmtPct(sc.mean)}</b>`);
+      hh += `<tr><td class="rank">${idx + 1}</td>` +
+            `<th scope="row"><span class="m-cell"><span class="dot" style="background:${m.color}"></span><span>${esc(m.display)}</span></span></th>` +
+            `<td><span class="effort-tag" style="margin-left:0">${esc(mod)}</span></td>` +
+            `<td class="num">${esc(wall)}</td>` +
+            `<td class="num">${scStr}</td>` +
+            cols.slice(1).map(([k]) => `<td class="num">${ms(m.lb[c][k])}</td>`).join('') +
+            `<td class="num">${m.n_runs}</td></tr>`;
+    });
+    hh += '</tbody>';
+    $('harness-lb').innerHTML = hh;
+    $('harness-sub').textContent = `${c === 'full_mix' ? 'Full mix' : 'Isolated drums'} · separate track from one-shot native audio perception · blind WAVs + Python/shell sandbox`;
+  }
 }
 
 function wireTablist(container, onSelect) {
@@ -575,7 +613,8 @@ function render() {
     const run = m.runs[Math.min(r, m.runs.length - 1)], it = run && run.items[key];
     if (!it) continue;
     const pr = it.pred, rep = Math.min(r, m.runs.length - 1) + 1;
-    const name = `${esc(m.label)} <span class="small">rep ${rep}</span>`;
+    const tag = isHarness(m) ? ` <span class="effort-tag">harness</span>` : '';
+    const name = `${esc(m.label)}${tag} <span class="small">rep ${rep}</span>`;
     if (!pr) { t += `<tr><th scope="row">${name}</th><td colspan="5" class="bad">parse failure: <span class="small">…${esc((it.raw_head || '').slice(-80))}</span></td></tr>`; continue; }
     t += `<tr><th scope="row">${name}</th><td class="num">${tempoVerdict(pr.tempo_bpm, p.tempo_bpm)}</td><td>${meterVerdict(pr.bars, p.bars)}</td>` +
          `<td class="num">${pr.events.length}</td><td class="num">${fmt(it.hitsF1)}</td><td class="num">${fmt(it.v0)}</td></tr>`;
@@ -603,7 +642,9 @@ function newItem() {
 }
 
 const gv = (DATA.grader_version || 'v0.3').replace(/^progdrumbench\.grader\./, '');
-$('hero-meta').textContent = `Grader ${gv} · ${DATA.models.filter(m => !m.baseline).length} model configs · ${DATA.passages.length} passages`;
+const nNative = DATA.models.filter(isNative).length;
+const nHarnesses = DATA.models.filter(isHarness).length;
+$('hero-meta').textContent = `Grader ${gv} · ${nNative} model configs${nHarnesses ? ` · ${nHarnesses} agent harnesses` : ''} · ${DATA.passages.length} passages`;
 wireTablist($('axis-tabs'), tab => { activeAxis = tab.dataset.axis; hideTip(); renderChart(); });
 wireTablist($('cond-tabs'), tab => { $('csel').value = tab.dataset.cond; newItem(); });
 window.addEventListener('keydown', ev => { if (ev.key === 'Escape') { hoverLabel = null; hideTip(); syncRowHighlight(); } });

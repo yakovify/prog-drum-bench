@@ -5,8 +5,8 @@ meter changes) are generated from MIDI, so the correct answer is known exactly. 
 conditions (drums only, full mix), a model listens and answers in JSON, and deterministic graders score tempo,
 meter, meter changes, grouping and drum-hit transcription.
 
-Full definition: [SPEC.md](SPEC.md) · dataset card: [dataset/README.md](dataset/README.md) · for coding
-agents: [AGENTS.md](AGENTS.md)
+Full definition: [SPEC.md](SPEC.md) · dataset card: [dataset/README.md](dataset/README.md) · agent-harness
+protocol: [docs/HARNESS_PROTOCOL.md](docs/HARNESS_PROTOCOL.md) · for coding agents: [AGENTS.md](AGENTS.md)
 
 ## Results (grader v0.3, full mix)
 
@@ -70,6 +70,55 @@ event lists are mostly evenly spaced grids, not transcriptions.
 Every run is in [results/](results/); mean ± sd across repeats for both conditions is in
 [results/REPEATS.md](results/REPEATS.md). Run settings are listed under [Result details](#result-details).
 
+## Agent-harness track (isolated DSP / tool-assisted)
+
+A separate second track evaluates **coding-agent harnesses** (Codex, Antigravity, Claude Code) on blind
+MIR/DSP engineering rather than one-shot perceptual listening. Each agent receives only an exported,
+zero-leakage bundle outside the repository (`audio/clip_01.wav`–`clip_20.wav` with shuffled neutral filenames,
+the frozen prompt, a scrubbed output JSON schema, an empty `predictions/` folder, and a DSP-only `.venv`)
+inside an OS sandbox with network and web search disabled, capped at 20 minutes wall-clock, then demapped
+and scored via `--model file`. Full protocol and audit script:
+[docs/HARNESS_PROTOCOL.md](docs/HARNESS_PROTOCOL.md) and
+[scripts/export_harness_bundle.py](scripts/export_harness_bundle.py).
+
+| harness (model) | modality | runs | wall clock | completed | full mix `v0_score` | isolated `v0_score` | full `hits_macro_f1` |
+|---|---|---|---|---|---|---|---|
+| Claude Code (`claude-opus-5-6`) | `pure_dsp` | 2 | 5m 41s – 8m 23s | 20/20 | **1.00** (1.000) | **1.00** (1.000) | 1.00 (1.000) |
+| Antigravity (`gemini-4-neon-medium`) | `pure_dsp` | 1 | 14m 0s | 20/20 | **1.00** (.999) | **1.00** (1.000) | 1.00 (.996) |
+| Codex (`gpt-6-astra`) | `pure_dsp` | 1 | 6m 21s | 20/20 | **1.00** (.997) | **1.00** (.997) | .99 (.988) |
+| Antigravity (`gemini-4-neon-high`) | `audio_plus_dsp` | 1 | 20m 0s (cap) | 9/20 | .30 | .55 | .30 |
+
+*Not comparable to the one-shot native audio table above (`0.09–0.30`); harness runs are kept separate in
+[results/REPEATS.md](results/REPEATS.md), the Pareto SVG charts, and the viewer leaderboard.*
+
+**Key observations from the initial isolated runs:**
+- **Pure DSP saturates synthetic v0:** Codex (`gpt-6-astra`, 6m 21s), Claude Code (`claude-opus-5-6`, 2 runs:
+  5m 41s and 8m 23s) and Antigravity (`gemini-4-neon-medium`, 14m 0s) all average **0.997–1.000** in both
+  conditions, including
+  `full_mix` prog/nightmare passages, `3+2+2` vs `2+2+3`, and meter changes (`p06`, `p10`). Codex and Antigravity
+  wrote independent per-clip DSP pipelines (multi-band filtering / HPSS + grid phase-coherence or
+  autocorrelation + Viterbi dynamic-programming bar-template decoders). Because v0 uses one synthetic GM drum
+  kit with machine-exact quantization and clean high-frequency drum transients, strong coding agents can reverse-engineer near-exact transcription
+  pipelines even when distorted synth guitars are present. *(Note: all 20 blind clips sit in one workspace,
+  so agents could inspect feature statistics across the blind corpus while designing their general detector,
+  even though inference ran independently per clip with zero cross-clip copying.)*
+- **Wall-clock strategy and reasoning effort matter:** Under the same 20-minute cap, Antigravity
+  (`gemini-4-neon-high`, `audio_plus_dsp`) natively listened to `.wav` files via `read_file` and spawned
+  clip-by-clip subagents — scoring `1.000` on 8 of the 9 clips it finished (`p02_68` isolated scored `0.500`),
+  but timing out at 9/20 (unfinished clips score `0`). Similarly, a `gemini-4-neon-high` `pure_dsp` attempt
+  spent its full 20 minutes over-iterating on script tuning before writing `predictions/` (`0/20`), mirroring
+  the Track 1 finding that higher reasoning effort can hurt under fixed budgets.
+- **Claude Code's pipeline was not fully automatic (either run):** in the first, it fitted a 16th-note grid and learned drum templates per
+  clip in code, but read the bar meters off the printed hit patterns and typed them in by hand. It also noticed
+  that the clips come in pairs; its transcript shows no transcription copied between clips.
+- **Run conditions differed slightly:** Claude Code's sandbox was probed before its first run (reads of the repository
+  and other agents' predictions were blocked). The Codex and Antigravity sandboxes were not probed; for those
+  runs, isolation rests on the transcript audit, which found no reads of the repository or ground truth. Claude
+  Code's first launch prompt also lacked a one-sentence modality reminder the others got; `TASK.md` states the same rule.
+- **Implication for v1:** While v0 remains very hard for one-shot native audio models, saturating Track 2
+  confirms that harder MIR benchmarks need humanised timing, multiple drum kits, ghost notes, tempo changes,
+  or real recordings (as noted in [SPEC.md §10](SPEC.md)).
+
 ## Quick start
 
 Needs Python 3.12+. The audio is committed, so nothing else has to be installed and no API key is needed.
@@ -77,7 +126,7 @@ Needs Python 3.12+. The audio is committed, so nothing else has to be installed 
 ```bash
 git clone https://github.com/yakovify/prog-drum-bench && cd prog-drum-bench
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest                              # 44 tests, about 5 s
+.venv/bin/python -m pytest                              # 52 tests, about 5 s
 .venv/bin/python -m benchmark.cli run --model onset     # signal baseline -> results/<timestamp>_onset/
 ```
 

@@ -105,6 +105,7 @@ def cmd_run(args) -> int:
     from .runner import load_items, run
     try:
         adapter = make_adapter(args.model, model_id=args.model_id, pred_dir=args.pred_dir, label=args.label,
+                               meta=args.meta,
                                temperature=None if args.no_temperature else args.temperature,
                                max_tokens=args.max_tokens, reasoning_effort=args.reasoning_effort,
                                reasoning_max_tokens=args.reasoning_max_tokens, base_url=args.base_url)
@@ -166,6 +167,7 @@ def main(argv=None) -> int:
     run.add_argument("--base-url", help="local: OpenAI-compatible server (default http://localhost:11434/v1 = Ollama; "
                                         "llama-server: http://localhost:8080/v1)")
     run.add_argument("--pred-dir", help="file adapter: directory of <passage>__<condition>.json")
+    run.add_argument("--meta", help="file adapter: optional path to harness_meta.json (auto-loaded from --pred-dir if present)")
     run.add_argument("--label", help="run label (used in the results dir name)")
     run.add_argument("--passages", nargs="*")
     run.add_argument("--bench-version", default=DEFAULT_VERSION, choices=list(VERSIONS),
