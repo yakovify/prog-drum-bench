@@ -51,7 +51,7 @@ def config_label(run: dict) -> str:
     name = adapter.get("adapter")
     if name == "file":
         label = adapter.get("label") or run["run_id"]
-    elif name not in ("openrouter", "local"):  # these two: one config per model
+    elif name not in ("openrouter", "openai", "local"):  # these three: one config per model
         label = name or run["run_id"]
     else:
         label = adapter["model"]

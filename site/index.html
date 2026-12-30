@@ -67,6 +67,7 @@
         <label class="check"><input type="checkbox" id="baselines"> Baselines</label>
       </div>
     </div>
+    <p class="note scored"></p>
     <div class="scroll" tabindex="0" role="region" aria-labelledby="table-h"><table id="board"></table></div>
     <p class="note" id="board-note" role="status"></p>
     <p class="note">With 20 clips, a gap of a few points between models is noise. Each number under Runs opens that run's raw files on GitHub.</p>
@@ -75,6 +76,7 @@
   <section aria-labelledby="agents-h" id="agents">
     <div class="head"><h2 id="agents-h">Coding agents, scored separately</h2></div>
     <p class="lede">These agents could write and run signal-processing code on the clips for up to 20 minutes. The models above get one listen and no tools, so the two tables should not be compared.</p>
+    <p class="note scored"></p>
     <div class="scroll" tabindex="0" role="region" aria-labelledby="agents-h"><table id="agent-board"></table></div>
     <p class="note">Rules and isolation checks are in the <a href="https://github.com/yakovify/prog-drum-bench/blob/main/docs/HARNESS_PROTOCOL.md">harness protocol</a>.</p>
   </section>
@@ -82,7 +84,7 @@
   <section id="listen" aria-labelledby="listen-h">
     <div class="head">
       <h2 id="listen-h">Listen and guess</h2>
-      <div class="seg" role="group" aria-label="Audio" data-control="condition">
+      <div class="seg" role="group" aria-label="Audio" data-control="clip">
         <button type="button" data-value="full_mix">Full mix</button><button type="button" data-value="isolated_drums">Drums only</button>
       </div>
     </div>

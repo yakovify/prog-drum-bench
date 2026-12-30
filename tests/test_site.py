@@ -4,12 +4,14 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import shutil
 
 import pytest
 import soundfile as sf
 
 from benchmark.paths import DATASET_DIR, RESULTS_DIR
 from benchmark.repeats import collect
+from viewer.build_charts import collect_chart_data, readable_name
 
 from .conftest import ROOT
 
@@ -103,3 +105,46 @@ def test_results_log_skips_runs_without_a_date():
     model = {"track": "native_audio", "name": "M", "effort": None}
     models = [{**model, "runs": [{"id": "nightly_m"}]}, {**model, "runs": [{"id": "nightly_m"}, {"id": "20261104-1_m"}]}]
     assert build_site.results_log(models) == [{"date": "2026-11-04", "added": ["M"]}]
+
+
+def _copy_run(source: str, target, **adapter) -> None:
+    """A copy of a recorded run under another model name, with its cost removed if the adapter is "openai"."""
+    shutil.copytree(RESULTS_DIR / source, target)
+    for name in ("run.json", "summary.json"):
+        data = json.loads((target / name).read_text())
+        run = data if name == "run.json" else data["run"]
+        run["adapter"].update(adapter)
+        run["run_id"] = target.name
+        if adapter["adapter"] == "openai":
+            run["total_cost_usd"] = 0.0
+        (target / name).write_text(json.dumps(data))
+
+
+def test_a_merged_run_of_an_unknown_model_needs_no_other_change(tmp_path, monkeypatch, capsys):
+    """Adding only a results folder must be enough: the site reads no generated file and no list of known models."""
+    source = "20261212-203930_openrouter_openai-gpt-6.3-astra"
+    results = tmp_path / "results"
+    _copy_run(source, results / "20270101-000000_a", adapter="openrouter", model="x-ai/new-audio-5-6")
+    _copy_run(source, results / "20270102-000000_b", adapter="openai", model="gpt-new")
+    _copy_run(source, results / "20270103-000000_c", adapter="openai", model="gpt-other")
+    _copy_run(source, results / "20270104-000000_d", adapter="openrouter", model="x-ai/unfinished")
+    run_path = results / "20270104-000000_d" / "run.json"
+    run_path.write_text(json.dumps({**json.loads(run_path.read_text()), "n_items_completed": 2}))
+    monkeypatch.setattr(build_site, "RESULTS_DIR", results)
+    monkeypatch.setattr(build_site, "collect_chart_data", lambda: collect_chart_data(results))
+    build_site.build(tmp_path / "out", audio=False)
+
+    models = {model["label"]: model for model in _page_data(tmp_path / "out")["models"]}
+    assert set(models) == {"x-ai/new-audio-5-6", "gpt-new", "gpt-other"}
+    routed, direct = models["x-ai/new-audio-5-6"], models["gpt-new"]
+    assert (routed["name"], routed["maker"]) == ("New Audio 5.6", "xAI")
+    assert routed["cost"] > 0 and routed["scores"]["isolated_drums"]["v0_score"][0] > 0
+    assert (direct["name"], direct["maker"], direct["cost"]) == ("GPT-New", "OpenAI", None)
+    assert "left out: 20270104-000000_d" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("slug, name", [("gemini-5-flash", "Gemini 5 Flash"), ("gpt-7-audio", "GPT-7 Audio"),
+                                        ("claude-audio-5-6", "Claude Audio 5.6"), ("qwen2.5-omni:7b", "Qwen2.5 Omni 7b"),
+                                        ("m-2027-01-02", "M 2027 01 02")])
+def test_readable_name(slug, name):
+    assert readable_name(slug) == name

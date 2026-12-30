@@ -43,14 +43,25 @@ SITE_URL = "https://yakovify.github.io/prog-drum-bench/"
 STATIC_FILES = ("style.css", "app.js", "favicon.svg", "og.png")
 METRICS = ("v0_score", "tempo_acc1", "meter_time_acc", "grouping_exact", "meter_change_f1", "hits_macro_f1")
 MARKER = ".progdrumbench-site"  # a file that says "this folder was written by this script and may be replaced"
+# Providers whose name is not just the capitalised first part of the label ("mistral/..." needs no entry).
+MAKERS = {"openai": "OpenAI", "x-ai": "xAI", "mistralai": "Mistral", "meta-llama": "Meta", "deepseek": "DeepSeek",
+          "nvidia": "NVIDIA"}
+MAKER_BY_MODEL = {"gemma": "Google", "gemini": "Google", "gpt": "OpenAI", "qwen": "Qwen", "voxtral": "Mistral"}
 AGENT_NAMES = {"claude": "Claude Code", "codex": "Codex", "antigravity": "Antigravity"}
 
 
 def _maker(label: str) -> str:
-    """Who made a model, from its label ("google/gemini-..." or a local "gemma4:e4b")."""
+    """Who made a model, from its label: "google/gemini-..." or, without a provider, "gemma4:e4b" or "gpt-audio"."""
     if "/" in label:
-        return {"google": "Google", "openai": "OpenAI"}.get(label.split("/")[0], label.split("/")[0])
-    return "Google" if label.startswith("gemma") else "Other"
+        provider = label.split("/")[0]
+        return MAKERS.get(provider) or provider[:1].upper() + provider[1:]
+    return next((maker for start, maker in MAKER_BY_MODEL.items() if label.startswith(start)), "Other")
+
+
+def left_out(groups: dict[str, list[Path]], results_dir: Path) -> list[str]:
+    """Run folders that are not on the site: unfinished, with a crashed item, or for another benchmark version."""
+    used = {run_dir.name for run_dirs in groups.values() for run_dir in run_dirs}
+    return sorted(path.name for path in results_dir.iterdir() if path.is_dir() and path.name not in used)
 
 
 def _run_entry(run_dir: Path) -> dict:
@@ -197,6 +208,8 @@ def build(out: Path, audio: bool = True) -> None:
     entries = json.loads((DATASET_DIR / "manifest.json").read_text())["passages"]
     groups = complete_runs(collect(RESULTS_DIR),
                            [f"{entry['passage_id']}__{condition}" for entry in entries for condition in CONDITIONS])
+    for name in left_out(groups, RESULTS_DIR):
+        print(f"left out: {name} (unfinished, has a crashed item, or is for another benchmark version)")
     models = build_models(groups)
     passages = []
     for number, entry in enumerate(entries, 1):
