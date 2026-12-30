@@ -16,7 +16,7 @@ if [ ! -x .venv/bin/python ]; then python3 -m venv .venv; fi
 
 # The rest fetches Debian amd64 .debs, so it only works on Debian/Linux.
 if [ "$(uname)" = Darwin ]; then
-  echo "macOS: Python deps installed; skipping FluidSynth + soundfont (Debian-only, see README)."
+  echo "macOS: Python deps installed; skipping FluidSynth + soundfont (Debian-only, see docs/USAGE.md)."
   echo "Tests and grading work here. To run models, copy the rendered dataset/passages/*/*.wav from a Debian build."
   exit 0
 fi

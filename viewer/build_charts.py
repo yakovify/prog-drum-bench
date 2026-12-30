@@ -1,14 +1,8 @@
-"""Generate CursorBench-style Pareto charts (SVG) for ProgDrumBench.
+"""Chart data and the static SVG chart for ProgDrumBench.
 
-    .venv/bin/python viewer/build_charts.py
-
-Writes static vector charts into docs/charts/:
-  - score_vs_cost.svg     (v0_score vs average cost per full run, reversed X)
-  - score_vs_tokens.svg   (v0_score vs average output tokens per item, reversed X)
-  - score_vs_latency.svg  (v0_score vs average latency per item, reversed X)
-
-Also exposes `collect_chart_data()` so viewer/build_viewer.py embeds the exact
-same model metrics, family groupings, and palette into the interactive viewer.
+`collect_chart_data()` gives viewer/build_viewer.py and site/build_site.py the same model metrics, family
+groupings and palette. `render_svg()` draws one CursorBench-style chart: v0_score against cost, output tokens
+or latency, with the X axis reversed. site/build_site.py publishes one of them as the chart in the README.
 """
 from __future__ import annotations
 
@@ -26,8 +20,6 @@ sys.path.insert(0, str(ROOT))
 from benchmark.generate import CONDITIONS  # noqa: E402
 from benchmark.paths import RESULTS_DIR  # noqa: E402
 from benchmark.repeats import BASELINE_ADAPTERS, collect, run_track, summarize  # noqa: E402
-
-CHARTS_DIR = ROOT / "docs" / "charts"
 
 # Warm editorial per-family palette inspired by CursorBench.
 FAMILY_STYLE: dict[str, tuple[str, str]] = {
@@ -188,21 +180,18 @@ METRICS = {
     "cost": {
         "field": "cost_per_run",
         "x_label": "Average cost per full run (USD) — cheaper to the right →",
-        "filename": "score_vs_cost.svg",
         "ticks": [2.0, 1.5, 1.0, 0.5, 0.0],
         "fmt": lambda v: f"${v:.2f}" if v > 0 else "$0",
     },
     "tokens": {
         "field": "tokens_per_item",
         "x_label": "Average output tokens per item — fewer to the right →",
-        "filename": "score_vs_tokens.svg",
         "ticks": [6000, 5000, 4000, 3000, 2000, 1000, 0],
         "fmt": lambda v: f"{int(round(v / 1000))}k" if v >= 1000 else "0",
     },
     "latency": {
         "field": "latency_s",
         "x_label": "Average latency per item — faster to the right →",
-        "filename": "score_vs_latency.svg",
         "ticks": [150, 120, 90, 60, 30, 0],
         "fmt": lambda v: f"{int(round(v))}s" if v > 0 else "0s",
     },
@@ -310,8 +299,11 @@ def render_svg(data: dict, metric_key: str, condition: str = "full_mix") -> str:
     pw = W - pad_l - pad_r
     ph = H - pad_t - pad_b
 
-    y_min, y_max = 0.0, 0.45
-    y_ticks = [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45]
+    # 45% leaves room above today's scores; the axis grows when a model or its whisker goes higher.
+    y_min = 0.0
+    highest = max([m["scores"][condition]["mean"] + (m["scores"][condition]["sd"] or 0.0) for m in valid_models], default=0.0)
+    y_ticks = [i * 0.05 for i in range(10)] if highest <= 0.45 else [i * 0.1 for i in range(min(10, math.ceil(highest * 10)) + 1)]
+    y_max = y_ticks[-1]
 
     def sx(val: float) -> float:
         # Reversed X: max_x on the left, 0 on the right (better = top-right).
@@ -351,7 +343,7 @@ def render_svg(data: dict, metric_key: str, condition: str = "full_mix") -> str:
         parts.append(f'<text class="tick" x="{x:.1f}" y="{H - pad_b + 20:.1f}" text-anchor="middle">{html.escape(cfg["fmt"](xt))}</text>')
 
     # Top-left title tucked beside top Y tick (CursorBench layout)
-    cond_txt = "full mix" if condition == "full_mix" else "isolated drums"
+    cond_txt = "full mix" if condition == "full_mix" else "drums only"
     parts.append(f'<text class="chart-title" x="{pad_l + 4:.1f}" y="{pad_t - 16:.1f}">ProgDrumBench v0 score ({cond_txt})</text>')
     parts.append(f'<text class="chart-sub" x="{W - pad_r:.1f}" y="{pad_t - 16:.1f}" text-anchor="end">Better → top-right · mean ± sd across repeats</text>')
     parts.append(f'<text class="axis-title" x="{pad_l + pw / 2:.1f}" y="{H - 26:.1f}" text-anchor="middle">{html.escape(cfg["x_label"])}</text>')
@@ -443,25 +435,3 @@ def render_svg(data: dict, metric_key: str, condition: str = "full_mix") -> str:
 
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
-
-
-def build_all(out_dir: Path = CHARTS_DIR, results_dir: Path = RESULTS_DIR) -> list[Path]:
-    """Build all three static SVG charts into `out_dir`."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    data = collect_chart_data(results_dir)
-    written: list[Path] = []
-    for key, cfg in METRICS.items():
-        path = out_dir / cfg["filename"]
-        path.write_text(render_svg(data, key, condition="full_mix"))
-        written.append(path)
-    return written
-
-
-def main() -> None:
-    written = build_all()
-    for p in written:
-        print(f"wrote {p.relative_to(ROOT)} ({p.stat().st_size / 1024:.1f} KB)")
-
-
-if __name__ == "__main__":
-    main()

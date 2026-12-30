@@ -155,6 +155,5 @@ This copies `clip_XX.json` → `<passage_id>__<condition>.json` and writes `harn
   --label harness_codex_<model>_pure_dsp
 
 .venv/bin/python -m benchmark.repeats        # updates results/REPEATS.md (separate harness table)
-.venv/bin/python viewer/build_charts.py      # keeps docs/charts/score_vs_*.svg Track 1 only
 .venv/bin/python viewer/build_viewer.py      # updates viewer HTML (separate harness table + lanes)
 ```
