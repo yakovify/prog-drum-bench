@@ -3,11 +3,12 @@
     python site/build_site.py [--out _site]
     python -m http.server -d _site        # then open http://localhost:8000
 
-Everything on the site comes from results/, dataset/ and SPEC.md, so nothing is copied by hand and the
+Everything on the site comes from results/, dataset/, SPEC.md and docs/RUN_NOTES.md, so nothing is copied by hand and the
 output folder is never committed. The page itself carries only the scores. The answers for a passage and
 its audio are separate files that the browser downloads when a visitor asks for them:
 
     index.html            the page + scores (from site/index.html)
+    chart.svg             the chart in the README, drums only
     answers/<n>.json      passage n: the true drum hits and every model's answer
     audio/<n>-<cond>.mp3  passage n in one condition
 
@@ -19,6 +20,7 @@ import argparse
 import hashlib
 import html
 import json
+import posixpath
 import re
 import shutil
 import sys
@@ -36,10 +38,11 @@ from benchmark.repeats import collect, summarize  # noqa: E402
 from graders.config import GRADER_VERSION, ONSET_TOL_S, PRIMARY_CLASS_MAP, SCORED_CLASSES  # noqa: E402
 from graders.hits import _times_by_class  # noqa: E402
 from graders.matching import match_events  # noqa: E402
-from viewer.build_charts import collect_chart_data  # noqa: E402
+from viewer.build_charts import collect_chart_data, render_svg  # noqa: E402
 
 SITE_DIR = ROOT / "site"
 SITE_URL = "https://yakovify.github.io/prog-drum-bench/"
+REPO_URL = "https://github.com/yakovify/prog-drum-bench/blob/main/"
 STATIC_FILES = ("style.css", "app.js", "favicon.svg", "og.png")
 METRICS = ("v0_score", "tempo_acc1", "meter_time_acc", "grouping_exact", "meter_change_f1", "hits_macro_f1")
 MARKER = ".progdrumbench-site"  # a file that says "this folder was written by this script and may be replaced"
@@ -173,6 +176,28 @@ def _changelog_html(models: list[dict]) -> tuple[str, str]:
     return spec, results
 
 
+def run_notes_html(notes: str) -> str:
+    """docs/RUN_NOTES.md without its title and intro. Handles what that file uses: ## headings and "- " lists
+    with **bold**, `code` and [links](relative/path)."""
+    def link(match: re.Match) -> str:
+        target = match[2]
+        if not target.startswith("https://"):
+            target = REPO_URL + posixpath.normpath(posixpath.join("docs", target))
+        return f'<a href="{target}">{match[1]}</a>'
+
+    def inline(text: str) -> str:
+        text = re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(" ".join(text.split())))
+        text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+        return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, text)
+
+    sections = []
+    for section in re.split(r"^## ", notes, flags=re.M)[1:]:
+        heading, body = section.split("\n", 1)
+        items = "\n".join(f"<li>{inline(item)}</li>" for item in re.split(r"^- ", body, flags=re.M)[1:])
+        sections.append(f"<h3>{inline(heading)}</h3>\n<ul>\n{items}\n</ul>")
+    return "\n".join(sections)
+
+
 def write_mp3(wav: Path, mp3: Path) -> None:
     """Compress a WAV (about 1.5 MB) to an MP3 (about 0.1 MB)."""
     samples, rate = sf.read(wav)
@@ -213,6 +238,8 @@ def build(out: Path, audio: bool = True) -> None:
     for font in (SITE_DIR / "fonts").iterdir():
         shutil.copy(font, out / "fonts" / font.name)
 
+    (out / "chart.svg").write_text(render_svg(collect_chart_data(), "cost", "isolated_drums"), encoding="utf-8")
+
     # The ?v= suffix changes whenever the site does, so browsers never mix old and new files.
     version = hashlib.sha256()
     for path in sorted(path for path in out.rglob("*") if path.is_file()):
@@ -221,6 +248,7 @@ def build(out: Path, audio: bool = True) -> None:
     page = (SITE_DIR / "index.html").read_text(encoding="utf-8")
     for placeholder, value in {
         "{{DATA}}": _json({"models": models, "passages": passages}).replace("<", "\\u003c"),
+        "{{RUN_NOTES}}": run_notes_html((ROOT / "docs" / "RUN_NOTES.md").read_text(encoding="utf-8")),
         "{{SPEC_CHANGELOG}}": spec_log, "{{RESULTS_LOG}}": results, "{{URL}}": SITE_URL,
         "{{GRADER}}": GRADER_VERSION.rsplit("grader.", 1)[-1], "{{V}}": version.hexdigest()[:10],
     }.items():

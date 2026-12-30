@@ -5,18 +5,22 @@ meter changes) are generated from MIDI, so the correct answer is known exactly. 
 conditions (drums only, full mix), a model listens and answers in JSON, and deterministic graders score tempo,
 meter, meter changes, grouping and drum-hit transcription.
 
-**[Explore the results and listen to the clips](https://yakovify.github.io/prog-drum-bench/)**
+## [See the live results →](https://yakovify.github.io/prog-drum-bench/)
 
-![ProgDrumBench v0 score vs average cost per full run](docs/charts/score_vs_cost.svg)
+Compare every model, play the clips and guess the answers yourself. The site is rebuilt from [results/](results/)
+on every merge, and so is this chart (drums only):
 
-- **One-shot track** (one WAV, one prompt, no tools): no AI model yet beats `onset`, a simple signal-processing
-  script (`.39`). The best model scores `.30`, and most sit at or below the `.19` of `constant`, a baseline that
-  never listens to the audio.
-- **Agent-harness track** (coding agents that can write signal-processing code, scored separately): three of the
-  four recorded setups average 0.997–1.000. The fourth hit the 20-minute cap with 9 of 20 clips done.
+[![Score against cost for every model, drums only](https://yakovify.github.io/prog-drum-bench/chart.svg)](https://yakovify.github.io/prog-drum-bench/)
 
-Scores run from 0 to 1, higher is better; the chart and the one-shot numbers are for the full mix. Full tables,
-more charts and run notes: [docs/RESULTS.md](docs/RESULTS.md).
+There are two tracks, scored separately:
+
+- **One listen:** a model gets one WAV and one prompt, with no shell, Python or beat-tracking tools. This tests
+  whether its audio encoder and weights can hear rhythm: tempo, odd meters, bar groupings (3+2+2 or 2+2+3), meter
+  changes and drum hits.
+- **Coding agents:** an agent such as Codex or Claude Code gets the clips in a sandbox and can write its own
+  signal-processing code.
+
+The correct answers are exact and the graders are deterministic, with no AI judge.
 
 ## Quick start
 
@@ -25,7 +29,7 @@ Needs Python 3.12+. The audio is committed, so nothing else has to be installed 
 ```bash
 git clone https://github.com/yakovify/prog-drum-bench && cd prog-drum-bench
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest                              # 60 tests, about 10 s
+.venv/bin/python -m pytest                              # offline, about 10 s
 .venv/bin/python -m benchmark.cli run --model onset     # signal baseline -> results/<timestamp>_onset/
 ```
 
@@ -73,7 +77,7 @@ More in [SPEC.md §10](SPEC.md).
 
 | read this | for |
 |---|---|
-| [docs/RESULTS.md](docs/RESULTS.md) | full results, why the benchmark matters, agent-harness track, run settings |
+| [docs/RUN_NOTES.md](docs/RUN_NOTES.md) | how the recorded runs were made and what we saw in them |
 | [docs/USAGE.md](docs/USAGE.md) | running models, scoring your own, viewer and website, benchmark versions, re-rendering the audio |
 | [docs/CODE_TOUR.md](docs/CODE_TOUR.md) | repository layout, reading order, vocabulary |
 | [SPEC.md](SPEC.md) | the full definition: tasks, schemas, scoring rules |

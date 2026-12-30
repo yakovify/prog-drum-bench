@@ -71,9 +71,8 @@ To add your run to this repository, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 .venv/bin/python -m benchmark.cli run --model onset --passages p04_78_322 p05_78_223 --conditions full_mix
 .venv/bin/python -m benchmark.cli grade results/<run_dir>   # re-score saved raw responses, no API calls
 .venv/bin/python -m benchmark.repeats                       # results/REPEATS.md + repeats.json (mean ± sd)
-.venv/bin/python viewer/build_charts.py                     # docs/charts/score_vs_*.svg
 .venv/bin/python viewer/build_viewer.py                     # viewer/progdrumbench_viewer.html (needs ffmpeg)
-.venv/bin/python site/build_site.py                      # _site/, the results website
+.venv/bin/python site/build_site.py                         # _site/, the results website and the README chart
 ```
 
 **Viewer:** [viewer/progdrumbench_viewer.html](../viewer/progdrumbench_viewer.html) is one static HTML file; open
@@ -83,9 +82,9 @@ answers until you type your own, and then compares the truth with each model's a
 grouping by section, kick/snare/cymbal hit lanes).
 
 **Website:** [yakovify.github.io/prog-drum-bench](https://yakovify.github.io/prog-drum-bench/) is built from
-`results/`, `dataset/` and the SPEC changelog by `site/build_site.py`, and redeployed on every merge to `main`
+`results/`, `dataset/`, the SPEC changelog and [RUN_NOTES.md](RUN_NOTES.md) by `site/build_site.py`, and redeployed on every merge to `main`
 ([.github/workflows/site.yml](../.github/workflows/site.yml)). To see it locally, build it and run
-`.venv/bin/python -m http.server -d _site`.
+`.venv/bin/python -m http.server -d _site`. The build also writes `chart.svg`, the chart in the README.
 
 **Benchmark versions:** a version ([benchmark/versions.py](../benchmark/versions.py)) pins the prompt and the
 conditions a run uses; `v0` is the default. To try a new prompt or condition, add a new entry (never edit an

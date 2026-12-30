@@ -15,7 +15,7 @@ schema/         JSON Schemas for the model output and the ground truth
 viewer/         builds the single-file HTML viewer
 site/           builds the results website
 tests/          pytest suite
-docs/           results, usage guide, code tour, harness protocol, charts
+docs/           usage guide, run notes, code tour, harness protocol
 ```
 
 Every file starts with a plain-language explanation of what it does. The work happens in this order, and
