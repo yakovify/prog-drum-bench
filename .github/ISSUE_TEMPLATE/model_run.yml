@@ -1,0 +1,45 @@
+name: Model run
+description: Propose a model or setting to run, or say that you are running one
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Finished runs go in a pull request, not an issue. The steps are in [CONTRIBUTING.md](https://github.com/yakovify/prog-drum-bench/blob/main/CONTRIBUTING.md#submit-a-model-run). For the reasoning-effort sweep, comment on [issue 6](https://github.com/yakovify/prog-drum-bench/issues/6) instead.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The full model id, as the provider writes it.
+      placeholder: google/gemini-helium
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options:
+        - One-shot (the model gets the audio and the prompt)
+        - Coding agent (blind files and its own tools)
+    validations:
+      required: true
+  - type: input
+    id: settings
+    attributes:
+      label: Settings
+      description: Reasoning effort, max tokens, temperature, and how many runs.
+      placeholder: "--reasoning-effort minimal, 3 runs"
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who would run it
+      options:
+        - I will run it
+        - I would like someone else to run it
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Estimated cost, timeouts, or results of a smoke test.

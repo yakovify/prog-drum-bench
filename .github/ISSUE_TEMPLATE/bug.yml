@@ -1,0 +1,33 @@
+name: Bug
+description: Something in the code, graders, dataset, charts or viewer is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove API keys from anything you paste. Report leaked keys and security problems [privately](https://github.com/yakovify/prog-drum-bench/security/advisories/new).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: The exact command, or the passage and run folder where the problem shows.
+      placeholder: .venv/bin/python -m benchmark.cli run --model onset
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output
+      render: text
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Paste the output of `.venv/bin/python -m benchmark.cli doctor`, plus your operating system and the commit you are on.
