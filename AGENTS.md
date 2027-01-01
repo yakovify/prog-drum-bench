@@ -8,7 +8,7 @@ passages, rendered to WAV in two conditions (20 items), scored by deterministic 
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.12+
-.venv/bin/python -m pytest                                # 141 tests, about 25 s, no network, no API keys
+.venv/bin/python -m pytest                                # 143 tests, about 25 s, no network, no API keys
 .venv/bin/python -m benchmark.cli doctor                  # what is installed, which keys are set
 .venv/bin/python -m benchmark.cli run --model onset       # run a baseline -> results/<timestamp>_onset/
 .venv/bin/python -m benchmark.cli run --model oracle --out /tmp/oracle   # sanity check: must score 1.0

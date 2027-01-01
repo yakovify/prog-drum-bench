@@ -69,6 +69,15 @@ def test_an_edited_score_is_found(run_copy, name):
     assert score_differences(run_copy) == [name]
 
 
+def test_grade_repairs_every_calculated_file(run_copy):
+    first, second = sorted((run_copy / "items").iterdir())[:2]
+    (first / "prediction.json").write_text("{}")
+    (second / "raw_response.txt").write_text("no answer")
+    assert len(score_differences(run_copy)) == 4  # two predictions, one item's scores, the summary
+    regrade(run_copy)
+    assert score_differences(run_copy) == [] and not (second / "prediction.json").exists()
+
+
 def _edit(path, **changes):
     path.write_text(json.dumps({**json.loads(path.read_text()), **changes}))
 
@@ -157,17 +166,19 @@ def test_cost_limit_is_refused_when_costs_are_unknown(tmp_path, monkeypatch, cap
     run(make_adapter("constant"), [], out, max_cost_usd=1.0)
 
 
-@pytest.mark.parametrize("cost, n_answered", [(None, 1), (0.0, 2)])
-def test_a_limited_run_stops_when_an_answer_has_no_cost(tmp_path, cost, n_answered):
+@pytest.mark.parametrize("cost, n_answered", [(None, 1), (0.0, 2), ("crash", 1)])
+def test_a_limited_run_stops_when_the_cost_of_a_call_is_unknown(tmp_path, cost, n_answered):
     class Paid(Adapter):
         reports_cost = True
 
         def predict(self, item):
+            if cost == "crash":
+                raise RuntimeError("the reply was charged but could not be read")
             return AdapterResult("{}", "paid", None, response_meta={"cost_usd": cost})
 
     out = run(Paid(), load_items(["p01_44_basic"]), tmp_path / "out", max_cost_usd=1.0)
     saved = json.loads((out / "run.json").read_text())
-    assert saved["n_items_completed"] == n_answered and bool(saved["stopped"]) == (cost is None)
+    assert saved["n_items_completed"] == n_answered and bool(saved["stopped"]) == (n_answered == 1)
 
 
 @pytest.mark.parametrize("number", ["NaN", "Infinity", "1e999", '"nan"', "1" + "0" * 400])
