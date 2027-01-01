@@ -141,6 +141,8 @@ docker run --rm -it \
   --wall-clock-s <seconds>
 ```
 
+If an answer file is a symbolic link, the import stops and copies nothing.
+
 This copies `clip_XX.json` → `<passage_id>__<condition>.json` and writes `harness_meta.json` recording:
 - `track`: `"agent_harness"`
 - `agent`, `agent_version`, `model`, `modality` (`pure_dsp` | `audio_plus_dsp`)
@@ -155,5 +157,4 @@ This copies `clip_XX.json` → `<passage_id>__<condition>.json` and writes `harn
   --label harness_codex_<model>_pure_dsp
 
 .venv/bin/python -m benchmark.repeats        # updates results/REPEATS.md (separate harness table)
-.venv/bin/python viewer/build_viewer.py      # updates viewer HTML (separate harness table + lanes)
 ```

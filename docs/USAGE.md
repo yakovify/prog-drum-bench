@@ -14,6 +14,7 @@ Other built-in baselines: `constant` (always answers 120 BPM, 4/4 rock beat), `h
 ## Run a real model
 
 These calls cost money. Start with `--limit 2` (two items) and set a `--max-cost` cap in USD.
+The cap works with OpenRouter, which reports the cost of every call.
 
 **OpenRouter** (any model that accepts audio input):
 
@@ -31,6 +32,9 @@ export OPENAI_API_KEY=...
 .venv/bin/python -m benchmark.cli run --model openai --model-id gpt-audio-1.5 --limit 2
 # if the model rejects temperature: add --no-temperature
 ```
+
+OpenAI does not report what a call costs, so `--max-cost` cannot work here and the command refuses it. Keep the run
+small with `--limit`, and set a spending limit in your OpenAI account.
 
 **Local model** (Ollama or llama-server, free, no key):
 
@@ -71,15 +75,8 @@ To add your run to this repository, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 .venv/bin/python -m benchmark.cli run --model onset --passages p04_78_322 p05_78_223 --conditions full_mix
 .venv/bin/python -m benchmark.cli grade results/<run_dir>   # re-score saved raw responses, no API calls
 .venv/bin/python -m benchmark.repeats                       # results/REPEATS.md + repeats.json (mean ± sd)
-.venv/bin/python viewer/build_viewer.py                     # viewer/progdrumbench_viewer.html (needs ffmpeg)
 .venv/bin/python site/build_site.py                         # _site/, the results website and the README chart
 ```
-
-**Viewer:** [viewer/progdrumbench_viewer.html](../viewer/progdrumbench_viewer.html) is one static HTML file; open
-it directly, no server. It includes interactive Cost / Tokens / Latency charts (Full mix &amp; Isolated drums),
-a ranked leaderboard, plays each passage, has a "guess first" mode that hides the
-answers until you type your own, and then compares the truth with each model's answer (tempo, meter and
-grouping by section, kick/snare/cymbal hit lanes).
 
 **Website:** [yakovify.github.io/prog-drum-bench](https://yakovify.github.io/prog-drum-bench/) is built from
 `results/`, `dataset/`, the SPEC changelog and [RUN_NOTES.md](RUN_NOTES.md) by `site/build_site.py`, and redeployed on every merge to `main`

@@ -33,6 +33,7 @@ from benchmark.harness import (  # noqa: E402
     export_bundle,
     import_predictions,
 )
+from benchmark.safe_read import UnsafeFile  # noqa: E402
 from benchmark.versions import DEFAULT_VERSION, VERSIONS  # noqa: E402
 
 DSP_PACKAGES = ("numpy", "scipy", "librosa", "soundfile", "jsonschema")
@@ -112,12 +113,16 @@ def cmd_import(args: argparse.Namespace) -> int:
         "cost_usd": args.cost_usd,
         "notes": args.notes,
     }
-    res = import_predictions(
-        Path(args.predictions_dir),
-        Path(args.mapping),
-        Path(args.out),
-        meta=meta,
-    )
+    try:
+        res = import_predictions(
+            Path(args.predictions_dir),
+            Path(args.mapping),
+            Path(args.out),
+            meta=meta,
+        )
+    except UnsafeFile as error:
+        print(f"FAIL: {error}. Nothing was imported.", file=sys.stderr)
+        return 1
     cov = res["coverage"]
     print(f"demapped: {cov['present']}/{cov['expected']} predictions -> {res['out_dir']}")
     if cov["missing"]:

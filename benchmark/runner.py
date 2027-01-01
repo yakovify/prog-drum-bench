@@ -35,10 +35,16 @@ from models.base import Adapter, Item
 from .generate import sha256_file
 from .normalize import normalize
 from .paths import DATASET_DIR, MANIFEST_PATH, RESULTS_DIR, ROOT
+from .recorded import BadRun, check_run, score_answer, score_run
 from .redact import redact
+from .safe_read import read_text
 from .versions import DEFAULT_VERSION, VERSIONS
 
 TZ = dt.timezone(dt.timedelta(hours=2))  # used for directory names; metadata timestamps are in UTC
+
+
+class CostCapError(ValueError):
+    """A cost limit was asked for, but the adapter does not say what its calls cost."""
 
 
 def _now_utc() -> dt.datetime:
@@ -144,8 +150,13 @@ def run(adapter: Adapter, items: list[Item], out_dir: Path | None = None, tag: s
     version:      the benchmark version `items` were loaded with (see benchmark/versions.py).
 
     tag:          optional label for the directory name (default: the model name).
-    max_cost_usd: stop early once the cost reported by the provider reaches this amount.
+    max_cost_usd: stop early once the cost reported by the provider reaches this amount, or when a call
+                  ends without a known cost (also a failed one). Raises CostCapError,
+                  before any call is made, when the adapter does not report costs: the limit would never be reached.
     """
+    if max_cost_usd is not None and not (adapter.free or adapter.reports_cost):
+        raise CostCapError(f"the {adapter.name!r} adapter does not report what its calls cost, so a cost limit cannot "
+                           "stop it. Use --model openrouter, or drop --max-cost and keep the run small with --limit")
     now = _now_utc()
     label = str(tag or adapter.describe().get("model") or adapter.name)
     suffix = "" if label == adapter.name else f"_{label.replace('/', '-').replace(':', '-')}"  # ':' (Ollama tags) is illegal in Windows paths
@@ -174,7 +185,12 @@ def run(adapter: Adapter, items: list[Item], out_dir: Path | None = None, tag: s
         row, meta = _run_item(adapter, item, out_dir / "items" / f"{item.passage_id}__{item.condition}", version)
         rows.append(row)
         model_versions.add(str(meta["model_version"] or ""))
-        total_cost += float((meta.get("response_meta") or {}).get("cost_usd") or 0.0)
+        cost = (meta.get("response_meta") or {}).get("cost_usd")
+        total_cost += float(cost or 0.0)
+        if max_cost_usd is not None and not adapter.free and cost is None:  # also after a failed call: it may have been charged
+            stopped = f"no cost was reported for item {len(rows)}, so the cost cap ${max_cost_usd} cannot be checked"
+            print(f"STOP: {stopped}", flush=True)
+            break
 
     run_meta["finished_utc"] = _now_utc().isoformat()
     run_meta["total_cost_usd"] = round(total_cost, 6)
@@ -188,17 +204,19 @@ def run(adapter: Adapter, items: list[Item], out_dir: Path | None = None, tag: s
 
 def regrade(run_dir: Path) -> Path:
     """Re-score saved raw responses with the current normalizer/graders (no model calls)."""
+    problems = check_run(run_dir)
+    if problems:
+        raise BadRun(f"{run_dir} cannot be graded:\n- " + "\n- ".join(problems))
     run_meta = json.loads((run_dir / "run.json").read_text())
-    manifest = json.loads(MANIFEST_PATH.read_text())
-    difficulty = {entry["passage_id"]: entry["difficulty"] for entry in manifest["passages"]}
-    rows = []
-    for item_dir in sorted((run_dir / "items").iterdir()):
-        passage_id, condition = item_dir.name.split("__")
-        prediction, _report = _normalize_response((item_dir / "raw_response.txt").read_text())
-        scores = grade(_gt(passage_id), prediction)
-        _write_json(item_dir / "scores.json", scores)
-        rows.append({"passage_id": passage_id, "condition": condition, "difficulty": difficulty[passage_id],
-                     "scores": scores})
+    rows = score_run(run_dir)
+    for row in rows:
+        item_dir = run_dir / "items" / f"{row['passage_id']}__{row['condition']}"
+        _write_json(item_dir / "scores.json", row["scores"])
+        prediction, _scores = score_answer(row["passage_id"], read_text(item_dir / "raw_response.txt"))
+        if prediction is None:
+            (item_dir / "prediction.json").unlink(missing_ok=True)
+        else:
+            _write_json(item_dir / "prediction.json", prediction)
     run_meta["regraded_with"] = GRADER_VERSION
     write_summary(run_dir, rows, run_meta)
     return run_dir

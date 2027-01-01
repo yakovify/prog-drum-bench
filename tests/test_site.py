@@ -11,7 +11,7 @@ import soundfile as sf
 
 from benchmark.paths import DATASET_DIR, RESULTS_DIR
 from benchmark.repeats import collect
-from viewer.build_charts import collect_chart_data, readable_name
+from benchmark.charts import collect_chart_data, readable_name
 
 from .conftest import ROOT
 
@@ -37,7 +37,7 @@ def test_page_lists_every_recorded_run(site):
     listed = {run["id"] for model in _page_data(site)["models"] for run in model["runs"]}
     # A partial baseline run someone made locally (--limit 2) is not on the page, so it is not expected here either.
     assert listed == {run_dir.name for run_dirs in collect().values() for run_dir in run_dirs
-                      if len(list((run_dir / "items").glob("*/scores.json"))) == 20}
+                      if len(list((run_dir / "items").glob("*/raw_response.txt"))) == 20}
     assert all((RESULTS_DIR / run_id).is_dir() for run_id in listed)
 
 
@@ -52,7 +52,7 @@ def test_page_is_complete_and_does_not_give_away_answers(site):
 
 
 def test_hit_marks_agree_with_the_grader(site):
-    """The share of marked hits in the answers must reproduce the hits score saved with each run."""
+    """The share of marked hits in the answers must reproduce the hits score of each run."""
     answers = json.loads((site / "answers" / "4.json").read_text(encoding="utf-8"))
     for run_answers in answers["answers"]["full_mix"].values():
         for answer in run_answers:
@@ -83,7 +83,11 @@ def test_partial_runs_are_left_out(tmp_path):
     def add_run(name: str, n_items: int) -> None:
         run = {"run_id": name, "adapter": {"adapter": "local", "model": "m"}, "n_items": n_items,
                "n_items_completed": n_items}
-        (tmp_path / name / "items").mkdir(parents=True)
+        for passage in [p["passage_id"] for p in json.loads((DATASET_DIR / "manifest.json").read_text())["passages"]]:
+            for condition in ("full_mix", "isolated_drums"):
+                if len(list(tmp_path.glob(f"{name}/items/*"))) < n_items:
+                    (tmp_path / name / "items" / f"{passage}__{condition}").mkdir(parents=True)
+                    (tmp_path / name / "items" / f"{passage}__{condition}" / "raw_response.txt").touch()
         (tmp_path / name / "run.json").write_text(json.dumps(run))
         (tmp_path / name / "summary.json").write_text("{}")
 
@@ -96,7 +100,7 @@ def test_site_leaves_out_partial_baseline_runs(tmp_path):
     for name, items in {"full": ["a", "b"], "partial": ["a"]}.items():
         for item in items:
             (tmp_path / name / "items" / item).mkdir(parents=True)
-            (tmp_path / name / "items" / item / "scores.json").touch()
+            (tmp_path / name / "items" / item / "raw_response.txt").touch()
     full, partial = tmp_path / "full", tmp_path / "partial"
     assert build_site.complete_runs({"onset": [full, partial], "x": [partial]}, ["a", "b"]) == {"onset": [full]}
 
@@ -148,3 +152,39 @@ def test_a_merged_run_of_an_unknown_model_needs_no_other_change(tmp_path, monkey
                                         ("m-2027-01-02", "M 2027 01 02")])
 def test_readable_name(slug, name):
     assert readable_name(slug) == name
+
+
+def _build_one_run(tmp_path, monkeypatch, change):
+    """Build a site from one recorded run, after `change(run_dir)` has tampered with the copy."""
+    results = tmp_path / "results"
+    run_dir = results / "20270101-000000_a"
+    shutil.copytree(RESULTS_DIR / "20261212-203930_openrouter_openai-gpt-6.3-astra", run_dir)
+    change(run_dir)
+    monkeypatch.setattr(build_site, "RESULTS_DIR", results)
+    monkeypatch.setattr(build_site, "collect_chart_data", lambda: collect_chart_data(results))
+    build_site.build(tmp_path / "out", audio=False)
+    return tmp_path / "out"
+
+
+def test_edited_score_files_do_not_change_the_site(tmp_path, monkeypatch):
+    def cheat(run_dir):
+        for path in [run_dir / "summary.json", *run_dir.glob("items/*/scores.json")]:
+            path.write_text(re.sub(r'"(v0_score|hits_macro_f1)": [\d.]+', r'"\1": 0.99', path.read_text()))
+        for path in run_dir.glob("items/*/prediction.json"):
+            path.write_text('{"tempo_bpm": 1, "bars": [{"start": 0, "time_signature": "4/4", "grouping": "x"}], "events": []}')
+
+    honest = _build_one_run(tmp_path / "honest", monkeypatch, lambda run_dir: None)
+    cheated = _build_one_run(tmp_path / "cheated", monkeypatch, cheat)
+    assert _page_data(cheated) == _page_data(honest)
+    for path in ("chart.svg", *(f"answers/{n}.json" for n in range(1, 11))):
+        assert (cheated / path).read_text() == (honest / path).read_text()
+
+
+def test_a_model_name_that_looks_like_a_placeholder_is_left_alone(tmp_path, monkeypatch):
+    def rename(run_dir):
+        run = json.loads((run_dir / "run.json").read_text())
+        run["adapter"]["model"] = "x/{{RUN_NOTES}}"
+        (run_dir / "run.json").write_text(json.dumps(run))
+
+    out = _build_one_run(tmp_path, monkeypatch, rename)
+    assert _page_data(out)["models"][0]["label"] == "x/{{RUN_NOTES}}"

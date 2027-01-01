@@ -8,6 +8,7 @@ See SPEC.md §5.
 from __future__ import annotations
 
 import json
+import math
 import re
 from functools import lru_cache
 
@@ -57,14 +58,18 @@ def extract_json(text: str):
 
 
 def _num(x) -> float:
-    """Accept 120, 120.0 or "120" and return a float; anything else raises ValueError."""
+    """Accept 120, 120.0 or "120" and return a float; anything else (also NaN and Infinity) raises ValueError."""
     if isinstance(x, bool):  # in Python True/False are also ints, so reject them explicitly
         raise ValueError("bool is not a number")
-    if isinstance(x, (int, float)):
-        return float(x)
-    if isinstance(x, str):
-        return float(x.strip())
-    raise ValueError(f"not a number: {x!r}")
+    if not isinstance(x, (int, float, str)):
+        raise ValueError(f"not a number: {x!r}")
+    try:
+        number = float(x)
+    except OverflowError:  # an integer with hundreds of digits
+        number = math.inf
+    if not math.isfinite(number):
+        raise ValueError("not a finite number")
+    return number
 
 
 def _alias(d: dict, aliases: dict) -> dict:
@@ -127,7 +132,7 @@ def normalize(raw_text: str) -> tuple[dict | None, dict]:
         prediction["bars"].sort(key=lambda bar: bar["start"])
         prediction["events"].sort(key=lambda event: (event["time"], event["instrument"]))
         jsonschema.validate(prediction, _schema())
-    except (ValueError, KeyError, TypeError, AttributeError, json.JSONDecodeError,
+    except (ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError, json.JSONDecodeError,
             jsonschema.ValidationError) as error:
         # Any of these means "the answer is not usable": record why and score the item as failed.
         message = error.message if isinstance(error, jsonschema.ValidationError) else str(error)

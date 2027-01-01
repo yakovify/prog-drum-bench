@@ -9,7 +9,7 @@ from benchmark import harness, repeats
 from benchmark.paths import PASSAGES_DIR
 from benchmark.runner import load_items, run
 from models.registry import make_adapter
-from viewer.build_charts import collect_chart_data, render_svg
+from benchmark.charts import collect_chart_data, render_svg
 
 needs_audio = pytest.mark.skipif(
     not (PASSAGES_DIR / "p01_44_basic" / "isolated_drums.wav").exists(),
@@ -68,6 +68,12 @@ def test_audit_detects_leakage(tmp_path):
     (bundle / "notes.txt").write_text("looks like p04_78_322 to me")
     violations = harness.audit_bundle(bundle, blind=True)
     assert any("p04_78_322" in v for v in violations)
+    (bundle / "notes.txt").unlink()
+
+    # An answer that is a link out of the bundle is reported, also after the run
+    (bundle / "predictions" / "clip_01.json").symlink_to(mapping_path)
+    assert harness.audit_bundle(bundle, blind=True, allow_predictions=True) == [
+        "symbolic link present: predictions/clip_01.json"]
 
 
 @needs_audio
@@ -127,7 +133,7 @@ def test_import_score_and_separate_harness_track(tmp_path):
     assert "harness_codex_gpt-test_pure_dsp" in harness_section
     assert "harness_antigravity_gemini-test_pure_dsp" in harness_section
 
-    # build_charts puts harnesses in data["harnesses"] and keeps data["models"] strictly native audio
+    # charts.py puts harnesses in data["harnesses"] and keeps data["models"] strictly native audio
     chart_data = collect_chart_data(res_dir)
     assert chart_data["models"] == []
     assert "constant" in chart_data["baselines"]

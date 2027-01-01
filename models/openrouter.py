@@ -30,6 +30,7 @@ class MissingOpenRouterKey(RuntimeError):
 
 class OpenRouterAdapter(Adapter):
     name = "openrouter"
+    reports_cost = True
     base_url = BASE_URL
     key_env = "OPENROUTER_API_KEY"  # None = the server needs no key (see models/local.py)
 

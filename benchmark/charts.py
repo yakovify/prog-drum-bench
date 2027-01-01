@@ -1,7 +1,6 @@
 """Chart data and the static SVG chart for ProgDrumBench.
 
-`collect_chart_data()` gives viewer/build_viewer.py and site/build_site.py the same model metrics, family
-groupings and palette. `render_svg()` draws one CursorBench-style chart: v0_score against cost, output tokens
+`collect_chart_data()` gives site/build_site.py the metrics, family and color of every model. `render_svg()` draws one CursorBench-style chart: v0_score against cost, output tokens
 or latency, with the X axis reversed. site/build_site.py publishes one of them as the chart in the README.
 """
 from __future__ import annotations
@@ -11,15 +10,12 @@ import json
 import math
 import re
 import statistics
-import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from benchmark.generate import CONDITIONS  # noqa: E402
-from benchmark.paths import RESULTS_DIR  # noqa: E402
-from benchmark.repeats import BASELINE_ADAPTERS, collect, run_track, summarize  # noqa: E402
+from .generate import CONDITIONS
+from .paths import RESULTS_DIR
+from .repeats import BASELINE_ADAPTERS, collect, run_track, summarize
 
 # Warm editorial per-family palette inspired by CursorBench.
 FAMILY_STYLE: dict[str, tuple[str, str]] = {

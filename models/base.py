@@ -44,6 +44,10 @@ class Adapter:
     name = "base"
     # False for adapters that are not real contestants (the oracle, which just returns the answers).
     is_model = True
+    # A run with a cost limit (--max-cost) is refused unless one of these is True, because the limit could
+    # never stop it. `reports_cost` means that `response_meta["cost_usd"]` says what each call cost.
+    free = False
+    reports_cost = False
 
     def describe(self) -> dict:
         """Settings of this adapter, saved in run.json so a run can be reproduced."""
