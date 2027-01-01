@@ -4,6 +4,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
-.claude/
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/find-new-models/
 .agents/
 _site/
