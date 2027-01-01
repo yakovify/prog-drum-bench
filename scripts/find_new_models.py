@@ -65,7 +65,8 @@ def models_with_runs(results_dir: Path) -> tuple[set[str], set[str]]:
     for path in results_dir.glob("*/run.json"):
         run = json.loads(path.read_text())
         adapter = run["adapter"]
-        if run.get("n_items_completed", run["n_items"]) < FULL_RUN:
+        failed = any(path.parent.glob("items/*/error.txt"))  # failed items count as completed in run.json
+        if failed or run.get("n_items_completed", run["n_items"]) < FULL_RUN:
             continue
         if adapter["adapter"] == "openrouter":
             hosted.add(adapter["model"])
@@ -77,8 +78,9 @@ def models_with_runs(results_dir: Path) -> tuple[set[str], set[str]]:
 
 
 def plain(name: str) -> str:
-    """"gemma4:e4b" and "google/gemma-4-E4B-it" name the same model; without punctuation one contains the other."""
-    return re.sub(r"[^a-z0-9]", "", name.lower())
+    """Ollama's "gemma4:e4b" and Hugging Face's "google/gemma-4-E4B-it" both become "gemma4e4b"."""
+    name = re.sub(r"-(it|instruct)$", "", name.lower().split("/")[-1])
+    return re.sub(r"[^a-z0-9]", "", name)
 
 
 def can_run(model: dict) -> bool:
@@ -139,7 +141,7 @@ def scan(openrouter: list[dict], hugging_face: list[dict], tested: tuple[set[str
         created = datetime.fromisoformat(model["createdAt"])
         age = (now - created).days
         if (is_release(model) and (days is None or age <= days) and model["id"] not in on_openrouter
-                and not any(plain(name) in plain(model["id"]) for name in local)):
+                and plain(model["id"]) not in {plain(name) for name in local}):
             open_weights[model["id"]] = {"id": model["id"], "released": created.date().isoformat(), "age_days": age,
                                          "likes": model["likes"], "task": model["pipeline_tag"]}
     return {"days": days, "openrouter": new, "openrouter_older": len(rows) - len(new),

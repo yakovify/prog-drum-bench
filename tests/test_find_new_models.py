@@ -42,15 +42,19 @@ def test_notes_name_the_flags_a_run_needs():
 def test_open_weights_skip_copies_and_known_models():
     models = [_weights("b/real"), _weights("b/real"), _weights("b/unnoticed", likes=3),
               _weights("b/real-gguf", tags=["gguf"]), _weights("b/real-awq", tags=["base_model:quantized:b/real"]),
-              _weights("google/gemma-4-E4B-it"), _weights("b/hosted"), _weights("b/old", day="2026-10-01")]
+              _weights("google/gemma-4-E4B-it"), _weights("google/gemma-4-E4B-it-v2"),
+              _weights("b/hosted"), _weights("b/old", day="2026-10-01")]
     report = scan([_hosted("b/hosted-id", hugging_face_id="b/hosted")], models, (set(), {"gemma4:e4b"}), 30, NOW)
-    assert _ids(report["open_weights"]) == ["b/real"]
+    assert _ids(report["open_weights"]) == ["b/real", "google/gemma-4-E4B-it-v2"]
 
 
-def test_partial_runs_do_not_count_as_tested(tmp_path):
+def test_partial_and_failed_runs_do_not_count_as_tested(tmp_path):
     for name, adapter, model, done in [("1", "openrouter", "a/full", 20), ("2", "openrouter", "a/partial", 2),
-                                       ("3", "openai", "gpt-audio-1.5", 20), ("4", "local", "gemma4:e4b", 20)]:
+                                       ("3", "openai", "gpt-audio-1.5", 20), ("4", "local", "gemma4:e4b", 20),
+                                       ("5", "openrouter", "a/failed", 20)]:
         (tmp_path / name).mkdir()
         (tmp_path / name / "run.json").write_text(json.dumps(
             {"adapter": {"adapter": adapter, "model": model}, "n_items": 20, "n_items_completed": done}))
+    (tmp_path / "5/items/p01__full_mix").mkdir(parents=True)
+    (tmp_path / "5/items/p01__full_mix/error.txt").write_text("HTTP 404")
     assert models_with_runs(tmp_path) == ({"a/full", "openai/gpt-audio-1.5"}, {"gemma4:e4b"})
