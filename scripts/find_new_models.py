@@ -135,7 +135,8 @@ def scan(openrouter: list[dict], hugging_face: list[dict], tested: tuple[set[str
     rows.sort(key=lambda row: (row["age_days"], row["id"]))
     new = [row for row in rows if days is None or row["age_days"] <= days]
 
-    on_openrouter = {model.get("hugging_face_id") for model in openrouter if can_run(model)}
+    on_openrouter = {model.get("hugging_face_id") for model in openrouter
+                     if can_run(model) or model["id"] in hosted}
     open_weights = {}  # keyed by id, because a model can be in both task lists
     for model in hugging_face:
         created = datetime.fromisoformat(model["createdAt"])

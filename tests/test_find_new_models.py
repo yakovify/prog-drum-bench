@@ -44,10 +44,11 @@ def test_open_weights_skip_copies_and_known_models():
     models = [_weights("b/real"), _weights("b/real"), _weights("b/unnoticed", likes=3),
               _weights("b/real-gguf", tags=["gguf"]), _weights("b/real-awq", tags=["base_model:quantized:b/real"]),
               _weights("google/gemma-4-E4B-it"), _weights("google/gemma-4-E4B-it-v2"),
-              _weights("b/hosted"), _weights("b/old", day="2026-10-01")]
+              _weights("b/hosted"), _weights("b/tested"), _weights("b/old", day="2026-10-01")]
     hosted = [_hosted("b/hosted-id", hugging_face_id="b/hosted"),
-              _hosted("b/real-id:batch", hugging_face_id="b/real", endpoints=["/api/v1/batches"])]
-    report = scan(hosted, models, (set(), {"gemma4:e4b"}), 30, NOW)
+              _hosted("b/real-id:batch", hugging_face_id="b/real", endpoints=["/api/v1/batches"]),
+              _hosted("b/tested-id", hugging_face_id="b/tested", endpoints=["/api/v1/batches"])]
+    report = scan(hosted, models, ({"b/tested-id"}, {"gemma4:e4b"}), 30, NOW)
     assert _ids(report["open_weights"]) == ["b/real", "google/gemma-4-E4B-it-v2"]
 
 
