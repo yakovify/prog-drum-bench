@@ -4,7 +4,8 @@
     python -m http.server -d _site        # then open http://localhost:8000
 
 Everything on the site comes from results/, dataset/, SPEC.md and docs/RUN_NOTES.md, so nothing is copied by hand and the
-output folder is never committed. The page itself carries only the scores. The answers for a passage and
+output folder is never committed. Scores are calculated from the raw answers of each run, and a run with
+broken files stops the build, so the page that is online stays as it was. The page itself carries only the scores. The answers for a passage and
 its audio are separate files that the browser downloads when a visitor asks for them:
 
     index.html            the page + scores (from site/index.html)
@@ -32,13 +33,15 @@ import soundfile as sf
 # project root is before `import benchmark...` works.
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from benchmark.charts import collect_chart_data, render_svg  # noqa: E402
 from benchmark.generate import CONDITIONS  # noqa: E402
 from benchmark.paths import DATASET_DIR, RESULTS_DIR  # noqa: E402
+from benchmark.recorded import BadRun, read_json, score_answer  # noqa: E402
 from benchmark.repeats import collect, summarize  # noqa: E402
+from benchmark.safe_read import read_text  # noqa: E402
 from graders.config import GRADER_VERSION, ONSET_TOL_S, PRIMARY_CLASS_MAP, SCORED_CLASSES  # noqa: E402
 from graders.hits import _times_by_class  # noqa: E402
 from graders.matching import match_events  # noqa: E402
-from viewer.build_charts import collect_chart_data, render_svg  # noqa: E402
 
 SITE_DIR = ROOT / "site"
 SITE_URL = "https://yakovify.github.io/prog-drum-bench/"
@@ -69,7 +72,7 @@ def left_out(groups: dict[str, list[Path]], results_dir: Path) -> list[str]:
 
 def _run_entry(run_dir: Path) -> dict:
     """What the page needs to link to one run folder, plus the agent's time and cost if it has any."""
-    harness = json.loads((run_dir / "run.json").read_text())["adapter"].get("harness") or {}
+    harness = read_json(run_dir / "run.json")["adapter"].get("harness") or {}
     entry = {"id": run_dir.name}
     if harness:
         entry["wall_s"] = harness.get("wall_clock_s")
@@ -80,7 +83,7 @@ def _run_entry(run_dir: Path) -> dict:
 def complete_runs(groups: dict[str, list[Path]], items: list[str]) -> dict[str, list[Path]]:
     """Only the runs that answered every item. `collect` lets partial baseline runs through (--limit, --passages)."""
     kept = {label: [run_dir for run_dir in run_dirs
-                    if all((run_dir / "items" / item / "scores.json").is_file() for item in items)]
+                    if all((run_dir / "items" / item / "raw_response.txt").is_file() for item in items)]
             for label, run_dirs in groups.items()}
     return {label: run_dirs for label, run_dirs in kept.items() if run_dirs}
 
@@ -130,11 +133,10 @@ def _hits(gt_events: list[dict], events: list[dict]) -> list[list]:
 
 
 def _answer(item_dir: Path, gt: dict) -> dict:
-    """One model's answer to one item, with the scores the grader gave it."""
-    headline = json.loads((item_dir / "scores.json").read_text())["headline"]
+    """One model's answer to one item, with the scores the grader gives it."""
+    prediction, scores = score_answer(gt["passage_id"], read_text(item_dir / "raw_response.txt"))
+    headline = scores["headline"]
     answer = {"scores": {metric: round(headline[metric], 4) for metric in METRICS if headline.get(metric) is not None}}
-    prediction_path = item_dir / "prediction.json"
-    prediction = json.loads(prediction_path.read_text()) if prediction_path.exists() else None
     if prediction:
         answer.update(tempo=prediction.get("tempo_bpm"), bars=_bars(prediction.get("bars", [])),
                       hits=_hits(gt["events"], prediction.get("events", [])))
@@ -217,7 +219,7 @@ def write_mp3(wav: Path, mp3: Path) -> None:
 
 
 def _json(data) -> str:
-    return json.dumps(data, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
 
 
 def build(out: Path, audio: bool = True) -> None:
@@ -259,13 +261,14 @@ def build(out: Path, audio: bool = True) -> None:
         version.update(path.read_bytes())
     spec_log, results = _changelog_html(models)
     page = (SITE_DIR / "index.html").read_text(encoding="utf-8")
-    for placeholder, value in {
+    values = {
         "{{DATA}}": _json({"models": models, "passages": passages}).replace("<", "\\u003c"),
         "{{RUN_NOTES}}": run_notes_html((ROOT / "docs" / "RUN_NOTES.md").read_text(encoding="utf-8")),
         "{{SPEC_CHANGELOG}}": spec_log, "{{RESULTS_LOG}}": results, "{{URL}}": SITE_URL,
         "{{GRADER}}": GRADER_VERSION.rsplit("grader.", 1)[-1], "{{V}}": version.hexdigest()[:10],
-    }.items():
-        page = page.replace(placeholder, value)
+    }
+    # All in one pass, so a model name that looks like a placeholder is not filled in.
+    page = re.sub("|".join(map(re.escape, values)), lambda match: values[match[0]], page)
     (out / "index.html").write_text(page, encoding="utf-8")
 
 
@@ -273,7 +276,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build the results website.")
     parser.add_argument("--out", type=Path, default=ROOT / "_site", help="output folder (replaced on every build)")
     args = parser.parse_args()
-    build(args.out)
+    try:
+        build(args.out)
+    except BadRun as error:
+        raise SystemExit(f"ERROR: {error}")
     size = sum(path.stat().st_size for path in args.out.rglob("*") if path.is_file())
     print(f"wrote {args.out} ({size / 1e6:.1f} MB; index.html {(args.out / 'index.html').stat().st_size / 1e3:.0f} kB)")
 

@@ -78,7 +78,7 @@ More in [SPEC.md §10](SPEC.md).
 | read this | for |
 |---|---|
 | [docs/RUN_NOTES.md](docs/RUN_NOTES.md) | how the recorded runs were made and what we saw in them |
-| [docs/USAGE.md](docs/USAGE.md) | running models, scoring your own, viewer and website, benchmark versions, re-rendering the audio |
+| [docs/USAGE.md](docs/USAGE.md) | running models, scoring your own, the website, benchmark versions, re-rendering the audio |
 | [docs/CODE_TOUR.md](docs/CODE_TOUR.md) | repository layout, reading order, vocabulary |
 | [SPEC.md](SPEC.md) | the full definition: tasks, schemas, scoring rules |
 | [dataset/README.md](dataset/README.md) | dataset card |

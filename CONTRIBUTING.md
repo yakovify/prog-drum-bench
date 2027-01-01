@@ -23,28 +23,27 @@ Tests must pass before a pull request is merged. CI runs the same command.
    folder contains an `error.txt`. Do not submit partial runs.
 3. Three runs of the same config are better than one, because the tables then report mean ± sd.
    `scripts/repeat_runs.sh` runs several in a row.
-4. [Rebuild the tables and viewer](#rebuild-the-tables-and-viewer).
+4. [Rebuild the tables](#rebuild-the-tables).
 5. Open a pull request with the new `results/<run>/` directories, unedited, in one commit and the rebuilt files
    in another. Say in the description which flags you used (reasoning effort, max tokens, temperature).
 
 The run directory holds the prompt, the raw responses, usage and cost. It never holds your API key.
 
-## Rebuild the tables and viewer
+## Rebuild the tables
 
-Do this after adding a run. It makes no API calls. The viewer step needs `ffmpeg` on your PATH.
+Do this after adding a run. It makes no API calls.
 
 ```bash
 .venv/bin/python -m benchmark.repeats      # results/REPEATS.md and results/repeats.json
-.venv/bin/python viewer/build_viewer.py    # viewer/progdrumbench_viewer.html
 .venv/bin/python -m pytest
 ```
+
+The tables and the website calculate every score from the raw answers. The tests fail when a score saved in a run
+folder is different, when a run has broken files or symbolic links, or when the tables were not rebuilt.
 
 The [results website](https://yakovify.github.io/prog-drum-bench/) and the chart in the README pick up new runs by
 themselves after the merge. If a run needed special settings or showed something the scores do not, add a line to
 [docs/RUN_NOTES.md](docs/RUN_NOTES.md), which the website also shows.
-
-The viewer file can change even when no run was added, because `ffmpeg` versions encode the audio slightly
-differently. Commit it only together with new runs or a viewer change.
 
 ## Change the code
 

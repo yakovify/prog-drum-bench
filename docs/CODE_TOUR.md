@@ -12,7 +12,6 @@ models/         one adapter per model or baseline
 dataset/        manifest.json + passages/<id>/{gt.json, *.mid, *.wav}
 results/        one folder per recorded run
 schema/         JSON Schemas for the model output and the ground truth
-viewer/         builds the single-file HTML viewer
 site/           builds the results website
 tests/          pytest suite
 docs/           usage guide, run notes, code tour, harness protocol
@@ -30,8 +29,9 @@ reading the files in the same order is the easiest way in:
 | 5 | `benchmark/runner.py` | plays every audio file to a model, saves its answer, scores it |
 | 6 | `benchmark/normalize.py` | cleans up a model's raw text answer into the expected JSON |
 | 7 | `graders/score.py` | scores one answer; uses `tempo.py`, `meter.py`, `hits.py`, `matching.py` |
-| 8 | `benchmark/repeats.py` | combines repeated runs into mean ± sd tables |
-| 9 | `viewer/build_viewer.py` | packs everything into one HTML page |
+| 8 | `benchmark/recorded.py` | checks a recorded run and scores it again from the raw answers |
+| 9 | `benchmark/repeats.py` | combines repeated runs into mean ± sd tables |
+| 10 | `site/build_site.py` | builds the results website; the README chart comes from `benchmark/charts.py` |
 
 Words used everywhere: a **passage** is one piece of music; a **condition** is how it is rendered
 (`isolated_drums` or `full_mix`); an **item** is one audio file (passage + condition); an **adapter** is the

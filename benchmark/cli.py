@@ -102,7 +102,7 @@ def cmd_run(args) -> int:
     from models.openai_audio import MissingAPIKey
     from models.openrouter import MissingOpenRouterKey
     from models.registry import make_adapter
-    from .runner import load_items, run
+    from .runner import CostCapError, load_items, run
     try:
         adapter = make_adapter(args.model, model_id=args.model_id, pred_dir=args.pred_dir, label=args.label,
                                meta=args.meta,
@@ -119,8 +119,12 @@ def cmd_run(args) -> int:
         return 2
     if args.limit:
         items = items[: args.limit]
-    out_dir = run(adapter, items, Path(args.out) if args.out else None, args.label, args.max_cost,
-                  args.bench_version)
+    try:
+        out_dir = run(adapter, items, Path(args.out) if args.out else None, args.label, args.max_cost,
+                      args.bench_version)
+    except CostCapError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
     run_meta = json.loads((out_dir / "run.json").read_text())
     print(f"\nresults: {out_dir}  cost: ${run_meta.get('total_cost_usd')}  {run_meta.get('stopped') or ''}\n")
     print((out_dir / "summary.md").read_text().split("## Items")[0])  # only the aggregate table
@@ -129,8 +133,13 @@ def cmd_run(args) -> int:
 
 def cmd_grade(args) -> int:
     """Score a finished run again with the current graders (no model calls)."""
+    from .recorded import BadRun
     from .runner import regrade
-    out_dir = regrade(Path(args.run_dir))
+    try:
+        out_dir = regrade(Path(args.run_dir))
+    except BadRun as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 1
     print((out_dir / "summary.md").read_text())
     return 0
 
@@ -174,7 +183,7 @@ def main(argv=None) -> int:
                      help="benchmark version: prompt + conditions (benchmark/versions.py)")
     run.add_argument("--conditions", nargs="*", choices=list(CONDITIONS))
     run.add_argument("--limit", type=int)
-    run.add_argument("--max-cost", type=float, help="stop the run once reported cost (USD) reaches this")
+    run.add_argument("--max-cost", type=float, help="stop the run once reported cost (USD) reaches this; refused for openai, which reports no cost")
     run.add_argument("--out")
     run.set_defaults(command=cmd_run)
 

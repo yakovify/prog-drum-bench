@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 
-from viewer.build_charts import METRICS, collect_chart_data, parse_config_label, render_svg
+from benchmark.charts import METRICS, collect_chart_data, parse_config_label, render_svg
 
 
 def test_parse_config_label():
