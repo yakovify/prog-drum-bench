@@ -26,8 +26,8 @@ The correct answers are exact and the graders are deterministic, with no AI judg
 
 The idea came from [Counting Dance of Eternity](https://www.youtube.com/watch?v=vswDu3IlUbg), a three-minute
 clip in which drummer Mike Portnoy counts through Dream Theater's "The Dance of Eternity" from a handwritten
-chart of its meter changes, and still loses his place. This benchmark asks whether a model can follow rhythms like
-that by ear. Its passages are original and contain no Dream Theater music.
+chart of its meter changes. This benchmark asks whether a model can follow rhythms like that by ear. Its passages
+are original and contain no Dream Theater music.
 
 ## Quick start
 
