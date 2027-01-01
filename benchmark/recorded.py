@@ -106,6 +106,8 @@ def check_run(run_dir: Path) -> list[str]:
     if problem:
         return [problem]
 
+    if not (run_dir / "items").is_dir():
+        return ["the items folder is missing"]
     version = read_json(run_dir / "run.json").get("bench_version", DEFAULT_VERSION)
     if version not in VERSIONS:
         return [f"run.json: unknown benchmark version {version!r}"]

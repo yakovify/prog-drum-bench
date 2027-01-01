@@ -148,10 +148,11 @@ def run(adapter: Adapter, items: list[Item], out_dir: Path | None = None, tag: s
     version:      the benchmark version `items` were loaded with (see benchmark/versions.py).
 
     tag:          optional label for the directory name (default: the model name).
-    max_cost_usd: stop early once the cost reported by the provider reaches this amount. Raises CostCapError,
+    max_cost_usd: stop early once the cost reported by the provider reaches this amount, or when an answer
+                  comes without a cost. Raises CostCapError,
                   before any call is made, when the adapter does not report costs: the limit would never be reached.
     """
-    if max_cost_usd is not None and not adapter.reports_cost:
+    if max_cost_usd is not None and not (adapter.free or adapter.reports_cost):
         raise CostCapError(f"the {adapter.name!r} adapter does not report what its calls cost, so a cost limit cannot "
                            "stop it. Use --model openrouter, or drop --max-cost and keep the run small with --limit")
     now = _now_utc()
@@ -182,7 +183,12 @@ def run(adapter: Adapter, items: list[Item], out_dir: Path | None = None, tag: s
         row, meta = _run_item(adapter, item, out_dir / "items" / f"{item.passage_id}__{item.condition}", version)
         rows.append(row)
         model_versions.add(str(meta["model_version"] or ""))
-        total_cost += float((meta.get("response_meta") or {}).get("cost_usd") or 0.0)
+        cost = (meta.get("response_meta") or {}).get("cost_usd")
+        total_cost += float(cost or 0.0)
+        if max_cost_usd is not None and not adapter.free and cost is None and not meta["error"]:
+            stopped = f"no cost was reported for item {len(rows)}, so the cost cap ${max_cost_usd} cannot be checked"
+            print(f"STOP: {stopped}", flush=True)
+            break
 
     run_meta["finished_utc"] = _now_utc().isoformat()
     run_meta["total_cost_usd"] = round(total_cost, 6)

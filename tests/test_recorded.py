@@ -11,9 +11,9 @@ from benchmark import harness, repeats
 from benchmark.normalize import normalize
 from benchmark.paths import RESULTS_DIR
 from benchmark.recorded import BadRun, check_run, score_differences
-from benchmark.runner import CostCapError, regrade, run
+from benchmark.runner import CostCapError, load_items, regrade, run
 from benchmark.safe_read import UnsafeFile
-from models.base import Adapter
+from models.base import Adapter, AdapterResult
 from models.registry import make_adapter
 
 from .conftest import ROOT
@@ -81,6 +81,7 @@ def _edit(path, **changes):
     (lambda run: (run / "run.json").write_text("{"), "run.json"),
     (lambda run: _edit(run / ITEM / "meta.json", response_meta={"latency_s": -1}), "latency_s"),
     (lambda run: (run / ITEM / "raw_response.txt").unlink(), "raw_response.txt"),
+    (lambda run: shutil.rmtree(run / "items"), "items folder is missing"),
     (lambda run: (run / "items" / "p99__full_mix").mkdir(), "not an item"),
 ])
 def test_broken_runs_are_refused(run_copy, damage, message):
@@ -136,6 +137,11 @@ def test_file_adapter_refuses_linked_answers(tmp_path):
     (tmp_path / "answers" / "p01_44_basic__full_mix.json").symlink_to(tmp_path / "secret")
     with pytest.raises(UnsafeFile):
         make_adapter("file", pred_dir=tmp_path / "answers")
+    (tmp_path / "answers" / "p01_44_basic__full_mix.json").unlink()
+    make_adapter("file", pred_dir=tmp_path / "answers")
+    (tmp_path / "linked").symlink_to(tmp_path / "answers")
+    with pytest.raises(UnsafeFile):
+        make_adapter("file", pred_dir=tmp_path / "linked")
 
 
 def test_cost_limit_is_refused_when_costs_are_unknown(tmp_path, monkeypatch, capsys):
@@ -149,6 +155,19 @@ def test_cost_limit_is_refused_when_costs_are_unknown(tmp_path, monkeypatch, cap
     with pytest.raises(CostCapError):  # a new adapter is refused until it says that it reports costs
         run(Adapter(), [], out, max_cost_usd=1.0)
     run(make_adapter("constant"), [], out, max_cost_usd=1.0)
+
+
+@pytest.mark.parametrize("cost, n_answered", [(None, 1), (0.0, 2)])
+def test_a_limited_run_stops_when_an_answer_has_no_cost(tmp_path, cost, n_answered):
+    class Paid(Adapter):
+        reports_cost = True
+
+        def predict(self, item):
+            return AdapterResult("{}", "paid", None, response_meta={"cost_usd": cost})
+
+    out = run(Paid(), load_items(["p01_44_basic"]), tmp_path / "out", max_cost_usd=1.0)
+    saved = json.loads((out / "run.json").read_text())
+    assert saved["n_items_completed"] == n_answered and bool(saved["stopped"]) == (cost is None)
 
 
 @pytest.mark.parametrize("number", ["NaN", "Infinity", "1e999", '"nan"', "1" + "0" * 400])
