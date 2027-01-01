@@ -3,7 +3,7 @@
 
     python3 scripts/find_new_models.py             # models released in the last 30 days
     python3 scripts/find_new_models.py --days 8    # for a weekly job
-    python3 scripts/find_new_models.py --all       # every untested model, however old
+    python3 scripts/find_new_models.py --all       # no age limit
     python3 scripts/find_new_models.py --json      # the same report for another program
 
 It looks in two places: OpenRouter (the `openrouter` adapter can run these right away) and Hugging Face (open
@@ -87,7 +87,7 @@ def can_run(model: dict) -> bool:
     """True if the openrouter adapter can send this model a WAV and get text back."""
     model_id = model["id"]
     modalities = model["architecture"]
-    return ("audio" in modalities["input_modalities"]
+    return ({"audio", "text"} <= set(modalities["input_modalities"])  # the prompt is text
             and "text" in modalities["output_modalities"]
             # Batch-only variants ("...:batch") do not offer the endpoint that the adapter calls.
             and "/api/v1/chat/completions" in model.get("endpoints", ["/api/v1/chat/completions"])
@@ -171,7 +171,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     period = parser.add_mutually_exclusive_group()
     period.add_argument("--days", type=int, default=30, help="how far back to look (default 30)")
-    period.add_argument("--all", action="store_true", help="list every untested model, however old")
+    period.add_argument("--all", action="store_true", help="no age limit")
     parser.add_argument("--json", action="store_true", help="print JSON instead of a table")
     args = parser.parse_args()
     try:

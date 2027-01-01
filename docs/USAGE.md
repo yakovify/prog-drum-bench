@@ -67,11 +67,12 @@ To add your run to this repository, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 ## Find new models to run
 
 ```bash
-python3 scripts/find_new_models.py            # untested models from the last 30 days; --all for every one
+python3 scripts/find_new_models.py            # untested models from the last 30 days; --all for any age
 ```
 
 It lists audio models on OpenRouter, and open-weight ones trending on Hugging Face, that have no complete run in
-`results/`. It needs no packages and no key, and it starts no runs.
+`results/`. It needs no packages and no key, and it starts no runs. The Hugging Face part is not complete, even with
+`--all`: it covers the 100 models trending now for each task and skips those with fewer than 50 likes.
 
 The [find-new-models skill](../.agents/skills/find-new-models/SKILL.md) adds the judgement: it checks the
 candidates, looks for models the script cannot see and recommends what to run first. Ask your coding agent to "run

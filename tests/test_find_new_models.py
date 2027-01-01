@@ -25,6 +25,7 @@ def _ids(rows):
 
 def test_keeps_only_untested_models_the_adapter_can_call():
     models = [_hosted("a/new"), _hosted("a/tested"), _hosted("a/no-audio", inputs=("text",)),
+              _hosted("a/no-text", inputs=("audio",)),
               _hosted("a/image-maker", outputs=("image",)), _hosted("a/new:batch", endpoints=["/api/v1/batches"]),
               _hosted("~a/latest"), _hosted("openrouter/auto", price="-1"), _hosted("google/lyria-4"),
               _hosted("a/old", day="2026-10-01")]
