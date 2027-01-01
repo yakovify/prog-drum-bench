@@ -73,11 +73,11 @@ python3 scripts/find_new_models.py            # untested models from the last 30
 It lists audio models on OpenRouter, and open-weight ones trending on Hugging Face, that have no complete run in
 `results/`. It needs no packages and no key, and it starts no runs.
 
-The [find-new-models skill](../.claude/skills/find-new-models/SKILL.md) adds the judgement: it checks the
-candidates, looks for models the script cannot see and recommends what to run first. In Claude Code, type
-`/find-new-models`; with another agent, ask it to follow that file. To get a weekly report, schedule the prompt
-"Run the find-new-models skill for the last 8 days" in an environment that can reach `openrouter.ai` and
-`huggingface.co`.
+The [find-new-models skill](../.agents/skills/find-new-models/SKILL.md) adds the judgement: it checks the
+candidates, looks for models the script cannot see and recommends what to run first. Ask your coding agent to "run
+the find-new-models skill". Agents that read `.agents/skills/`, such as Codex, load it by themselves; Claude Code
+does not, but finds it through [AGENTS.md](../AGENTS.md). To get a weekly report, schedule the prompt "Run the
+find-new-models skill for the last 8 days" in an environment that can reach `openrouter.ai` and `huggingface.co`.
 
 ## Other commands
 

@@ -30,8 +30,8 @@ The WAVs are committed, so none of this needs FluidSynth. Real models need `OPEN
 - `results/<run>/`: `run.json`, `summary.json`, `items/<passage>__<condition>/`
 - `site/`: the results website. `build_site.py` writes `_site/` (git-ignored); `app.js` draws the page. Rebuild and
   open it in a browser after changing either
-- `.claude/skills/find-new-models/SKILL.md`: how to check for new models and report them. Follow it when asked what
-  to benchmark next, whichever agent you are
+- `.agents/skills/find-new-models/SKILL.md`: how to check for new models and report them. Read and follow it when
+  asked which models are new or what to benchmark next, even if your skill list does not show it
 - `schema/`: JSON Schemas for model output and ground truth
 
 ## Add a model adapter
