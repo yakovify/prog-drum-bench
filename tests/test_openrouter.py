@@ -60,6 +60,27 @@ def test_non_retryable_and_error_in_200(monkeypatch, tmp_path):
     assert not s1["parse_ok"] and s2["parse_ok"] and len(seen) == 3
 
 
+@needs_audio
+def test_key_in_provider_error_is_redacted(monkeypatch, tmp_path, capsys):
+    from benchmark.runner import load_items, run
+    ad, _ = _adapter(monkeypatch, [(401, {"error": {"code": 401, "message": f"bad key {FAKE_KEY}"}})])
+    out = run(ad, load_items(["p01_44_basic"], ["isolated_drums"]), tmp_path / "r")
+    assert "[REDACTED]" in (out / "items/p01_44_basic__isolated_drums/error.txt").read_text()
+    for f in out.rglob("*"):
+        if f.is_file():
+            assert FAKE_KEY not in f.read_text(errors="ignore"), f
+    assert FAKE_KEY not in capsys.readouterr().out
+
+
+def test_redact(monkeypatch):
+    from benchmark.redact import redact
+    monkeypatch.setenv("OPENAI_API_KEY", "custom-format-key\n")
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    assert redact("x custom-format-key y") == "x [REDACTED] y"
+    assert redact(f"cut short: {FAKE_KEY[:16]}") == "cut short: [REDACTED]"
+    assert redact("HTTP 429: risk-adjusted task-based limit") == "HTTP 429: risk-adjusted task-based limit"
+
+
 def test_missing_key(monkeypatch):
     from models.openrouter import MissingOpenRouterKey, OpenRouterAdapter
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)

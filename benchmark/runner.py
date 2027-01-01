@@ -36,6 +36,7 @@ from .generate import sha256_file
 from .normalize import normalize
 from .paths import DATASET_DIR, MANIFEST_PATH, RESULTS_DIR, ROOT
 from .recorded import BadRun, check_run, score_run
+from .redact import redact
 from .versions import DEFAULT_VERSION, VERSIONS
 
 TZ = dt.timezone(dt.timedelta(hours=2))  # used for directory names; metadata timestamps are in UTC
@@ -116,8 +117,8 @@ def _run_item(adapter: Adapter, item: Item, item_dir: Path, version: str) -> tup
     except Exception as exception:
         raw = ""
         meta = {"model_id": adapter.describe().get("model", adapter.name), "model_version": None}
-        error = f"{type(exception).__name__}: {exception}"
-        (item_dir / "error.txt").write_text(traceback.format_exc())
+        error = redact(f"{type(exception).__name__}: {exception}")
+        (item_dir / "error.txt").write_text(redact(traceback.format_exc()))
     (item_dir / "raw_response.txt").write_text(raw)
 
     prediction, report = _normalize_response(raw, error)
