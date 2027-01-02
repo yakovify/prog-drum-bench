@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.7-flash",
+ "model_version": "google/gemini-3.7-flash",
+ "request": {
+  "model": "google/gemini-3.7-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798903979-VUoCn9tUaLa9WaX94axz",
+  "created": 1798903979,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 821,
+   "completion_tokens": 2561,
+   "total_tokens": 3382,
+   "cost": 0.020439,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 398,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.020439,
+    "upstream_inference_prompt_cost": 0.0012315,
+    "upstream_inference_completions_cost": 0.0192075
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 726,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.020439,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 9.971
+   }
+  ],
+  "latency_s": 9.971,
+  "reasoning": "**Analyzing the Drum Beat**\n\nI'm currently dissecting the audio to pinpoint the precise tempo and bar structure. My focus is on identifying the initial beat at approximately 0.000s and then meticulously charting the intervals for each subsequent beat and bar.\n\n**Refining the Beat Structure**\n\nI've successfully identified a tempo of approximately 130 BPM and a 4/4 time signature. I'm currently refining the exact placement of each beat and instrument hit within the bars, cross-referencing the kick, snare, and hi-hat patterns.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p02_68/full_mix.wav",
+ "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:32:59.860200+00:00",
+ "error": null
+}

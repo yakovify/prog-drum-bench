@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904209-HwzVWXsF3oacBX2n98FL",
+  "created": 1798904209,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 881,
+   "completion_tokens": 5025,
+   "total_tokens": 5906,
+   "cost": 0.039009,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.039009,
+    "upstream_inference_prompt_cost": 0.0013215,
+    "upstream_inference_completions_cost": 0.0376875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3107,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.039009,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 18.326
+   }
+  ],
+  "latency_s": 18.326,
+  "reasoning": "**Analyzing Drum Beat**\n\nI'm currently focusing on dissecting the drum beat within the provided audio. My initial steps involve establishing the tempo and identifying the precise timing of the kick and snare patterns. I'll also be noting the entry of other instruments like the guitar.\n\n**Refining Tempo Analysis**\n\nI'm refining my tempo calculations, now convinced we're around 130 BPM based on the consistent bar lengths of approximately 1.85 seconds. I've identified the precise start of each bar and am now cross-referencing these points with the initial prominent kick and hi-hat hits.\n\n**Confirming Eighth Note Hi-Hats**\n\nI've confirmed the presence of hi-hats playing on eighth notes throughout the clip. My analysis indicates a consistent pattern, with hi-hats occurring on both the on and off-beats, adding to the rhythmic complexity alongside the kick and snare.\n\n**Verifying Kick Drum Patterns**\n\nI'm meticulously re-examining the kick drum hits, especially around the 1.154 and 1.615 second marks. My initial assessment of a standard rock beat seems to hold, with clear kick hits at 0.000 and 0.923 within the first bar, and I'm confirming no additional kicks interfere with the eighth-note hi-hats.\n\n**Investigating Drum Fills**\n\nI've been scrutinizing bar 4, from 5.538 to 7.385 seconds, specifically looking for any fills. My current analysis points to a snare hit at 6.923, potentially followed by a tom or kick hit at 7.154, suggesting a possible fill structure.\n\n**Recalculating Tempo**\n\nI'm now re-evaluating the exact BPM, questioning if 130 is precise. By examining the end of bar 8 at 14.769 seconds and bar 9 at 16.615 seconds, alongside snare hits throughout, I'm attempting to pinpoint a more accurate tempo.\n\n**Confirming Kick Pattern**\n\nI'm confirming the kick drum pattern. It consistently hits on beats 1 and 3 in each bar, with no off-beat kicks detected. Bar 5 starts with a kick and crash cymbal, and the final hit of the track is also a kick with a cymbal.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p05_78_223/full_mix.wav",
+ "audio_sha256": "3fb028ff234610ff55cdea5537809e3b9280ec5af75e5881cdccb21000eeac09",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:36:49.032821+00:00",
+ "error": null
+}

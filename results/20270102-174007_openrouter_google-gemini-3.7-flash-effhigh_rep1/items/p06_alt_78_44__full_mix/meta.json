@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.7-flash",
+ "model_version": "google/gemini-3.7-flash",
+ "request": {
+  "model": "google/gemini-3.7-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798905085-yCR5zoruMXwuGPadhKub",
+  "created": 1798905085,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 930,
+   "completion_tokens": 11598,
+   "total_tokens": 12528,
+   "cost": 0.08838,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 507,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.08838,
+    "upstream_inference_prompt_cost": 0.001395,
+    "upstream_inference_completions_cost": 0.086985
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 9741,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.08838,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 47.106
+   }
+  ],
+  "latency_s": 47.106,
+  "reasoning": "**Analyzing the Beat**\n\nI'm currently dissecting the provided audio, focusing on its fundamental rhythmic elements. My immediate task is to pinpoint the tempo and ascertain the time signature by carefully listening to the initial beat markers and counting the pulse. This forms the bedrock of the transcription.\n\n**Confirming the Tempo**\n\nI've refined my analysis, focusing on the interplay of kick and snare. My current hypothesis points to a steady 4/4 time signature at approximately 101 BPM. I'm now meticulously verifying these timings against the sonic events in the audio.\n\n**Refining the Tempo**\n\nI'm meticulously re-evaluating the BPM. While 101 BPM initially seemed accurate based on bar lengths, a closer examination of specific hits, particularly the snare and hi-hat timings, suggests a slight deviation. I am now calculating exact beat durations to confirm if it's precisely 101, or perhaps 100 or 102 BPM, and also assessing the hi-hat pattern for eighth or sixteenth notes.\n\n**Pinpointing the Kick**\n\nI'm now intensely focused on the kick drum pattern within the first bar. My analysis has revealed a more complex rhythm than initially assumed, with kicks appearing on beats 1, 3, and what seems to be the \"and\" of 3, alongside snare hits on beats 2 and 4. I'm confirming these precisely.\n\n**Assessing Kick Patterns**\n\nI'm now meticulously examining the kick drum placement across several bars. While the initial analysis suggested a consistent pattern, I'm verifying if the kick on the \"and\" of beat 3 is present in every bar or if variations occur. I'm also assessing the overall density of kicks throughout the clip.\n\n**Verifying the Tempo**\n\nI've conducted a precise BPM calculation based on bar timings. The final hit aligns perfectly with a 101 BPM tempo, confirming my earlier hypothesis. I'm now moving on to verify the exact placement of each bar and the crash cymbal.\n\n**Confirming Each Hit**\n\nI'm now cross-referencing the calculated grid times with the actual drum hits, bar by bar. My focus is on precisely noting the placement of every kick and snare within each beat subdivision across the entire provided audio segment to ensure complete accuracy.\n\n**Detailing Each Beat**\n\nI'm now methodically breaking down each bar, cross-referencing the established grid with the precise sonic events. My current focus is on the first two bars, meticulously identifying the placement of kicks, snares, and hi-hats, noting any subtle variations from expected patterns, especially the absence of a crash on beat one of bar two.\n\n**Analyzing Bar Patterns**\n\nI'm meticulously examining subsequent bars for groove consistency. Bars 2 and 3 appear to mirror the established kick and snare pattern with hi-hats on the eighth notes. However, Bar 4 shows a potential deviation, possibly a fill or a different cymbal hit on beat 1, which I'm actively scrutinizing.\n\n**Scrutinizing Bar Transitions**\n\nI'm now deeply scrutinizing the transitions between bars, specifically focusing on potential fills or variations. While bars 2 and 3 seem to follow a consistent pattern, I'm actively investigating bar 4 for any deviation and confirming if the crash cymbal on the downbeat of bar 5 is an anomaly or part of a repeating pattern.\n\n**Confirming Drum Hits**\n\nI am now meticulously cross-referencing my detailed bar analysis with the raw audio. My current focus is on verifying the precise timings of all kick and snare hits within the initial bars, ensuring no ghost notes or subtle variations have been missed. I'm also actively listening for any instances of open hi-hats or unexpected cymbal placements.\n\n**Verifying Bar Patterns**\n\nI've confirmed the consistency of the primary kick and snare pattern across the analyzed bars, noting the eighth-note hi-hats. My attention has now shifted to scrutinizing bar transitions, specifically looking for deviations or fills, and verifying the placement of crash cymbals at the beginning of bars 1, 5, and the final bar.\n\n**Re-evaluating Kick Placement**\n\nI'm now meticulously re-listening to the rhythmic structure, specifically questioning the kick drum placement. My initial thought of kicks on 1, 3, and the \"and\" of 3 may be inaccurate. I'm focusing on the gap between the snare on beat 2 and the subsequent kick to determine if it's a full beat leading to beat 3, or if the second kick actually falls on the \"and\" of beat 2.\n\n**Confirming Kick Pattern**\n\nI've precisely measured the intervals between drum hits. The timing confirms a kick pattern on beats 1, 3, and the \"and\" of 3, with snares on 2 and 4. Crucially, there are no additional kicks on the \"and\" of beats 1 or 4, nor between the snare on beat 4 and the kick on beat 1.\n\n**Investigating Hi-hat Overlap**\n\nI'm now focused on discerning whether hi-hats are present during crash cymbal hits at beats 1 and 5, and the final beat. My current hypothesis is that the hi-hats continue playing 8th notes consistently, even under the crash, as is common in sequenced MIDI tracks, but I'm meticulously listening for sonic evidence to confirm this.\n\n**Confirming Cymbal Placement**\n\nI've confirmed that the crash cymbals at the start of bars 1, 5, and the final bar replace the hi-hat, rather than playing simultaneously. This means on those beats, it's kick plus crash, and on other beats, it's kick plus hi-hat. I'm now refining the bar structures in my output.\n\n**Finalizing Timestamps**\n\nI'm now meticulously calculating the exact timestamps for all identified drum hits across the 8 bars, utilizing the confirmed 101 BPM tempo and quarter note length. My focus is on ensuring each kick, snare, and hi-hat event is accurately placed, accounting for the eighth-note hi-hat pattern and the replaced cymbal hits at the bar beginnings.\n\n**Recording Timestamps**\n\nI've now finalized the timestamps for all identified drum hits. I've meticulously recorded each kick, snare, and hi-hat event within the 8-bar sequence, ensuring precise alignment with the established 101 BPM. My output now accurately reflects the rhythm, including the eighth-note hi-hats and the distinct cymbal replacements at the bar beginnings.\n\n**Finalizing Timestamps**\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:51:25.238029+00:00",
+ "error": null
+}

@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904376-sTyaID9eqAA4GmqLf6h5",
+  "created": 1798904376,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 891,
+   "completion_tokens": 5579,
+   "total_tokens": 6470,
+   "cost": 0.043179,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 468,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.043179,
+    "upstream_inference_prompt_cost": 0.0013365,
+    "upstream_inference_completions_cost": 0.0418425
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3610,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.043179,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 18.942
+   }
+  ],
+  "latency_s": 18.942,
+  "reasoning": "**Analyzing Drum Beat**\n\nI'm currently dissecting an audio clip to extract its drum transcription. My focus is on determining the precise tempo by counting beats, and I've begun marking the initial bar starts to establish a foundational rhythm.\n\n**Refining Tempo**\n\nI've confirmed the tempo at approximately 138 BPM. My current focus is on accurately aligning the snare hits to determine the exact bar lengths and confirm if the meter is indeed 4/4.\n\n**Confirming Meter and Tempo**\n\nMy analysis confirms the tempo is precisely 138 BPM and the meter is indeed 4/4. I've meticulously identified the start of each bar and am now detailing the individual rhythmic events within each beat, down to millisecond accuracy, for a comprehensive transcription.\n\n**Detailing Rhythmic Events**\n\nI've completed the detailed transcription of individual rhythmic events, pinpointing each hit down to the millisecond. My focus is now shifting to identifying subtle variations and potential new patterns as I extend the transcription beyond the initial bars, particularly in bars 6-8, to confirm instrumental nuances like cymbal types.\n\n**Transcribing Bar Fill**\n\nI'm now precisely mapping the recent fill, identifying individual snare and tom hits, including their exact timing relative to the beat and sub-beats, and I've pinpointed the final cymbal crash and kick drum that signals the transition to the next bar.\n\n**Verifying Hi-Hat Patterns**\n\nI'm now meticulously analyzing the hi-hats across an eighth-note grid for bars 1-8. My focus is to confirm if they consistently fall on every eighth note, except where a crash cymbal on beat 1 may replace or coincide with it, and to check for potential hi-hat presence precisely at the start of each bar, alongside the kick and crash.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p10_prog_changes/isolated_drums.wav",
+ "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:39:36.331489+00:00",
+ "error": null
+}

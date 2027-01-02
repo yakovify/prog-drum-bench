@@ -1,0 +1,69 @@
+{
+ "model_id": "meta/muse-ember-1.1",
+ "model_version": "meta/muse-ember-1.1",
+ "request": {
+  "model": "meta/muse-ember-1.1",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "max"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798905141-AWe0BzEGabOvCC9Zpf29",
+  "created": 1798905141,
+  "provider": "Meta",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 628,
+   "completion_tokens": 4918,
+   "total_tokens": 5546,
+   "cost": 0.001739964,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 372,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001739964,
+    "upstream_inference_prompt_cost": 1.8664e-05,
+    "upstream_inference_completions_cost": 0.0017213
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3981,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.001739964,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 15.803
+   }
+  ],
+  "latency_s": 15.803,
+  "reasoning": "Transcribing an audio drum passage for tempo, bar structure, and time signature with pulse grouping.Checking for an audio input and noting the missing waveform data.Handling missing audio input by noting the lack of waveform data and proceeding with a placeholder response.Balancing guess strategy against random generation parameters and typical meter patterns under no audio input.Evaluating prior distributions for tempo, meter, and pattern length to choose a defensible default output.Selecting a canonical tempo and pattern to produce a sorted millisecond-precision JSON output."
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:52:21.037983+00:00",
+ "error": null
+}

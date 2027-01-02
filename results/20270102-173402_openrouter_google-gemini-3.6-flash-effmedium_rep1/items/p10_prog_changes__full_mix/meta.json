@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904395-uynIiGNsfqF92yYf1buC",
+  "created": 1798904395,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 891,
+   "completion_tokens": 3941,
+   "total_tokens": 4832,
+   "cost": 0.030894,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 468,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.030894,
+    "upstream_inference_prompt_cost": 0.0013365,
+    "upstream_inference_completions_cost": 0.0295575
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3129,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.030894,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 15.856
+   }
+  ],
+  "latency_s": 15.856,
+  "reasoning": "**Analyzing Drum Beat**\n\nI'm focusing on pinpointing the tempo of this chiptune/rock track. My current thought is to isolate the rhythmic elements to get a precise BPM measurement, essential for accurately transcribing the drum and bass.\n\n**Refining Tempo**\n\nI've confirmed the 4/4 time signature and refined the tempo estimation to 130 BPM. My current focus is meticulously aligning the identified drum hits with the beat structure derived from this tempo, ensuring precision in the rhythmic transcription.\n\n**Revisiting Tempo Precision**\n\nI'm revisiting the tempo. While 130 BPM felt right, the detailed analysis of drum hits and bar lengths suggests a slight adjustment might be needed, possibly to 132 BPM, to perfectly align all rhythmic events.\n\n**Verifying Bar Transitions**\n\nI'm now examining the precise timing of snare hits against the established tempo. The data reveals a consistent placement, reinforcing the accuracy of the 132 BPM estimation and ensuring the rhythmic transcription precisely reflects the intended groove.\n\n**Refining Beat Structure**\n\nI'm reassessing the foundational beat. The audio reveals a simpler pattern than initially assumed \u2013 primarily kick and snare on the quarter notes, with crashes marking specific downbeats. This clarifies the absence of 8th note hi-hats and guides the transcription.\n\n**Validating Drum Patterns**\n\nI'm rigorously re-examining the exact placement of drum hits against the established 130 BPM. My focus has shifted to meticulously documenting each kick, snare, and cymbal event and its precise timing, especially within fills, to ensure the rhythmic transcription is absolutely accurate.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:39:55.294551+00:00",
+ "error": null
+}

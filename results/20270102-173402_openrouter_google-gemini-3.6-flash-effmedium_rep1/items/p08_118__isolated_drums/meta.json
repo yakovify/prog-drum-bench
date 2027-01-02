@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904300-2p1cDydByAKGdR2UcDxR",
+  "created": 1798904300,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 925,
+   "completion_tokens": 7917,
+   "total_tokens": 8842,
+   "cost": 0.060765,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 502,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.060765,
+    "upstream_inference_prompt_cost": 0.0013875,
+    "upstream_inference_completions_cost": 0.0593775
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6304,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.060765,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 28.395
+   }
+  ],
+  "latency_s": 28.395,
+  "reasoning": "**Analyzing Drum Beat**\n\nI'm currently scrutinizing this ~19-second audio clip, focusing on dissecting its drum pattern. My primary goal is to establish a precise tempo by carefully counting the quarter notes and identifying the foundational beats within the recording.\n\n**Confirming Tempo**\n\nI've confirmed the tempo is 120 BPM by measuring the consistent 0.5-second intervals between quarter notes. I'm now meticulously detailing the bar structure, noting the placement of kicks, snares, and hi-hats within each 4/4 measure.\n\n**Detailing Drum Pattern**\n\nI'm currently detailing the specific placement of each drum hit across multiple bars, noting kicks, snares, and hi-hats with high precision. I'm also identifying any initial cymbal accents to fully map the groove.\n\n**Investigating Bar 8**\n\nI've identified a complex tom fill and cymbal crash occurring around 14 seconds. I'm now meticulously dissecting the precise timing of these events and questioning whether the bar concludes on beat 4 or extends into the next bar, impacting the overall rhythmic structure.\n\n**Revisiting Bar 8**\n\nI'm re-evaluating the precise rhythmic placement within bar 8. The sequence of toms and subsequent crash at 15.025 seems to indicate that 14.525 marks the beginning of beat 2, fundamentally altering my understanding of the bar's structure.\n\n**Confirming Sixteenths**\n\nI've precisely calculated sixteenth note timings and confirmed that 15.025 seconds marks beat 3 of the current bar, not beat 4. This refines my understanding of the complex tom and cymbal accents.\n\n**Re-evaluating Bar 8**\n\nI'm questioning the placement of the final crash. If 15.025s is beat 3 of the current bar, and the preceding fill consists of sixteenth notes, it implies the bar is shorter than I initially assumed. I'm now verifying if this signifies a 2/4 bar.\n\n**Defining Bar 8**\n\nI'm revising bar 8 again. Based on the sixteenth-note fill and the cymbal crash at 15.025s, the timing points to a 2/4 bar, meaning the crash lands on beat 2. I'm now checking the remaining 4 seconds for consistency.\n\n**Confirming 4/4 Meter**\n\nI've re-analyzed the latter portion of the clip, specifically the events around 15.025 seconds. My findings strongly suggest a consistent 4/4 time signature throughout the entire ~19-second piece, with no deviations. The perceived complexity in bar 8 was due to the typical placement of accents and fills within a standard bar.\n\n**Reconsidering Bar 8**\n\nI'm re-examining the hits at the 14.025-second mark in bar 8. I initially noted a kick, but I'm now scrutinizing whether a hi-hat is also present, which would significantly alter the rhythmic texture of this specific measure.\n\n**Dissecting Drum Accents**\n\nI'm meticulously re-examining the drum hits around 14.025 seconds, specifically questioning if a hi-hat accompanies the kick. My analysis suggests the fill instruments are exclusively toms, and I'm now focusing on the hi-hat's presence or absence during the backbeat snares.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p08_118/isolated_drums.wav",
+ "audio_sha256": "5280c8a619c2f0a88c0fb3623edbcd161177281fe813d79825cfdadf502d9709",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:38:20.508930+00:00",
+ "error": null
+}

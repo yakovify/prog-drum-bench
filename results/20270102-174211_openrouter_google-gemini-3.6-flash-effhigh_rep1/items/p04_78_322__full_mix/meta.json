@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904886-jrxNoxXJlFxfkC0cSL6l",
+  "created": 1798904886,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 881,
+   "completion_tokens": 16500,
+   "total_tokens": 17381,
+   "cost": 0.1250715,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1250715,
+    "upstream_inference_prompt_cost": 0.0013215,
+    "upstream_inference_completions_cost": 0.12375
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 14639,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.1250715,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 54.97
+   }
+  ],
+  "latency_s": 54.97,
+  "reasoning": "**Analyzing Audio Input**\n\nI am currently processing the audio to determine its tempo and bar structure. My focus is on extracting the precise tempo in BPM and identifying the individual bars within the drum passage. This will lay the groundwork for event transcription.\n\n**Listening for Beat Patterns**\n\nI'm intently analyzing the initial audio to identify the very first drum hit, discerning whether it's a cymbal, kick, or snare. My immediate goal is to pinpoint the start of the first bar and establish the meter, aiming for a 4/4 feel but remaining open to other possibilities.\n\n**Measuring Song Structure**\n\nI'm refining my tempo estimation, now leaning towards 110 BPM based on initial calculations of bar duration. I'm also re-evaluating the overall structure, questioning whether the initial section is 8 or 16 bars and meticulously listening for the entry and characteristics of the drum parts.\n\n**Confirming Tempo and Structure**\n\nI've pinpointed the snare hits at consistent intervals, confirming a precise 110 BPM. This tempo aligns perfectly with an 8-bar structure in 4/4 time. My next step is to meticulously analyze drum hits within each bar to refine event placement.\n\n**Refining Beat Analysis**\n\nI'm now intensely focused on the hi-hat pattern and the precise placement of kick and snare drums. I'm meticulously re-listening for a possible crash cymbal at the start of the track and also at the calculated 6.545-second mark, questioning if it truly marks the beginning of a bar.\n\n**Focusing on Drum Hits**\n\nI'm now meticulously analyzing each drum hit within the confirmed 8-bar, 110 BPM structure. My current focus is on discerning the hi-hat pattern, the precise onset of kick and snare drums, and whether any early hits are actually crashes marking bar beginnings, particularly around the 6.545-second mark.\n\n**Refining Beat Detection**\n\nI'm now meticulously detailing the hi-hat as consistently playing 8th notes. I'm clarifying kick and snare placements within each bar, and re-examining the transition between bars 4 and 5, specifically around 6.545 seconds, to definitively determine if it marks a bar's beginning.\n\n**Re-evaluating Bar Start**\n\nI'm revisiting my bar count. The crash cymbal at 6.545 seconds, coinciding with a guitar chord change, strongly suggests it marks the beginning of Bar 4. This interpretation aligns with typical 8-bar phrase structures where a distinct musical event signals the start of the fourth bar.\n\n**Confirming Bar Structure**\n\nI've identified crash cymbals at both the beginning and at the 6.545-second mark, which I now interpret as the start of Bar 4. This suggests a 3+1 bar pattern within the 8-bar structure, accounting for the chord changes I'm observing.\n\n**Verifying Tempo Precision**\n\nI've definitively confirmed the tempo at precisely 110 BPM, validated by the consistent spacing of snare hits. This precision strongly suggests recording to a click track, which is excellent for further analysis of rhythmic nuances within the established 8-bar, 4/4 structure.\n\n**Analyzing Drum Events**\n\nI'm meticulously identifying and classifying every drum event. My current focus is on pinpointing the exact timing of kick, snare, and hi-hat hits within each bar, carefully distinguishing between different cymbal types and ensuring accurate placement, especially for the opening crash.\n\n**Refining Beat Pattern**\n\nI am now meticulously dissecting the rhythmic nuances, questioning a kick drum at 1.364 and re-evaluating the presence of a kick at 1.909. I'm comparing Bars 1, 2, 3, 5, 6, and 7 to confirm pattern consistency, listening for discrepancies in kick and snare placement.\n\n**Revisiting Drum Patterns**\n\nI'm now meticulously re-examining the kick drum's presence at 1.364 and 1.909 in Bar 1, comparing these to Bars 5, 6, and 7 to confirm consistency in the recurring rhythmic phrase. I'm also re-listening to the opening crash at 0.000 and the one at 6.545, identifying them as Bar 1 and Bar 4 beat 1 respectively.\n\n**Investigating Bar 4 Details**\n\nI am intensely scrutinizing the organ and drum patterns within Bar 4, particularly around the 6.545s mark. My current focus is on distinguishing between a fill and a specific rhythmic sequence, meticulously noting the timing of each kick, snare, and possible tom hit.\n\n**Auditing Cymbal Usage**\n\nI'm now meticulously auditing the hi-hat and crash cymbal interactions. I've noted that when a crash is struck on beat 1, the hi-hat is typically absent, with the exception of Bars 2, 3, 6, and 7. This pattern suggests a deliberate rhythmic choice regarding beat 1 embellishments.\n\n**Auditing Bar Transitions**\n\nI am meticulously scrutinizing the transitions between bars, particularly the beat 4.5 in Bar 1 and beat 1 of Bar 2, around the 1.909-second mark. My current focus is confirming the absence of a kick drum at 1.909 and identifying if the hi-hat pattern is solely present then.\n\n**Auditing Drum Fills**\n\nI am meticulously re-listening to the end of Bar 3 and the transition into Bar 4. I'm focusing on identifying a potential drum fill, specifically examining the hits around 6.000 seconds (snare) and 6.273 seconds (uncertain hit), to clarify the rhythmic activity preceding the crash cymbal at 6.545 seconds.\n\n**Investigating Drum Fill**\n\nI'm meticulously examining the transition into Bar 4, focusing on the sequence around 6.000 to 6.545 seconds. I've identified two snare hits preceding the crash and kick at 6.545, suggesting a \"snare, snare, crash\" fill pattern, with the latter coinciding with beat 1 of Bar 4.\n\n**Identifying Pickup Patterns**\n\nI'm meticulously analyzing the relationship between snare hits and crashes, noticing a consistent pattern of a snare pickup occurring just before a crash cymbal marks the beginning of a new bar. This pickup appears to be present before all crashes except the very first one at the track's start. I am now verifying this pattern across all identified crashes.\n\n**Confirming Pickup Patterns**\n\nI'm meticulously re-examining snare hits preceding crashes. I've found a snare pickup at 6.273s (Bar 3 beat 4.5) before the Bar 4 crash, and another at 8.455s (Bar 4 beat 4.5) before the Bar 5 crash. This confirms the snare pickup pattern occurs before crashes at Bar 4 and Bar 5 starts.\n\n**Auditing Final Bar Details**\n\nI'm meticulously examining the final bar of the audio, focusing on the crash cymbal at its start and the subsequent drum events. I'm also scrutinizing the very end of the clip to determine how Bar 8 concludes and if it plays out fully or fades, checking for any unnoted kicks, snares, open hi-hats, or tom fills to complete the pattern analysis.\n\n**Auditing Cymbal and Hi-Hat Interaction**\n\nI'm meticulously examining the interplay between crash cymbals and hi-hats, especially on beat 1. Standard practice suggests that a crash on beat 1 precludes a hi-hat hit at the exact same moment, which I'm now verifying to refine how these events are logged.\n\n**Refining Beat 1 Patterns**\n\nI'm meticulously verifying that crashes replace hi-hats on beat 1 when they occur. My analysis shows crashes at the start of Bars 1, 4, 5, and 8, consistently accompanied by kicks, while other beat 1s feature kicks and hi-hats. I'm now auditing the 8th note positions for consistency.\n\n**Auditing Beat 4.5 Patterns**\n\nI'm meticulously re-auditing the snare hits on beat 4.5, specifically at 6.273s, 8.455s, and 15.000s. My current focus is confirming the presence of a hi-hat on these beat 4.5 pickups alongside the snare, as is standard practice when a drummer plays steady 8th-note hi-hats and executes a snare pickup.\n\n**Investigating Kick Patterns**\n\nI am meticulously re-examining kick drum placements across all bars. My current focus is on beats 1.5, 2.5, and 4.5, specifically listening for any kick presence to ensure the patterns are fully documented, noting that current analysis of Bars 1-3 shows kicks only on beats 1 and 3, with an additional kick on 3.5.\n\n**Confirming Kick and Snare Patterns**\n\nI've meticulously confirmed that the kick drum consistently lands on beats 1, 3, and 3.5 in every single bar. The snare drum reliably hits on beats 2 and 4, with an additional snare pickup at beat 4.5 preceding bars 4, 5, and 8. This detailed pattern analysis is now complete.\n\n**Confirming Pickup Patterns**\n\nI've meticulously re-examined snare hits preceding crashes, confirming snare pickups at beat 4.5 before bars 4, 5, and 8. However, I've noted the absence of these snare pickups at the end of bars 1, 2, 5, and 6, indicating they only occur before specific crash-initiated bar beginnings.\n\n**Confirming Pickup Patterns**\n\nI've meticulously re-examined snare hits preceding crashes, confirming snare pickups at beat 4.5 before bars 4, 5, and 8. However, I've noted the absence of these snare pickups at the end of bars 1, 2, 5, and 6, indicating they only occur before specific crash-initiated bar beginnings. My recent analysis of the provided timestamps confirms this pattern of absent snare pickups at specific bar endings, solidifying the logical consistency of the rhythmic structure.\n\n**Auditing Beat 4.5 Patterns**\n\n"
+ },
+ "passage_id": "p04_78_322",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p04_78_322/full_mix.wav",
+ "audio_sha256": "c692d38dae91c9ae70943972fca11afa33f8108544316731a878e10600b554e1",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:48:06.304518+00:00",
+ "error": null
+}

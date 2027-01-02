@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904042-dm5F6uHxHo1ZJHC4XbCO",
+  "created": 1798904042,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 861,
+   "completion_tokens": 6143,
+   "total_tokens": 7004,
+   "cost": 0.047364,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 438,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.047364,
+    "upstream_inference_prompt_cost": 0.0012915,
+    "upstream_inference_completions_cost": 0.0460725
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4317,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.047364,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.322
+   }
+  ],
+  "latency_s": 22.322,
+  "reasoning": "**Analyzing Drum Audio**\n\nI'm currently parsing the provided audio, focusing on extracting precise timing data for drum hits. My goal is to meticulously map out each event within its bar, noting the tempo and time signature as I go. The aim is to build a structured JSON output detailing the rhythmic progression.\n\n**Refining Tempo Detection**\n\nI've narrowed down the tempo to precisely 120 BPM, confirming the quarter note duration at 0.500 seconds. My analysis of the initial beats, including the crash cymbal and kick on beat 1, is solidifying the rhythmic foundation for subsequent extraction.\n\n**Verifying Beat Accuracy**\n\nI'm re-evaluating the precise tempo and bar starts, noticing a slight deviation from the initial 120 BPM assumption. I'm scrutinizing the initial 0.086-second offset and individual beat timings to ensure absolute accuracy in the rhythmic mapping.\n\n**Adjusting Kick Patterns**\n\nI'm revising my understanding of the kick drum's placement, particularly concerning potential hits on the \"3&\" or \"4&\" beats. My current analysis suggests a classic rock/pop pattern with kicks on beats 1 and 3, but I'm carefully re-listening to confirm if there's an additional kick near 1.46 seconds in bar 1. I'm also verifying the consistent 8th note hi-hat pattern.\n\n**Confirming Kick Patterns**\n\nI'm carefully re-listening to bar 2. While initially thinking kicks were only on 1 and 3, I'm now considering a possible kick on the \"4&\" at 3.836 seconds. I'm also verifying the exact placement of each beat and its corresponding instrument, looking for consistent eighth-note hi-hats.\n\n**Confirming Bar Structure**\n\nI've solidified the bar structure and timing, confirming it's consistently 4/4 at 120 BPM with an offset. I'm now meticulously detailing each instrument's occurrence within every bar, from kicks and snares to hi-hats and cymbals, for the first seven bars.\n\n**Revising Kick and Snare**\n\nI'm re-examining the precise placement of kicks and snares, particularly in bars 1-4. Initial thoughts of a simple kick on 1 and 3 are being challenged by closer listening, as I'm now considering patterns like kick on 1, snare on 2, and potentially a kick on 2& or 3&. I'm also checking for variations in bar 8.\n\n**Confirming Classic Beat**\n\nI've confirmed a \"boom - tchak boom boom - tchak\" pattern in bar 1, identifying kicks on 1, 2&, and 3, with snares on 2 and 4. Hi-hats consistently fill the eighth notes, with the exception of cymbal accents on beat 1 of bars 1 and 5.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p01_44_basic/isolated_drums.wav",
+ "audio_sha256": "3bb5382e53170b5cb5097fbfa4ce4fb9aff8622339f38ca56f4a77a9d1f2d17e",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:34:02.542346+00:00",
+ "error": null
+}

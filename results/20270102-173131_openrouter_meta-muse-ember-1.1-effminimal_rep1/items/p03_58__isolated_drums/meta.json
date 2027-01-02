@@ -1,0 +1,69 @@
+{
+ "model_id": "meta/muse-ember-1.1",
+ "model_version": "meta/muse-ember-1.1",
+ "request": {
+  "model": "meta/muse-ember-1.1",
+  "max_tokens": 16000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "minimal"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904061-opb4x0jMSsPI98RhkW20",
+  "created": 1798904061,
+  "provider": "Meta",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 628,
+   "completion_tokens": 502,
+   "total_tokens": 1130,
+   "cost": 0.000194364,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 372,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000194364,
+    "upstream_inference_prompt_cost": 1.8664e-05,
+    "upstream_inference_completions_cost": 0.0001757
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 101,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.000194364,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 3.806
+   }
+  ],
+  "latency_s": 3.806,
+  "reasoning": null
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:34:21.155042+00:00",
+ "error": null
+}

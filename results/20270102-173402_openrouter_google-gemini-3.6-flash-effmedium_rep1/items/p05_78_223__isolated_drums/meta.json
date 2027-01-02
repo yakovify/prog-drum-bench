@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904183-VpzfX8MKXipenFAm5hV0",
+  "created": 1798904183,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 881,
+   "completion_tokens": 6785,
+   "total_tokens": 7666,
+   "cost": 0.052209,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.052209,
+    "upstream_inference_prompt_cost": 0.0013215,
+    "upstream_inference_completions_cost": 0.0508875
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4998,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.052209,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 25.878
+   }
+  ],
+  "latency_s": 25.878,
+  "reasoning": "**Transcribing Drum Passage**\n\nI'm currently focusing on extracting the drum performance from the audio. My process involves identifying rhythmic patterns and translating them into a structured JSON format, detailing tempo and bar information. The event list will capture the specific drum hits.\n\n**Refining Tempo Measurement**\n\nI've been meticulously re-listening to the audio, specifically focusing on precise beat timings. My current hypothesis points to a tempo of 120 BPM, which translates to quarter notes at 0.5-second intervals, though I'm double-checking a potential deviation around the 2-second mark.\n\n**Verifying Bar Structure**\n\nI've been confirming the bar structure based on identified crashes. My calculations indicate that if the tempo is indeed 120 BPM, then 8 seconds equates to exactly 4 bars, placing the crash at 8.000s precisely at the start of bar 5. I'm now dissecting the internal rhythmic patterns within these bars.\n\n**Checking Snare Placement**\n\nI'm re-evaluating the snare placement, which appears to be on beat 3 at 1.0s if the tempo is 120 BPM. This contradicts earlier assumptions of snare on beats 2 and 4. I'm now meticulously tracing all kick and snare hits to confirm the established rhythmic framework.\n\n**Revising Snare Pattern**\n\nI'm re-examining the snare timing. My previous analysis suggested snare on beat 3, but a careful re-listen indicates it might be on beat 2 at 0.5s. This implies a tempo of 120 BPM, with snares on beats 2 and 4. I'm now meticulously checking all snare hits to confirm this rhythmic structure.\n\n**Confirming Rhythmic Structure**\n\nI've successfully confirmed the basic 4/4 structure with a tempo of 120 BPM. The initial kick on beat 1, snare on beat 2, kick on beat 3, and snare on beat 4 have been validated. I'm now meticulously tracing all hi-hat hits, which appear to consistently follow eighth notes.\n\n**Mapping All Hits**\n\nI'm now diligently mapping every single kick and snare hit across all 8 bars, referencing sixteenth note timings to resolve any syncopated figures. I've also confirmed the hi-hat pattern to be consistent eighth notes.\n\n**Resolving Syncopated Patterns**\n\nI'm now meticulously analyzing the individual sixteenth note timings to pinpoint any syncopated kick or snare hits. Specifically, I'm focusing on discrepancies around the 1.375s and 1.750s marks in bar 1 to confirm the precise placement of those additional kick hits.\n\n**Validating Syncopated Kicks**\n\nI've confirmed that the syncopated kicks land precisely at 1.375 and 1.750 seconds within bar 1, and this pattern repeats through bar 4. I am now meticulously listening to the transition into bar 5 to determine if any fills or variations occur there.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p05_78_223/isolated_drums.wav",
+ "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:36:23.139402+00:00",
+ "error": null
+}

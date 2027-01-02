@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904227-NMBcHAVAlPCblPsFbqYM",
+  "created": 1798904227,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 930,
+   "completion_tokens": 3888,
+   "total_tokens": 4818,
+   "cost": 0.030555,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 507,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.030555,
+    "upstream_inference_prompt_cost": 0.001395,
+    "upstream_inference_completions_cost": 0.02916
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2220,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.030555,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 13.867
+   }
+  ],
+  "latency_s": 13.867,
+  "reasoning": "**Analyzing Audio Data**\n\nI'm currently processing the audio clip, focusing on pinpointing the precise timing of the initial crash cymbal and kick drum. My next step is to analyze the tempo by listening to the pulse, hi-hats, and snare.\n\n**Refining Beat Detection**\n\nI've refined my beat detection. The initial measurement suggested a higher BPM, but a more precise interval analysis confirms a steady 107 BPM. I'm now meticulously cross-referencing kick drum timings across bars to ensure accuracy within the established 4/4 meter.\n\n**Verifying Rhythmic Patterns**\n\nI've completed a detailed breakdown of the first eight bars, meticulously mapping each kick, snare, and hi-hat. This granular data confirms my previously established 107 BPM and reinforces the consistent 4/4 meter, providing a solid foundation for further analysis.\n\n**Confirming Rhythmic Grid**\n\nI'm currently re-examining the hi-hat pattern to confirm if it's exclusively eighth notes. My goal is to definitively establish the rhythmic grid, ensuring no syncopations or unexpected accents are missed within the established meter.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p06_alt_78_44/isolated_drums.wav",
+ "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:37:07.373597+00:00",
+ "error": null
+}

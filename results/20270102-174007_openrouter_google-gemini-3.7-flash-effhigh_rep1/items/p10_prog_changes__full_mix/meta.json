@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.7-flash",
+ "model_version": "google/gemini-3.7-flash",
+ "request": {
+  "model": "google/gemini-3.7-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798905706-H7ZQjzNxIG1BNXlwEfGD",
+  "created": 1798905706,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 891,
+   "completion_tokens": 11987,
+   "total_tokens": 12878,
+   "cost": 0.091239,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 468,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.091239,
+    "upstream_inference_prompt_cost": 0.0013365,
+    "upstream_inference_completions_cost": 0.0899025
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 10410,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.091239,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 51.268
+   }
+  ],
+  "latency_s": 51.268,
+  "reasoning": "**Analyzing Audio Source**\n\nI'm currently immersed in dissecting the audio data you've provided. My primary focus is on discerning the rhythmic underpinnings, specifically the tempo and meter, to establish a foundational structure for the transcription. This involves a detailed listening process to isolate and identify the core beat patterns.\n\n**Measuring Beat Cycles**\n\nI'm refining my estimation of the tempo. My latest checks suggest a consistent pulse of approximately 100 BPM, which aligns with an 8-bar, 4/4 time signature based on the recurring snare hits and kick drum patterns observed at the beginning of the audio.\n\n**Refining Beat Timing**\n\nI've re-evaluated the tempo based on more precise snare hit timings. My analysis now strongly indicates a BPM of 100, with each quarter note precisely 0.600 seconds long, confirming the 4/4 meter. The hi-hat pattern appears to be eighth notes.\n\n**Confirming Beat Accuracy**\n\nI've definitively locked in the tempo at exactly 100.0 BPM. My detailed analysis of the backbeat on the 2nd and 4th beats confirms a 4/4 time signature, with bar boundaries precisely aligned every 2.4 seconds. I'm now meticulously examining each hit within these established bars.\n\n**Analyzing Drum Patterns**\n\nI'm meticulously re-examining the kick drum and snare placements within the first bar. My current analysis suggests a syncopated pattern, possibly with a kick on the 'and' of beat 2 or beat 3.5, which differs from the initial assumption.\n\n**Revising Drum Cadence**\n\nI'm re-examining the kick drum's placement. The initial syncopation theory seems less likely. My latest listening suggests the pattern might be a more straightforward eighth-note rhythm for the kicks between beats 1 and 3 in the first bar, with the snare firmly on 2 and 4. I'm now reviewing subsequent bars to confirm this revised pattern.\n\n**Confirming Drum Cadence**\n\nI've analyzed the first bar and confirmed equidistant hits: kick at 1.20s, kick at 1.50s, snare at 1.80s. This \"dum-dum-pah\" is an eighth note rhythm for kicks on the 3 and 3&, with the snare on 4. I'm now analyzing bar 2 for consistency.\n\n**Examining Fill Patterns**\n\nI'm investigating a potential drum fill at the end of bar 4, specifically around the 8.4s to 9.6s mark. The sequence of hits, including possible toms or snare variations at 8.70s, 9.00s, and 9.30s, suggests a departure from the established rhythm, and I'm focusing on its precise notation.\n\n**Distinguishing Cymbal Types**\n\nI'm now meticulously differentiating between ride cymbals and hi-hats, especially after the fill. The consistent metallic ringing from 9.6s onwards, with its distinct sustain and ping, strongly suggests a ride cymbal rather than an open hi-hat. I will transcribe this as \"cymbal.\"\n\n**Clarifying Fill Timbre**\n\nI've focused on the timbre of the hits within the bar 4 fill. While initially ambiguous, further listening confirms a progression from snare at 9.00s and 9.15s to distinct toms at 9.30s and 9.45s, distinguishing them from further snare hits.\n\n**Interpreting Fill Structure**\n\nI've re-evaluated the bar 4 fill based on your notes. My current understanding is a snare at 9.00s and 9.15s, followed by a rack tom at 9.30s and a floor tom at 9.45s. I'm now cross-referencing this with the timing of the kick and hi-hats around the 8.40s and 8.70s marks.\n\n**Confirming Bar Patterns**\n\nI've confirmed the kick and snare patterns in bars 5 and 6 are identical, continuing the established groove. I'm now scrutinizing bars 7 and 8 for any variations or fills, listening intently to the segments from 0:14 to 0:18.\n\n**Analyzing Final Bar**\n\nI'm now analyzing the final bar, focusing on the events from 16.80 seconds onwards. My current interpretation points to a kick and crash at 16.80, a cymbal at 17.10, a snare and cymbal at 17.40, and a decisive kick and crash at 18.00 that rings out. The precise placement of the ending hit, whether on beat 3 or 4, is still under close examination.\n\n**Confirming Final Beat**\n\nI've now pinpointed the final bar's rhythmic complexity. At 17.70s, I'm confirming a kick drum alongside a cymbal. The concluding 18.00s hit is definitively a kick and crash, marking the definitive end of the rhythmic phrase.\n\n**Revising Initial Beats**\n\nI've re-evaluated the very beginning. There's a definite crash cymbal and kick at 0.000. I'm now scrutinizing whether a hi-hat is also present at that initial moment or if it starts at 0.300, to ensure the accuracy of the first bar's notation.\n\n**Noting Bar Details**\n\nI'm meticulously detailing the events within bars 2 through 4. My current analysis confirms a consistent kick and hi-hat pattern, with snare hits reliably placed on beats 2 and 4, except for the more complex fill at the end of bar 4 which I'm currently deconstructing into sixteenth notes.\n\n**Confirming Bar Cadences**\n\nI've continued my detailed bar-by-bar analysis, confirming the established kick and cymbal patterns throughout bars 5, 6, and 7. The consistent placement of snare on beats 2 and 4, often accompanied by a cymbal, is now thoroughly documented. I'm now preparing to verify the exact nature of the cymbal strikes in these sections.\n\n**Verifying All Beats**\n\nI'm conducting a comprehensive re-verification of every single rhythmic event across all eight bars. My detailed analysis confirms the tempo is precisely 100 BPM, with bars consistently lasting 2.4 seconds. The groove is definitively straight, with all MIDI drums perfectly quantized, and I'm meticulously noting each event from the initial 0.000s kick and crash to the final 18.000s kick and crash.\n\n**Finalizing Event List**\n\nI've completed the comprehensive listing of all rhythmic events across the eight bars. My detailed analysis confirms the previously established tempo and time signature, and all MIDI drums have been perfectly quantized, ensuring precise notation from the initial kick and crash to the final concluding hits.\n\n**Listing Final Events**\n\nI have compiled a definitive list of all rhythmic events, precisely timestamped and categorized. My analysis confirms the exact placement of every kick, snare, and cymbal across all eight bars, culminating in the final kick and crash at 18.000 seconds, with no further activity.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T16:01:46.713390+00:00",
+ "error": null
+}

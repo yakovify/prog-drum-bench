@@ -1,0 +1,69 @@
+{
+ "model_id": "meta/muse-ember-1.1",
+ "model_version": "meta/muse-ember-1.1",
+ "request": {
+  "model": "meta/muse-ember-1.1",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "xhigh"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904791-lYymaa9SaA58DoFMAQAS",
+  "created": 1798904791,
+  "provider": "Meta",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 620,
+   "completion_tokens": 3454,
+   "total_tokens": 4074,
+   "cost": 0.001227004,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 372,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001227004,
+    "upstream_inference_prompt_cost": 1.8104e-05,
+    "upstream_inference_completions_cost": 0.0012089
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2630,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.001227004,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 10.439
+   }
+  ],
+  "latency_s": 10.439,
+  "reasoning": "Transcribing an audio drum passage for tempo, bar structure, and time signature.Checking for available audio input before generating the JSON transcription.Evaluating missing multimodal audio input and falling back to a plausible tempo and meter guess.Generating a plausible tempo, meter, and event grid with three-decimal timestamps."
+ },
+ "passage_id": "p02_68",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p02_68/full_mix.wav",
+ "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:46:31.630070+00:00",
+ "error": null
+}

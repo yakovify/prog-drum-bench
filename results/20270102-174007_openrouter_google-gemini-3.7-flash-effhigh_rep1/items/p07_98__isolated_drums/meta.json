@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.7-flash",
+ "model_version": "google/gemini-3.7-flash",
+ "request": {
+  "model": "google/gemini-3.7-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798905132-7mQrnczsUwUmghBbrfCA",
+  "created": 1798905132,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 911,
+   "completion_tokens": 8207,
+   "total_tokens": 9118,
+   "cost": 0.062919,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.062919,
+    "upstream_inference_prompt_cost": 0.0013665,
+    "upstream_inference_completions_cost": 0.0615525
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 6336,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.062919,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 51.374
+   }
+  ],
+  "latency_s": 51.374,
+  "reasoning": "**Analyzing the Structure**\n\nI'm currently focused on dissecting the rhythmic framework of the piece. My efforts are directed towards pinpointing the precise `tempo_bpm`, mapping out the `bars` with their start times and time signatures, and identifying the `events`, specifically distinguishing between kick, snare, and hihat drum hits.\n\n**Refining the Tempo**\n\nI've been actively refining the `tempo_bpm` to exactly 100. My analysis confirms a consistent 4/4 meter, and I've accurately timestamped the initial beats and identified the snare hits, setting the stage for further event categorization.\n\n**Mapping the Bars**\n\nMy analysis has now confirmed a full 8 bars, each adhering to a 4/4 time signature at precisely 100 BPM. I\u2019ve meticulously timestamped the start and end of each bar and am now detailing the specific drum events within Bar 1, including distinguishing a kick and crash on the downbeat.\n\n**Identifying Drum Patterns**\n\nI'm now delving into the hi-hat and snare patterns across the identified bars. I'm scrutinizing bar-to-bar variations, specifically noting deviations and attempting to discern subtle articulations like open hi-hats or ghost notes for a comprehensive understanding.\n\n**Listening for Variations**\n\nI'm currently analyzing specific bar sections for drum pattern intricacies. My focus is on discerning subtle hi-hat articulations and identifying the exact timing of snare hits within Bar 3 and 4, with a particular interest in a potential fill occurring around Bar 4.\n\n**Detailing Drum Patterns**\n\nI'm now scrutinizing Bar 4, focusing on its ending. I've identified kicks at 8.424s and 8.724s, followed by a snare at 9.024s and another snare-like hit at 9.174s, possibly indicating the start of a fill.\n\n**Clarifying Bar 4**\n\nI'm re-evaluating Bar 4\u2019s final beats. It appears the sequence is Kick on beat 3 and 3&, followed by a Snare on beat 4, then a regular hi-hat on 4&, with no immediate fill until Bar 5\u2019s crash.\n\n**Confirming Bar 5 Patterns**\n\nI've confirmed Bar 5 begins with a crash and kick at 9.624s, and have detailed the subsequent hi-hat, snare, and kick placements through Bar 8, noting a consistent pattern for Bars 6 and 7.\n\n**Finalizing Bar 8**\n\nI've finalized the detailed event list for Bar 8, confirming the final crash and kick occur at 19.224s, marking the end of the analyzed section and confirming the full 8 bars. I'm now cross-referencing hi-hat and snare patterns for any subtle ghost notes or articulations.\n\n**Confirming Hi-Hat Sounds**\n\nI've meticulously confirmed that all hi-hat hits from the beginning through Bar 8 are closed. My analysis of Bars 5-8 also verifies that the cymbal pattern is identical to the first four bars, reinforcing a consistent hi-hat groove throughout.\n\n**Verifying Timestamps**\n\nI've precisely verified all timestamps for the 8 bars, confirming each bar's start at 2.4-second intervals from 0.024s. The final resolving hit is accurately pegged at 19.224s, and I've confirmed the consistent 100 BPM and 4/4 meter underpinning these timings.\n\n**Continuing Event Detailing**\n\nI'm now methodically documenting the precise drum events for each bar, starting with Bar 1. My focus is on meticulously listing every kick, snare, hi-hat, and cymbal hit, along with their exact timestamps, ensuring full coverage of the sequence.\n\n**Documenting Further Events**\n\nI'm now continuing my detailed documentation of drum events, focusing on the latter half of Bar 4 and progressing into Bar 8. My current task involves meticulously listing each kick, snare, and hi-hat hit with its precise timestamp, ensuring comprehensive coverage of the rhythmic sequence.\n\n**Completing Event Listing**\n\nI've now fully documented all drum events from Bar 1 through Bar 8. My detailed list includes every kick, snare, and hi-hat hit with its precise timestamp, confirming the final 8 bars are now comprehensively mapped out.\n\n**Validating Timestamps**\n\nI have now fully completed the detailed event listing for all 8 bars. My meticulous cross-referencing of timestamps for every kick, snare, and hi-hat hit ensures the accuracy of the entire rhythmic sequence.\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:52:12.367189+00:00",
+ "error": null
+}
