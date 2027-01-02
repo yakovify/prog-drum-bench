@@ -1,0 +1,220 @@
+{
+ "tempo_bpm": 128.0,
+ "bars": [
+  {
+   "start": 0.0,
+   "time_signature": "4/4",
+   "grouping": null
+  }
+ ],
+ "events": [
+  {
+   "time": 0.0,
+   "instrument": "cymbal"
+  },
+  {
+   "time": 0.0,
+   "instrument": "kick"
+  },
+  {
+   "time": 0.469,
+   "instrument": "snare"
+  },
+  {
+   "time": 0.703,
+   "instrument": "kick"
+  },
+  {
+   "time": 0.938,
+   "instrument": "kick"
+  },
+  {
+   "time": 1.406,
+   "instrument": "snare"
+  },
+  {
+   "time": 1.875,
+   "instrument": "kick"
+  },
+  {
+   "time": 2.344,
+   "instrument": "snare"
+  },
+  {
+   "time": 2.578,
+   "instrument": "kick"
+  },
+  {
+   "time": 2.813,
+   "instrument": "kick"
+  },
+  {
+   "time": 3.281,
+   "instrument": "snare"
+  },
+  {
+   "time": 3.75,
+   "instrument": "cymbal"
+  },
+  {
+   "time": 3.75,
+   "instrument": "kick"
+  },
+  {
+   "time": 4.219,
+   "instrument": "snare"
+  },
+  {
+   "time": 4.453,
+   "instrument": "kick"
+  },
+  {
+   "time": 4.688,
+   "instrument": "kick"
+  },
+  {
+   "time": 5.156,
+   "instrument": "snare"
+  },
+  {
+   "time": 5.625,
+   "instrument": "cymbal"
+  },
+  {
+   "time": 5.625,
+   "instrument": "kick"
+  },
+  {
+   "time": 6.094,
+   "instrument": "snare"
+  },
+  {
+   "time": 6.328,
+   "instrument": "kick"
+  },
+  {
+   "time": 6.563,
+   "instrument": "kick"
+  },
+  {
+   "time": 7.031,
+   "instrument": "snare"
+  },
+  {
+   "time": 7.5,
+   "instrument": "cymbal"
+  },
+  {
+   "time": 7.5,
+   "instrument": "kick"
+  },
+  {
+   "time": 7.969,
+   "instrument": "snare"
+  },
+  {
+   "time": 8.203,
+   "instrument": "kick"
+  },
+  {
+   "time": 8.438,
+   "instrument": "kick"
+  },
+  {
+   "time": 8.906,
+   "instrument": "snare"
+  },
+  {
+   "time": 9.375,
+   "instrument": "cymbal"
+  },
+  {
+   "time": 9.375,
+   "instrument": "kick"
+  },
+  {
+   "time": 9.844,
+   "instrument": "snare"
+  },
+  {
+   "time": 10.078,
+   "instrument": "kick"
+  },
+  {
+   "time": 10.313,
+   "instrument": "kick"
+  },
+  {
+   "time": 10.781,
+   "instrument": "snare"
+  },
+  {
+   "time": 11.25,
+   "instrument": "cymbal"
+  },
+  {
+   "time": 11.25,
+   "instrument": "kick"
+  },
+  {
+   "time": 11.719,
+   "instrument": "snare"
+  },
+  {
+   "time": 11.953,
+   "instrument": "kick"
+  },
+  {
+   "time": 12.188,
+   "instrument": "kick"
+  },
+  {
+   "time": 12.656,
+   "instrument": "snare"
+  },
+  {
+   "time": 13.125,
+   "instrument": "cymbal"
+  },
+  {
+   "time": 13.125,
+   "instrument": "kick"
+  },
+  {
+   "time": 13.594,
+   "instrument": "tom"
+  },
+  {
+   "time": 13.828,
+   "instrument": "tom"
+  },
+  {
+   "time": 14.063,
+   "instrument": "tom"
+  },
+  {
+   "time": 14.297,
+   "instrument": "tom"
+  },
+  {
+   "time": 14.531,
+   "instrument": "kick"
+  },
+  {
+   "time": 15.0,
+   "instrument": "snare"
+  },
+  {
+   "time": 15.234,
+   "instrument": "kick"
+  },
+  {
+   "time": 15.469,
+   "instrument": "kick"
+  },
+  {
+   "time": 15.938,
+   "instrument": "snare"
+  }
+ ]
+}

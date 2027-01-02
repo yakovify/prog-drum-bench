@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904797-SMS1Pwx3XA41yCmKDY96",
+  "created": 1798904797,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 836,
+   "completion_tokens": 9916,
+   "total_tokens": 10752,
+   "cost": 0.075624,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 413,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.075624,
+    "upstream_inference_prompt_cost": 0.001254,
+    "upstream_inference_completions_cost": 0.07437
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 7947,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.075624,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 36.457
+   }
+  ],
+  "latency_s": 36.457,
+  "reasoning": "**Analyzing Audio Segment**\n\nI'm currently dissecting the provided audio clip. My primary focus is on extracting the drum pattern, tempo, bar count, time signature, pulse grouping, and individual drum hits to create a precise JSON transcription. This involves careful listening and rhythmic analysis to ensure accuracy.\n\n**Refining Tempo and Bar Structure**\n\nI've refined my understanding of the bar structure, now estimating approximately 1.88 seconds per bar. This points towards a tempo around 128 BPM. I'm focusing on precisely timing the individual drum hits within this established rhythm.\n\n**Confirming Time Signature**\n\nI'm re-evaluating the time signature and bar length, specifically checking if it aligns with a 4/4 pattern and around 128 BPM. My current analysis suggests the snare is indeed falling on beats 2 and 4.\n\n**Revising Drum Hit Timings**\n\nI'm now focusing on the precise timing of individual drum hits, especially the kick and snare. My current timestamping suggests the second kick appears at 0.820, potentially marking beat 2.75 if the snare is at 0.469 (beat 2) and the next kick is at 0.703 (beat 2.5). I'm also re-examining the guitar riff across multiple bars.\n\n**Identifying Bar Repetition**\n\nI've confirmed an exact 8-bar cycle. The bar duration is consistently 1.875 seconds, confirming the precise 128 BPM and 4/4 time signature. I'm now meticulously transcribing every drum hit within this established structure, focusing on the detailed breakdown of each bar.\n\n**Refining Drum Hit Details**\n\nI'm now fine-tuning the precise timings and character of individual drum hits, specifically the kick and hi-hat patterns within the confirmed 8-bar cycle. I'm scrutinizing timestamps like 0.703 and 0.938, questioning the exact placement of kicks and the continuity of hi-hat eighth notes to ensure a meticulous transcription.\n\n**Revising Kick Placement**\n\nI'm re-examining the placement of kicks. My previous assumption of a kick at beat 3.5 might be incorrect. I'm listening closely to determine if the second \"boom\" at 0.938 falls on beat 3 or 3.5, and I'm also comparing Bar 2's drum pattern against Bar 1's for potential variations.\n\n**Questioning Bar 4 Dynamics**\n\nI'm re-evaluating the pattern for Bar 4, specifically questioning a potential tom fill around 7.031 seconds. My latest listen suggests the main groove continues without a fill, but I'm scrutinizing the transition into Bar 5 for a possible crash cymbal at 7.500.\n\n**Checking For Variations**\n\nI'm meticulously re-listening to the entire audio segment, focusing on the drum pattern between 0 and 15.5 seconds. My current analysis suggests a highly consistent loop, but I'm critically examining for any subtle variations, ghost notes, open hi-hats, or tom fills to ensure a complete and accurate transcription.\n\n**Revising Kick and Snare Patterns**\n\nI'm re-evaluating the exact placement of the kick and snare hits. My previous interpretation might have misaligned the \"boom\" at 0.938 relative to the bar start. I'm closely listening to the sequence, specifically between beat 2 and beat 3, to precisely capture the rhythmic pulse.\n\n**Confirming Rhythmic Pattern**\n\nI've precisely mapped the kick and snare on beats 1, 2&, 3, and 4&, with snares on 2 and 4. I've confirmed eighth-note hi-hats throughout, and identified crash cymbals initiating bars 1, 5, and 7, replacing the hi-hat on beat 1 of those specific bars.\n\n**Verifying Beat Timings**\n\nI'm meticulously verifying all beat timings against the established 128 BPM and 4/4 signature. I've calculated exact timestamps for each eighth note and quarter note across the 8-bar cycle, including precisely placing the cymbal and kick on beat 1 for bars 1, 5, and 7, and ensuring hi-hats are omitted when the crash is dominant.\n\n**Checking Final Hit Timing**\n\nI've meticulously verified the timing of the final crash and kick hit, confirming it lands precisely at 15.000 seconds. This aligns perfectly with the established 1.875-second bar duration and the 128 BPM, reinforcing the accuracy of my 8-bar cycle transcription.\n\n**Validating Drum Pattern**\n\nI've confirmed the 8-bar cycle is perfectly quantized, with a consistent tempo of 128 BPM and a 4/4 time signature. I'm now meticulously validating every kick, snare, hi-hat, and cymbal hit within this precise grid, ensuring all instrument names and JSON structure requirements are met before finalizing the transcription.\n\n**Finalizing Drum Transcription**\n\nI've now meticulously detailed every drum hit, including kicks, snares, and hi-hats, across the entire 8-bar cycle. The precise timings for each hit are now established, confirming the established 128 BPM and 4/4 signature. All JSON requirements for instrument names and structure are satisfied.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p03_58/full_mix.wav",
+ "audio_sha256": "961a102affe7a5971c9802c987cfe5259c271565cc37d29422994819921c1b5f",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:46:37.506330+00:00",
+ "error": null
+}

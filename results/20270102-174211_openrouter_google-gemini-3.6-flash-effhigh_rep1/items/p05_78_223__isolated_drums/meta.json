@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904941-elhmJN1l1NCv5z1RGMEQ",
+  "created": 1798904941,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 881,
+   "completion_tokens": 17157,
+   "total_tokens": 18038,
+   "cost": 0.129999,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 458,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.129999,
+    "upstream_inference_prompt_cost": 0.0013215,
+    "upstream_inference_completions_cost": 0.1286775
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 15359,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.129999,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 60.289
+   }
+  ],
+  "latency_s": 60.29,
+  "reasoning": "**Analyzing Audio Clip**\n\nI'm currently processing the audio clip, which appears to be around 17.5 seconds long and features drum elements, possibly isolated or with minimal accompaniment. My focus is on extracting precise drum transcriptions for eventual JSON output.\n\n**Refining Tempo**\n\nI'm double-checking the tempo, currently leaning towards 105 BPM, which seems to align well with the bar divisions and overall feel of the percussion. I'm now focusing on the specific placement of individual hits within these established beats to refine the transcription further.\n\n**Confirming Tempo**\n\nMy initial tempo estimate of 105 BPM has been precisely verified. I've meticulously timed individual drum hits, confirming that the calculated beat duration of 0.5714 seconds consistently aligns with the observed rhythmic patterns across bars.\n\n**Revisiting Kick Placement**\n\nI'm now meticulously re-evaluating the precise timing of kick drum hits, particularly around beats 3 and 3.5. I'm listening intently to distinguish between kick and hihat occurrences at ambiguous points like 2.000 seconds to ensure transcription accuracy.\n\n**Verifying Tempo Again**\n\nI've re-measured the clip duration and confirmed that 105 BPM is indeed the precise tempo. The length of approximately 18.286 seconds perfectly aligns with eight bars at this tempo, and I'm now meticulously mapping each 8th and 16th note event.\n\n**Re-evaluating Kick Pattern**\n\nI'm meticulously re-listening to bar one, specifically the kick drum. I'm questioning my previous transcription and focusing on distinguishing the precise placements of the kick, particularly around beats 2.5 and 3. My current analysis suggests the kick hits on beats 1 and 3, not 2.5.\n\n**Confirming Kick Pattern**\n\nI've refined the kick drum pattern in bar one based on a closer listen. It now appears to be on beats 1, 3, and 3.5, which aligns perfectly with the \"boom - tchak - boom boom tchak\" rhythm I'm hearing. I'm continuing to map these events precisely.\n\n**Revisiting Kick Timing**\n\nI'm currently scrutinizing kick drum placements around the 1.143 and 1.429-second marks in bar one, alongside the cymbal and hi-hat events. I'm also re-listening to the transition between bars one and two, specifically around the 2.000-second mark, to clarify any ambiguous hits.\n\n**Clarifying Kick Hit**\n\nI'm currently re-examining the specific audio event at the 2.000-second mark. My focus is on distinguishing whether the \"ts\" sound is solely a hi-hat or if a kick drum is also present alongside it, comparing this to patterns in bars 2, 3, and 4 for consistency.\n\n**Revisiting Kick Placement**\n\nI'm re-evaluating the kick drum's role at the 2.000-second mark. It appears I've been mistaking a hi-hat for a kick there, a pattern that contradicts my earlier findings and the consistent \"boom\" placements I've identified in subsequent bars.\n\n**Revising Kick Pattern**\n\nI'm currently re-examining the kick drum pattern in bar one. My analysis now suggests eighth-note placements at beats 1, 5, and 6, corresponding to the distinct \"boom, boom, boom\" sounds I'm hearing, rather than the previously considered 3.5 beat.\n\n**Re-evaluating Bar Transitions**\n\nI'm currently focusing on the precise kick drum placements at the transition between bars, specifically whether a hit occurs at the 2.000-second mark. My latest analysis indicates that this point is a hi-hat, not a kick, which aligns with the patterns observed in subsequent bars, suggesting a revised understanding of the foundational rhythmic structure.\n\n**Comparing Bar Patterns**\n\nI'm meticulously comparing snare and hi-hat placements across bars, specifically scrutinizing beat 2.5 in bar 2 for a potential kick. My detailed analysis confirms my previous transcriptions and suggests a consistent snare and hi-hat pattern.\n\n**Auditing Cymbal Hits**\n\nI'm scrutinizing cymbal occurrences, particularly at the start of bar one and the transition into bar two, aiming to distinguish between crashes and hi-hats. My analysis now suggests a crash at 0.000, not a hi-hat, and I'm verifying its interaction with the kick and initial hi-hat patterns.\n\n**Refining Kick Patterns**\n\nI'm re-examining bar one's kick pattern, specifically at 0.857 seconds, to determine if a kick drum is present. My current analysis suggests it's likely a hi-hat, contrasting with potential kick placements at 1.143 and 1.429. I'm comparing this to the 2.000-second mark in bar two to clarify rhythmic consistency.\n\n**Testing Kick Pattern**\n\nI'm now testing a new kick pattern, tentatively placing hits at 0.000, 1.143, 2.000, and 2.286 seconds. I'm meticulously comparing this sequence to the snare and hi-hats, particularly around the 1.429-second mark, to verify its rhythmic integrity and sonic consistency.\n\n**Confirming Rhythmic Groove**\n\nI've achieved a breakthrough! The precise groove is a recurring pattern of kick on beats 1, 3, and 4.5, with snares on 2 and 4, and hi-hats on every eighth note. This perfectly matches the \"Boom, Tchak, Boom, Tchak-Boom, Boom\" sequence I'm hearing.\n\n**Validating Rhythmic Pattern**\n\nI'm meticulously validating the confirmed rhythmic groove, cross-referencing the established kick, snare, and hi-hat placements against the audio. My analysis confirms the pattern's consistency across all bars, including the initial cymbal hit at 0.000, solidifying the transcription.\n\n**Analyzing Bar Transitions**\n\nI'm meticulously verifying bar transitions, specifically noting a crash cymbal at the start of bar 5 (9.143s), mirroring bar one. I'm now focusing on the end of bar 8 to determine if a fill or crash occurs, comparing it against the established pattern.\n\n**Auditing End Bar Fills**\n\nI'm meticulously auditing bar 8, focusing on the 8.857-second mark. My initial analysis suggests a kick drum and hi-hat, but I'm also considering an open hi-hat or a subtle fill, comparing it against the established patterns in bars 1-7 to ensure accurate transcription.\n\n**Clarifying Hihat Notation**\n\nI've realized that the \"hihat\" category encompasses both open and closed variations. This simplifies my transcription, as I no longer need to differentiate between them. My focus is now on the precise timing of all identified \"hihat\" events within the established rhythmic framework.\n\n**Confirming Cymbal Role**\n\nI'm currently re-examining the role of cymbals at 0.000 and 9.143 seconds. My analysis confirms these are indeed crash cymbals, accompanying the kick drum, and not hi-hats. I'm also verifying that other potential cymbal hits at 2.286, 4.571, 6.857, 11.429, 13.714, and 16.000 seconds are correctly transcribed as hi-hats.\n\n**Validating Beat Patterns**\n\nI'm meticulously verifying every beat and its associated instrumentation. It appears that while beat 1 in bars 1 and 5 features a crash cymbal alongside the kick, all other beat 1s utilize a kick and hi-hat. I am now confirming the exact tempo by recalculating quarter and eighth note durations based on bar start times.\n\n**Confirming Grid**\n\nI've confirmed the exact length of the audio clip and precisely located the crash cymbal at the start of bar five, solidifying the 105 BPM tempo. My detailed breakdown of eighth-note positions across all eight bars is now complete and validated.\n\n**Finalizing Transcription**\n\nI've completed a comprehensive transcription of all eighth-note events across eight bars, including kick, snare, hi-hat, and specific cymbal crashes. My final analysis confirms the consistent rhythmic patterns and precise timings, ready for JSON generation.\n\n**Auditing Final Beats**\n\nI'm meticulously auditing the very end of the clip to confirm the precise timing and presence of the final kick hit at beat 4.5 of bar 8. My analysis indicates the audio indeed cuts off just after this beat, around 18.1 seconds. I'm also reconfirming the absence of any other instruments like toms throughout the entire clip.\n\n**Re-evaluating Kick Pattern**\n\nI'm currently re-evaluating the kick drum pattern. My analysis now suggests eighth-note placements at beats 1, 3, and 4.5, corresponding to the distinct \"boom, boom, boom\" sounds I'm hearing, rather than any hits on beat 3.5.\n\n**Auditing Beat Placement**\n\nI'm meticulously re-examining the placement of kicks around beats 2 and 3. My analysis now confirms kicks on beats 1, 3, and 4.5, precisely aligning with the \"boom, tchak, boom, boom\" rhythm. This solidifies the snare on 2 and 4.\n\n**Validating Final Events**\n\nI'm meticulously re-auditing the very end of the clip to confirm the precise timing and presence of the final kick hit at beat 4.5 of bar 8. My analysis indicates the audio indeed cuts off just after this beat, around 18.1 seconds. I am now also ensuring that the identified cymbal hits at 0.000 and 9.143 seconds are correctly categorized as crashes, with associated kick drums, and that hi-hats are present on all other eighth notes. I'm also verifying the absence of toms.\n\n"
+ },
+ "passage_id": "p05_78_223",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p05_78_223/isolated_drums.wav",
+ "audio_sha256": "97a19fbee1f068cce5d6d4ce1254d907b1bbf972d30bb14f35394b0ccd29460b",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:49:01.289486+00:00",
+ "error": null
+}

@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798905103-CWHgd7tdwFuGvWsdMy3S",
+  "created": 1798905103,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 930,
+   "completion_tokens": 15233,
+   "total_tokens": 16163,
+   "cost": 0.1156425,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 507,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1156425,
+    "upstream_inference_prompt_cost": 0.001395,
+    "upstream_inference_completions_cost": 0.1142475
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 13387,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.1156425,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 51.544
+   }
+  ],
+  "latency_s": 51.544,
+  "reasoning": "**Analyzing Audio Characteristics**\n\nI'm currently focusing on dissecting the audio clip to capture its essence for a precise JSON transcription. My initial steps involve characterizing its tempo and meter, listening intently to the rhythm section\u2014the kick, snare, and hi-hats\u2014to establish a solid foundation for further analysis.\n\n**Confirming Tempo and Meter**\n\nI'm now focusing on verifying the tempo and meter I've identified. My analysis strongly suggests a 4/4 time signature and a tempo of approximately 110 BPM, with the beat duration calculated at 0.54545 seconds. I'm cross-referencing this with the snare hits and bar structures to ensure accuracy.\n\n**Refining Beat Structure**\n\nI'm refining my understanding of the beat structure within each bar. The hi-hats are confirmed as playing eighth notes, while the snare consistently hits on beats 2 and 4. I'm now meticulously mapping the kick drum pattern, particularly the syncopated hits within the first bar, to ensure precise timing.\n\n**Mapping Drum Events**\n\nI'm now meticulously mapping individual drum hits to the established beat grid. I'm confirming kick drum placements, particularly any syncopated patterns within each bar, and verifying snare hits on beats 2 and 4. The consistent timing across all observed snare hits strongly supports the 110 BPM tempo.\n\n**Revising Kick Drum Placement**\n\nI'm now meticulously re-evaluating the kick drum hits in bar one. While I initially thought there might be a kick at 1.091, a closer listen alongside the guitar riff suggests the kick might be syncopated on the \"and\" of beats 2 and 3, occurring at 0.818 and 1.364 seconds respectively, aligning with the bass/guitar pattern.\n\n**Clarifying Initial Hits**\n\nI'm now scrutinizing the very beginning of bar one, specifically around the 0.000-second mark. I'm trying to determine if the initial sound is a hi-hat or a crash cymbal, and concurrently re-evaluating the presence or absence of a kick drum on beat 3 (1.364s), considering the potential for syncopation against the established 110 BPM and 4/4 meter.\n\n**Confirming Syncopated Kick**\n\nI'm refining my understanding of the kick drum placement. It appears the kick is indeed on the \"and\" of beats 2 and 3, at 0.818 and 1.364 seconds respectively, creating a syncopated pattern. The initial hit at 0.000 is a kick alongside the hi-hat.\n\n**Verifying Bar Structure**\n\nI'm now cross-referencing the chord changes across all eight bars to pinpoint the exact bar structure and timing. My analysis of the chord progression suggests a repetition pattern, potentially every two or four bars, and I'm meticulously checking if bar two mirrors bar one to confirm this.\n\n**Examining Bar Variations**\n\nI'm now scrutinizing bars 4 and 8 for potential drum fills. I'm meticulously listening to the period from 6.545 to 8.727 seconds, paying close attention to the initial hit at 6.545, and checking for any deviation from the established kick, snare, and hi-hat pattern that might indicate variation.\n\n**Analyzing Bar Four Differences**\n\nI'm revisiting bar four specifically, as it seems to differ from the preceding bars. My previous assumption of a fill is being questioned; I'm closely re-examining the drum hits, particularly around the 7.636-second mark, to discern if it's a standard hi-hat or something else, and confirming if the snare pattern deviates from the expected beats 2 and 4.\n\n**Confirming Crash Cymbal**\n\nI've pinpointed a crash cymbal at the start of the second phrase (8.727 seconds), coinciding with the return of the main D5 riff. This confirms a distinct event marking the phrase transition. Bar four, however, lacks a drum fill as initially suspected.\n\n**Confirming Initial Crashes**\n\nI'm now certain that both the initial hit at 0.000 seconds and the one at 8.727 seconds are crash cymbals, marking the start of phrases. I'm meticulously mapping the drum hits in bars 5 through 8, noting the consistent hi-hat and snare patterns, and investigating the precise nature of the cymbal at 15.273.\n\n**Confirming Final Hit**\n\nI'm meticulously re-examining the audio's conclusion at 17.455 seconds. My current assessment indicates this final event is a combination of a kick drum and a crash cymbal, aligning with the concluding chord hit in the guitar and bass. I'm now doing a final sweep of all noted events.\n\n**Updating Cymbal Identification**\n\nI've confirmed the initial hit at 0.000 seconds is a crash cymbal, not a hi-hat, and it occurs alongside the kick drum. The hi-hat sequence then begins at 0.273 seconds, marking beat 1.5. This clarifies the very start of the audio.\n\n**Clarifying Cymbal and Kick Interactions**\n\nI'm now thoroughly re-evaluating the start of each phrase and bar, particularly the interaction between crash cymbals and kick drums. It appears the initial hit at 0.000 and the one at 8.727 are both crash cymbals accompanying kick drums, marking phrase beginnings. However, the start of bar 2 at 2.182 features a kick and hi-hat, not a crash.\n\n**Revising Bar Start Analysis**\n\nI'm re-evaluating the very start of each bar. It seems I was mistaken about crash cymbals on bars 2 through 8; only the initial and phrase-starting hits feature them. I've also confirmed the tempo is precisely 110 BPM, with the final hit at 17.455 seconds likely being a kick and crash.\n\n**Finalizing Beat Timestamps**\n\nI've meticulously calculated and verified the precise timestamps for all 64 eighth notes across the eight bars, confirming the 110 BPM tempo and 4/4 meter. My final analysis incorporates the identified kick, snare, hi-hat, and crash cymbal events, ensuring every beat is accounted for.\n\n**Completing Beat Analysis**\n\nI have now finalized the timestamps for all eighth notes across the eight bars, confirming the 110 BPM tempo and 4/4 meter. My analysis accounts for all identified kick, snare, hi-hat, and crash cymbal events, ensuring a complete and precise mapping of the drum track.\n\n**Reconfirming Subtle Drum Hits**\n\nI'm meticulously re-examining bar four and bar eight, specifically listening for any subtle drum variations like ghost notes or fills, but the groove appears remarkably consistent. I've also confirmed there are no additional kicks or snares on beat three in any bar; the pattern remains steadfast.\n\n**Refining Kick Syncopation**\n\nI'm now precisely calibrating the timing of those syncopated kick drums. The interval between them is a clean quarter note, indicating they fall on the \"and\" of beats 2 and 3, confirming their placement at 0.818 and 1.364 seconds respectively. This clarifies the rhythmic pulse.\n\n**Confirming Kick Patterns**\n\nI'm reconfirming the syncopated kick drum pattern, specifically noting the quarter-note interval between kicks falling on the \"and\" of beats 2 and 3. I've verified kicks on beat 1 of each bar, plus the syncopated ones, and am now double-checking the initial beats of bars 2 through 8 to ensure consistency.\n\n**Correcting Cymbal Entries**\n\nI've identified additional crash cymbals at the start of bar four (6.545s) and bar eight (15.273s), coinciding with guitar chord changes. I'm revising my previous entries to reflect these, ensuring accuracy regarding where crash cymbals occur in relation to other drum hits.\n\n**Confirming Cymbal Pattern**\n\nI've identified a consistent pattern of crash cymbals marking phrase beginnings at bars 1, 4, 5, and 8. Other bar starts feature a kick and hi-hat. The final hit is also a kick and crash. This confirms a rhythmic structure across the entire audio clip.\n\n**Verifying Eighth Note Accuracy**\n\nI'm meticulously mapping the eighth notes across all bars, confirming that crash cymbals replace hi-hats on beat 1 for bars 1, 4, 5, and 8. I've also verified the presence of hi-hats with kicks on beat 1 for the remaining bars, ensuring a complete and accurate transcription.\n\n**Recalculating Eighth Note Timings**\n\nI'm now meticulously recalculating and rounding all eighth note timestamps to three decimal places, based on the confirmed 110 BPM tempo. This revision ensures absolute precision for each beat and sub-beat, refining the overall accuracy of the drum event mapping.\n\n**Finalizing Beat Timestamps**\n\nI have meticulously calculated and verified the precise timestamps for all 64 eighth notes across the eight bars, confirming the 110 BPM tempo and 4/4 meter. My final analysis incorporates the identified kick, snare, hi-hat, and crash cymbal events, ensuring every beat is accounted for.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p06_alt_78_44/full_mix.wav",
+ "audio_sha256": "eb884337eabf614edd4a2b197072961397435f21cfee0d635b201a9c581d87d3",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:51:43.849348+00:00",
+ "error": null
+}

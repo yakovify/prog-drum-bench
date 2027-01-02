@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904113-VCkkzApJDpUgRxBZcyhF",
+  "created": 1798904113,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 836,
+   "completion_tokens": 4194,
+   "total_tokens": 5030,
+   "cost": 0.032709,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 413,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.032709,
+    "upstream_inference_prompt_cost": 0.001254,
+    "upstream_inference_completions_cost": 0.031455
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2933,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.032709,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 16.06
+   }
+  ],
+  "latency_s": 16.061,
+  "reasoning": "**Listening for Rhythms**\n\nI've begun analyzing the audio clip, focusing on identifying the tempo and meter to accurately transcribe the drum passage. My current efforts are directed at discerning the precise beat and bar structure from the audio's duration of approximately 15.5 seconds.\n\n**Confirming Tempo**\n\nI've confirmed the tempo is 92 BPM. My latest analysis indicates a 4/4 time signature, with six complete bars within the audio clip. This rhythm seems consistent across the entire segment.\n\n**Refining Rhythms**\n\nMy calculations confirm the audio duration aligns perfectly with 24 quarter notes at 92 BPM. I am now meticulously detailing each beat, focusing on differentiating between kicks and snares, and confirming the precise placement of hi-hats throughout the six bars, particularly noting subtle variations between the initial and subsequent bars.\n\n**Detailing Events**\n\nI've meticulously mapped out each event within the 92 BPM, 4/4 time signature, noting the precise timings for kicks, snares, and hi-hats. I've confirmed the presence of crash cymbals and fills, particularly at the start of bars 1 and 4, and am now cross-referencing my transcribed timings against the calculated grid to ensure accuracy.\n\n**Mapping Exact Timings**\n\nI've now mapped the precise timings for every kick, snare, and hi-hat hit, along with the cymbals and fills. My latest refinement confirms the pattern across bars 4, 5, and 6, ensuring accuracy down to the millisecond for each event.\n\n"
+ },
+ "passage_id": "p03_58",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p03_58/isolated_drums.wav",
+ "audio_sha256": "ecc4207bbf416de4ef0f36774596194fca733214fafac78ab96f95db869dc8e2",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:35:13.773240+00:00",
+ "error": null
+}

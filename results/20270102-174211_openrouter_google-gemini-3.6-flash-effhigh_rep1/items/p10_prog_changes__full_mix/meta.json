@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798905519-qSwLgbKW8kWw2Ib0QJo0",
+  "created": 1798905519,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 891,
+   "completion_tokens": 17062,
+   "total_tokens": 17953,
+   "cost": 0.1293015,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 468,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1293015,
+    "upstream_inference_prompt_cost": 0.0013365,
+    "upstream_inference_completions_cost": 0.127965
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 15144,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.1293015,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 61.306
+   }
+  ],
+  "latency_s": 61.306,
+  "reasoning": "**Processing Audio Transcription**\n\nI am currently focused on extracting the drum passage from the provided audio. My next steps involve determining the tempo in BPM and then meticulously identifying each bar, noting its start time and time signature. I will then proceed to transcribe the rhythmic groupings within each bar.\n\n**Refining Tempo and Meter**\n\nI've now pinpointed the tempo at a consistent 110 BPM. My focus has shifted to precisely delineating each bar's start time and confirming the time signature, which appears to be 4/4, to ensure accurate rhythmic transcription moving forward.\n\n**Verifying Bar Structure**\n\nI am now meticulously verifying the bar structure based on the 110 BPM and 4/4 meter. I'm cross-referencing the precisely timed drum hits against expected beat durations to confirm the start and end points of each bar, especially the final bar which seems to extend to around 17.5 seconds.\n\n**Analyzing Bar One Rhythms**\n\nI'm now delving into the specifics of Bar 1, meticulously dissecting the timing of each kick drum hit and hi-hat pattern. My current focus is on confirming the precise placement of kicks and snares to establish the core groove of this initial bar.\n\n**Clarifying Drum and Bass Elements**\n\nI'm now diligently differentiating between kick drum impacts and bass synth notes. My focus is on accurately identifying the kick drum hits within Bar 1, cross-referencing them with snare occurrences and hi-hat patterns to solidify the rhythmic foundation.\n\n**Revisiting Drum Fill Timing**\n\nI'm meticulously re-examining the drum fill in Bar 8, paying close attention to the precise timings of individual hits, particularly around the 16.091 to 16.909-second mark. I'm also questioning the exact tempo, as slight variations could impact the accuracy of these finer rhythmic details.\n\n**Confirming Tempo and Meter**\n\nI've re-verified the tempo at precisely 110 BPM, with each beat lasting 0.5454 seconds. My analysis confirms a consistent 4/4 time signature across all eight bars, with each bar occupying exactly 2.182 seconds. I am now ready to detail the rhythmic patterns within each bar.\n\n**Detailing Bar One Percussion**\n\nI've confirmed all bars are indeed 4/4. My current focus is on Bar 1, meticulously identifying every drum hit. I'm specifically analyzing the timing of the cymbal crash, kick drum, and hi-hat patterns, noting their precise occurrences within the first 2.182 seconds.\n\n**Analyzing Cymbal Patterns**\n\nI've now confirmed that a crash cymbal marks the beginning of bars 1, 3, 5, and 7. My current investigation is whether a closed hi-hat also sounds concurrently with these crashes, or if the hi-hat is omitted during those specific accents, contrasting with the kick and hi-hat start of bars 2, 4, 6, and 8.\n\n**Confirming Kick Drum Placement**\n\nI'm now scrutinizing the kick drum placements within Bar 1. I've identified potential kicks at 0.000, 0.818, 1.091, and 1.909 seconds, also noting concurrent hi-hats on most of these beats and snares at 0.545 and 1.636 seconds.\n\n**Revisiting Kick Drum Timings**\n\nI've encountered a discrepancy regarding kick drum placements in Bar 1. My previous analysis suggested kicks at 0.000, 0.818, 1.091, and 1.909 seconds, but a closer listen reveals potential kicks at 0.000, 0.818, and 1.909 seconds. I am now re-evaluating the presence and precise timing of kicks, particularly around what I previously identified as beats 2.5 and 3.\n\n**Confirming Rhythmic Loop**\n\nI've established a consistent 2-bar repeating pattern for kick and snare, with a crash cymbal accenting the first beat of every odd-numbered bar. I'm now analyzing the intricate hi-hat placements to complete the rhythmic transcription of the first four bars.\n\n**Investigating Bar 4's End**\n\nI'm currently scrutinizing the final moments of Bar 4, specifically the transition from beat 4 to the start of Bar 5. I'm trying to determine if the rhythmic pattern holds true or if a subtle fill is occurring around the 8.182 to 8.727-second mark, especially at 8.455 seconds, where the sound is ambiguous.\n\n**Completing Drum Fill Analysis**\n\nI've confirmed Bar 8 contains a significant drum fill, distinct from the established grooves. My current focus is on precisely transcribing the individual hits within this fill, particularly around beats 1.5 and 2, to accurately capture its rhythmic complexity and provide a complete overview of the piece.\n\n**Transcribing Bar 8 Fill**\n\nI'm meticulously analyzing the intricate drum fill in Bar 8, from beat 1 through the transition to Bar 9. My current focus is on accurately identifying each percussive hit, particularly around the 16.364-second mark, to distinguish between snare and tom sounds and precisely map the rhythmic complexity of this concluding section.\n\n**Revisiting Fill Transitions**\n\nI'm closely examining the final moments of the Bar 8 fill, specifically the sequence from 16.364 to 17.455 seconds. I'm re-evaluating whether the rapid succession of hits are all eighth notes or if there are sixteenth notes, and I'm trying to discern the exact instrument being struck for each hit, particularly the ambiguous sounds at 16.636 and 17.182 seconds.\n\n**Confirming Fill Instruments**\n\nI've confirmed the Bar 8 fill consists of a Snare, two Toms, and a Kick, ending with a final Kick and Cymbal. I'm now re-examining bars 1-7 for any other fills and scrutinizing the hi-hat's presence at the start of bars 1, 3, 5, and 7 alongside the cymbal crash.\n\n**Clarifying Hi-Hat Attacks**\n\nI've confirmed that the hi-hat is indeed present with the kick drum at the start of bars 2, 4, 6, and 8. However, I'm now meticulously re-evaluating bars 1, 3, 5, and 7: I've determined there's no crash on beat 1, but a closed hi-hat *and* kick hit concurrently with the cymbal crash. My current focus is on whether the right hand, playing the crash, would simultaneously omit the hi-hat on beat 1, and then move to the hi-hat on beat 1.5.\n\n**Confirming Hi-Hat Interaction**\n\nI've now confirmed a concurrent kick and closed hi-hat on beat 1 of bars 1, 3, 5, and 7, alongside the cymbal crash. My current focus is on the precise interaction of the right hand: whether it crashes on beat 1 and immediately moves to the hi-hat, or if the hi-hat is struck independently on beat 1.5.\n\n**Discerning Fill Endings**\n\nI'm meticulously re-examining the final hit of the Bar 8 fill at 17.182 seconds. My current analysis suggests it's a low-pitched instrument, likely a kick drum or a floor tom, given its deep resonance. I am comparing its sound against the confirmed kick at 17.455 seconds to confirm its identity.\n\n**Confirming Fill Sequence**\n\nI've identified a clear tom progression within the Bar 8 fill, with hits at 16.636, 16.909, and 17.182 seconds corresponding to high, mid, and low toms respectively, preceded by a snare at 16.364. This sequential pattern now solidifies the fill's instrumentation.\n\n**Analyzing Fill Intensities**\n\nI'm confirming the instrumentation of the Bar 8 fill: snare at 16.364 seconds, then a rapid succession of toms at 16.636, 16.909, and 17.182 seconds, culminating in a kick and cymbal at 17.455. I'm also verifying that the hi-hat only plays up to beat 2 of this bar, specifically stopping after the kick at 16.091 seconds.\n\n**Verifying Hi-Hat Occurrence**\n\nI am diligently confirming the presence of a hi-hat on the eighth notes throughout bars 1 through 7, particularly around the 0.2727-second intervals. My primary focus is on whether the hi-hat is also played concurrently with the crash cymbal on beat 1 of odd-numbered bars, or if the crash replaces the hi-hat in those instances.\n\n**Confirming Hi-Hat Patterns**\n\nI have confirmed that the right hand does not strike the hi-hat concurrently with the crash cymbal on beat 1 of odd bars. My analysis now indicates a continuous eighth-note hi-hat pattern throughout, playing with every kick and snare, and also on the off-beats.\n\n**Mapping Eighth Note Rhythms**\n\nI've now meticulously mapped out all eighth note events across bars 1-4. My current focus is on precisely detailing the hi-hat activity, ensuring it aligns with every kick and snare, and confirming its absence on beat 1 of odd bars due to the cymbal crash.\n\n**Detailing Eighth Note Patterns**\n\nI've now precisely mapped the eighth note occurrences throughout bars 5, 6, and 7. My current task involves cross-referencing these with the confirmed hi-hat patterns, specifically noting their presence on every beat and off-beat, except for beat 1 of odd bars due to the cymbal crash.\n\n**Finalizing Bar Structure and Fill Details**\n\nI've confirmed the 4/4 time signature and null grouping for all bars. My current focus is on the Bar 8 fill, specifically verifying the precise instrumentation and timing of the final few hits. I'm meticulously re-evaluating the events from 16.364 seconds onwards to ensure the snare, toms, kick, and final cymbal crash are accurately represented, including the concluding kick and cymbal at 17.455 seconds.\n\n**Validating Bar Structure Format**\n\nI've confirmed that a single entry for Bar 1 with the 4/4 time signature and null grouping is sufficient for the entire piece, as the meter and grouping remain constant. My current focus is on accurately validating the start times of each subsequent bar to ensure they align perfectly with the calculated 110 BPM tempo and the 2.182-second duration per bar.\n\n**Validating Event Timings**\n\nI've confirmed the tempo is precisely 110 BPM, which simplifies calculations to exact intervals. My current focus is on meticulously cross-referencing every single event in the list against this precise timing, ensuring accurate rounding and correct instrument assignments to achieve the final, flawless transcription.\n\n**Confirming Hi-Hat at Beat 2.5**\n\nI've confirmed a hi-hat is present at 16.091 seconds, occurring on the \"and\" of beat 2 in Bar 8. This is before the main drum fill begins at 16.364 seconds, meaning it is part of the preceding groove. My focus now is on ensuring all eighth notes, including this one, are accurately captured.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p10_prog_changes/full_mix.wav",
+ "audio_sha256": "19821eb8403cf012633aee2b7663dd6488ca66298fd43a3ed36b4440b9e79112",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:58:39.035849+00:00",
+ "error": null
+}

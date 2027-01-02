@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798905155-D7iSsrxbmT5oT7xYI5hj",
+  "created": 1798905155,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 911,
+   "completion_tokens": 13858,
+   "total_tokens": 14769,
+   "cost": 0.1053015,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1053015,
+    "upstream_inference_prompt_cost": 0.0013665,
+    "upstream_inference_completions_cost": 0.103935
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 11836,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.1053015,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 51.069
+   }
+  ],
+  "latency_s": 51.069,
+  "reasoning": "**Analyzing Drum Beat**\n\nI'm currently focused on dissecting the audio clip, paying close attention to the rhythmic elements. My immediate goal is to identify the tempo and meter of the drum pattern, starting with a precise timestamped analysis of the initial crash cymbal hit.\n\n**Revising Tempo Estimates**\n\nI've begun refining the tempo calculation, re-evaluating the beat timings. Initial analysis suggested 120 bpm, but I'm now focusing on precise downbeat markers to confirm this or identify subtle deviations within the bar structure.\n\n**Mapping Drum Events**\n\nI'm meticulously mapping each drum event to precise timestamps. My focus is on accurately charting the kick and snare placements within each bar to confirm the initial 4/4 assumption and identify any subtle rhythmic variations.\n\n**Refining Beat Placement**\n\nI'm now scrutinizing the precise placement of individual drum hits, particularly the kick and snare. My current focus is on the 'a' of beat 3 and similar subdivisions, re-listening to confirm their exact timing within the bar and whether they represent a kick or something else.\n\n**Confirming Rhythmic Subdivisions**\n\nI'm now meticulously verifying the hi-hat pattern, confirming its placement on eighth notes at 0.25-second intervals. I'm also analyzing the initial crash cymbal hit at 0.00 seconds, considering whether it's a solo crash or a combined hit with the kick drum. My current focus is on precisely identifying kick and snare placements alongside these cymbal events, looking for sixteenth-note kicks like the one at 1.375 and potential double kicks across bar lines at 1.875 and 2.00. I've also noted a shift to crash/ride cymbals from 8.00 seconds onward.\n\n**Distinguishing Cymbal Types**\n\nI'm now differentiating between crash and ride cymbals. From 8.00 to 16.00, it's clear the pattern is a ride cymbal playing eighth notes, not hi-hat. The initial 0.00 hit is indeed a crash and kick.\n\n**Verifying Tempo Accuracy**\n\nI've now conclusively established the tempo at precisely 120.0 BPM by aligning 32 quarter beats across the full 16-second duration. My analysis confirms no discernible offset or drift, with downbeats falling exactly on the calculated 2.0-second intervals.\n\n**Transcribing Drum Hits**\n\nI'm now meticulously transcribing every single drum hit within the established bars. My focus is on precisely marking the timing and instrument for each event, starting with the initial crash and kick at 0.000 seconds.\n\n**Detailing Drum Pattern**\n\nI'm now focusing on the intricate details of the drum pattern, specifically the precise timings of kicks and snares. I'm listening intently to the interval between 1.500s and 2.000s, trying to pinpoint the exact placement of the kick drum after the snare at 1.500s and before the downbeat of the next bar at 2.000s. I'm questioning if there's a kick at 1.875s or if it's part of a double kick pattern spanning across the bar line.\n\n**Comparing Drum Bar Patterns**\n\nI'm now systematically comparing the drum patterns across the first four bars, meticulously noting each kick, snare, and hi-hat event. My goal is to determine if these bars represent a repeating loop, with the primary variation being the initial cymbal hit at 0.00 seconds.\n\n**Analyzing Drum Loop**\n\nI've confirmed the core drum pattern repeats every four bars, with consistent kick and snare placements on beats 1 and 3 respectively. The initial bar features a crash, and I'm now investigating the subtle kick drum variations within beat 4.\n\n**Investigating Cymbal Timbre**\n\nI'm now focusing on the cymbal timbre from 8.00 seconds onward. It's clear the eighth notes are played on a ride cymbal, not hi-hats, and I'm confirming these are transcribed as \"cymbal\" per instructions.\n\n**Evaluating Drum Bar Repetition**\n\nI'm now diligently comparing the drum patterns in bars 5-8 against the established loop of bars 1-4. My current focus is on pinpointing any deviations, particularly in the kick and snare placements, to ascertain if the pattern remains identical or if subtle fills are introduced.\n\n**Confirming Cymbal Types**\n\nI've confirmed the groove from 0:14 to 0:16 is identical to previous bars, with no fills. I also double-checked for toms and found none, only kick, snare, hi-hat, and crash/ride cymbals. The sustain and wash confirm the 8.00-16.00 pattern is a crash/ride cymbal, not open hi-hat. At 0.00, I believe it's a crash and kick, but no hi-hat.\n\n**Refining Kick and Hi-Hat Timings**\n\nI'm now meticulously refining the exact timings for kick and hi-hat hits. I've confirmed that at 1.375 and 1.875 seconds, only a kick drum is present, not a hi-hat. Additionally, I've clarified that while hi-hats accompany kicks at bar lines (2.00, 4.00, 6.00), the initial crash at 0.00 and the start of the second section at 8.00 are kick-only with cymbals, not hi-hats.\n\n**Confirming Cymbal and Hi-Hat Activity**\n\nI've now verified that from 8.00 to 15.75 seconds, a cymbal plays eighth notes, coinciding with kicks and snares. Critically, I've reconfirmed that the initial hits at 0.00, 8.00, and 16.00 seconds are exclusively crash and kick, with no hi-hat present.\n\n**Scrutinizing Hi-Hat Accents**\n\nI'm now focusing on the nuances of the hi-hat, specifically looking for open hi-hat sounds or ghost notes within bars 1-4. I'm meticulously re-listening to the \"and\" of beat 4 (1.75, 3.75, 5.75, 7.75) to determine if the hi-hat is open. I've confirmed the label \"hihat\" encompasses both closed and open states, simplifying transcription.\n\n**Verifying Kick Drum Placement**\n\nI'm currently re-examining the exact placement of kick drums, particularly around beat 3. I've confirmed a kick at 1.375s, precisely on the 'a' of beat 3. The final kick is also confirmed to be immediately before the downbeat of the next bar at 1.875s, not on beat 4 itself.\n\n**Confirming Kick Pattern**\n\nI'm now solidifying the kick drum placements, specifically verifying the \"dum-DUM\" transition across bar lines. I'm also confirming the placement of kicks on beat 3 and the 'a' of beat 4 within each bar, ensuring this core pattern repeats consistently across all measured bars.\n\n**Finalizing Drum Pattern**\n\nI have now meticulously transcribed all drum hits across the analyzed sections, confirming the 120 BPM tempo and 4/4 time signature. The core pattern repeats consistently, with a shift from hi-hats to ride cymbal after 8 seconds.\n\n**Confirming Quantized Pattern**\n\nI've verified the pattern is perfectly quantized, with every eighth note precisely 0.250 seconds apart. This confirms an electronic or sequenced drum pattern, with no timing variations detected.\n\n**Updating Bar Entries**\n\nI'm now refining the bar entries to reflect the instructions precisely. I've confirmed the tempo is exactly 120 BPM and will now list only the bar where the time signature or grouping changes. Since they remain constant, I will only specify the start of the first bar.\n\n**Ordering Drum Events**\n\nI'm finalizing the event list, ensuring a consistent order for simultaneous hits. Kick, then snare, then hi-hat/cymbal will be my standard for all timestamps.\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:52:35.414147+00:00",
+ "error": null
+}

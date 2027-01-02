@@ -1,0 +1,69 @@
+{
+ "model_id": "meta/muse-ember-1.1",
+ "model_version": "meta/muse-ember-1.1",
+ "request": {
+  "model": "meta/muse-ember-1.1",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "max"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798905097-bErCqc6ZNWBcgIkvYc1H",
+  "created": 1798905097,
+  "provider": "Meta",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 640,
+   "completion_tokens": 6847,
+   "total_tokens": 7487,
+   "cost": 0.002398546,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 628,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002398546,
+    "upstream_inference_prompt_cost": 2.096e-06,
+    "upstream_inference_completions_cost": 0.00239645
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 5233,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.002398546,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 20.87
+   }
+  ],
+  "latency_s": 20.87,
+  "reasoning": "Transcribing an audio drum passage for tempo, bar structure, and time signature under abstract output constraints.Checking for an attached audio file before proceeding with the transcription.Extending the check to note the absence of audio content and the resulting transcription uncertainty.Ruling out audio access and noting the need to guess tempo and meter without waveform data.Balancing sparse event generation against tempo uncertainty to reduce false positives.Selecting a 4/4 120 BPM 8-bar canonical rock pattern as the highest-probability prior for event generation.Generating a repeating 8-bar 4/4 drum event list with kick, snare, and hihat timing."
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:51:37.451807+00:00",
+ "error": null
+}

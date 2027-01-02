@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798905476-dSeFscHJlRtcfrgxxQ41",
+  "created": 1798905476,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 891,
+   "completion_tokens": 13171,
+   "total_tokens": 14062,
+   "cost": 0.100119,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 468,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.100119,
+    "upstream_inference_prompt_cost": 0.0013365,
+    "upstream_inference_completions_cost": 0.0987825
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 11320,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.100119,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 43.076
+   }
+  ],
+  "latency_s": 43.076,
+  "reasoning": "**Processing Audio Transcription**\n\nI am currently focused on accurately transcribing the audio clip provided. My goal is to output this information exclusively as a JSON object, containing fields for tempo in BPM and a list of bars with their respective start times, time signatures, and grouping details. No markdown or prose will be included in the final output.\n\n**Measuring Audio Structure**\n\nI've begun analyzing the audio clip, focusing on discerning its tempo and time signature. Initial measurements suggest a tempo around 127 BPM. I'm currently tracing the beat intervals to confirm the bar structure and identify the precise start times for each bar.\n\n**Refining Bar Structure**\n\nI'm re-evaluating the initial bar breakdown. It seems I need to listen more critically to the precise timing of individual drum hits within Bar 1 to accurately map out the beats and confirm the 4/4 meter. My current BPM estimate is holding steady.\n\n**Confirming Beat Patterns**\n\nI'm now meticulously verifying the beat patterns for each bar. My current analysis confirms a consistent 4/4 time signature and a stable tempo around 127 BPM. I'm double-checking the precise timings of the snare and kick drums to ensure accurate bar start estimations.\n\n**Analyzing Drum Fills**\n\nI'm examining the drum fills, particularly in bars 8 and 9. I've identified a complex tom and snare pattern within bar 8, and I'm now meticulously tracing these fills to ensure accurate beat and bar start times, especially around the 13.22s to 15.11s mark.\n\n**Confirming Tempo and Meter**\n\nI've confirmed the audio is precisely 127 BPM with a consistent 4/4 time signature throughout all bars. I've meticulously verified the beat durations and bar start times, and I am now proceeding to transcribe every individual drum event.\n\n**Verifying Kick and Hi-hat Patterns**\n\nI'm meticulously re-examining the precise placement of the kick and hi-hat in Bar 1. I'm questioning whether the hi-hat is consistently on every 8th note and how the kick at 1.181s aligns with beat 3-and. My current BPM and time signature estimates remain unchanged.\n\n**Revisiting Bar Starts**\n\nI'm carefully re-listening to the beginnings of each bar. It appears my previous assumption about bar-to-bar consistency was flawed. I need to meticulously check if each bar indeed starts with a crash or if it varies, especially in the initial bars.\n\n**Investigating Bar 5 Variations**\n\nI am re-examining Bar 5, specifically around the 8.98s mark. I'm trying to distinguish between a snare hit and a hi-hat or ride pattern to refine the bar's event sequence. My tempo and meter analyses remain stable.\n\n**Detailing Drum Fill Events**\n\nI'm meticulously dissecting the drum fill from bar 8 into bar 9. My focus is on identifying every single hit within the complex pattern, whether it's a tom, snare, or kick, and mapping its precise timing against a 16th-note grid. This granular analysis is crucial for accurately capturing the fill's dynamics and its impact on bar start times.\n\n**Mapping Drum Fill Notes**\n\nI am now meticulously mapping the individual notes within the drum fill, breaking them down to the 16th-note level. I've identified a sequence of toms and snares, and I am correlating these with precise timestamps to ensure accuracy in the final JSON output.\n\n**Refining Fill Notes**\n\nI am meticulously differentiating between tom and kick hits in the recent drum fill. My current analysis leans towards identifying the hits at 14.410s and 14.528s as kick drums, fitting a common fill pattern. I'm now systematically cross-referencing all drum events for final precision.\n\n**Finalizing Drum Events**\n\nI am now meticulously cross-referencing all identified drum events, differentiating between kick and tom hits in the fill. My focus has shifted to confirming the presence and precise timing of every hi-hat, snare, tom, and kick hit across all bars, ensuring the final JSON output is complete and accurate.\n\n**Validating Hi-hat Patterns**\n\nI am meticulously verifying the hi-hat pattern in bars 3 through 6. My analysis confirms a consistent 8th-note hi-hat on every beat, with the exception of the initial crash and kick. I've also re-evaluated bar 5 and confirmed it follows the established pattern, not containing a fill.\n\n**Re-evaluating Bar Onsets**\n\nI'm meticulously re-evaluating the exact start of each bar, particularly Bar 2. It appears I misidentified the initial instrument. My analysis now confirms Bar 2 begins with a hi-hat and kick, not a crash, and I am verifying how this affects subsequent hi-hat patterns.\n\n**Confirming Cymbal Patterns**\n\nI'm confirming a new pattern: a crash cymbal begins every other bar, specifically the odd-numbered ones, while even-numbered bars commence with a hi-hat and kick. This clarifies the onsets for bars 2, 4, 6, and 8.\n\n**Identifying Phrasing Structure**\n\nI've successfully identified a consistent 2-bar phrasing structure. Odd bars consistently begin with a crash and kick, while even bars start with a hi-hat and kick. This pattern explains the onsets for all bars and makes perfect musical sense. I am now proceeding to verify the hi-hat patterns within each bar.\n\n**Validating Phrasing Consistency**\n\nI'm now meticulously validating the identified 2-bar phrasing structure across all bars. My current focus is on ensuring the cymbal and kick onsets in odd bars, and hi-hat and kick onsets in even bars, are consistently applied and accurately timestamped, leading towards final output generation.\n\n**Finalizing Event Timings**\n\nI am meticulously cross-referencing the newly added tom and kick hits in Bar 8 with the established 16th-note grid. My analysis is now focused on the precise timing of the snare at 14.646s, ensuring it accurately aligns with beat 4. All other drum events, including hi-hats, have been validated.\n\n**Refining Snare Roll Accuracy**\n\nI'm meticulously refining the snare roll at the end of Bar 8. My latest analysis confirms three distinct snare hits at 14.646s, 14.764s, and 14.882s, aligning with beats 4, 4-e, and 4-and respectively. I've also confirmed the hi-hat plays concurrently with the kick and snare on these beats.\n\n**Finalizing Beat Timings**\n\nI am meticulously verifying the theoretical timestamps against the actual audio for every beat. My current focus is on ensuring the hi-hat, snare, tom, and kick hits align perfectly with the calculated 16th-note subdivisions, especially during the complex drum fill in Bar 8, to produce the most accurate JSON output.\n\n"
+ },
+ "passage_id": "p10_prog_changes",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p10_prog_changes/isolated_drums.wav",
+ "audio_sha256": "d5ff48553b83f3e90ba5eea58d3308d4c2def96a1e7f42cb8598d6aa03fe96cb",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:57:55.940154+00:00",
+ "error": null
+}

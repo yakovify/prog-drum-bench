@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904364-xGSsdurAE4PTxtl65Yw5",
+  "created": 1798904364,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 911,
+   "completion_tokens": 3030,
+   "total_tokens": 3941,
+   "cost": 0.0240915,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0240915,
+    "upstream_inference_prompt_cost": 0.0013665,
+    "upstream_inference_completions_cost": 0.022725
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1346,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0240915,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 11.72
+   }
+  ],
+  "latency_s": 11.72,
+  "reasoning": "**Analyzing Drum Track**\n\nI'm currently focused on deciphering the rhythm and tempo of the provided drum audio. My initial assessment suggests a duration of approximately 18-19 seconds, and I'm now actively analyzing the beat structure to determine the BPM and identify individual rhythmic events.\n\n**Refining Beat Timings**\n\nI've established a working tempo of 130 BPM and a 4/4 meter. I'm now meticulously mapping the precise timestamps for each bar and individual drum hits, particularly focusing on clarifying the hi-hat pattern to better understand the rhythmic subdivisions within each beat.\n\n**Adjusting Kick Patterns**\n\nI'm refining the kick drum placement. While the initial assumption of kicks on beats 1 and 3 seems plausible, there's an additional percussive element around beat 3.5 (1.154) that requires closer inspection. I'm cross-referencing timings to confirm if it's a ghost kick or part of a syncopated pattern.\n\n"
+ },
+ "passage_id": "p09_1516",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p09_1516/full_mix.wav",
+ "audio_sha256": "9c7f47665183993c02c8ca26e5703893a8f7ad98b015f5241b73c7d1d175334e",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:39:24.591986+00:00",
+ "error": null
+}

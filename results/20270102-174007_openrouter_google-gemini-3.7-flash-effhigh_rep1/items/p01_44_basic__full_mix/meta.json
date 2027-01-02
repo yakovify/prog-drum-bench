@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.7-flash",
+ "model_version": "google/gemini-3.7-flash",
+ "request": {
+  "model": "google/gemini-3.7-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904468-IFjflM5dcA3KNsfU3rWb",
+  "created": 1798904468,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 861,
+   "completion_tokens": 16860,
+   "total_tokens": 17721,
+   "cost": 0.1277415,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 438,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.1277415,
+    "upstream_inference_prompt_cost": 0.0012915,
+    "upstream_inference_completions_cost": 0.12645
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 14586,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.1277415,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 107.45
+   }
+  ],
+  "latency_s": 107.45,
+  "reasoning": "**Analyzing Drum Tempo**\n\nI'm currently focusing on determining the tempo of the provided drum audio. My initial approach involves listening for prominent downbeats and attempting to establish a consistent beat count. I'm also considering the presence of other instrumental elements that might assist in this calculation.\n\n**Refining Tempo Estimation**\n\nI'm now focusing on refining the tempo estimation, cross-referencing initial beat detection with potential phrase lengths. I've noted a significant event around 8 seconds, which I'm investigating as a potential bar or phrase marker to validate earlier rhythmic observations and compare against calculated BPM values.\n\n**Identifying Meter Patterns**\n\nI'm delving into the rhythmic structure to determine the meter. Initial counting suggests a 4/4 time signature, but I'm scrutinizing kick and snare placements to confirm. The perceived snare hits on beat 3 are leading me to consider a half-time feel or a ~70 bpm quarter-note tempo, which I'm actively validating against the observed beat intervals.\n\n**Confirming Tempo and Meter**\n\nI've successfully pinpointed a section change at 8.57 seconds and, by dividing this by five bars, calculated a precise 140 BPM. The time signature appears to be consistently 4/4 throughout, with bar lengths aligning perfectly with this tempo.\n\n**Verifying Beat Intervals**\n\nI'm now meticulously transcribing each drum hit. I've established a precise grid based on the 140 BPM tempo, detailing 16th note positions within each bar. This detailed analysis is confirming the consistent 4/4 meter and the accuracy of the previously calculated tempo.\n\n**Transcribing Drum Hits**\n\nI am now meticulously transcribing each drum hit within the first bar. I've established a precise grid based on the 140 BPM tempo, detailing 16th note positions. My current focus is on accurately mapping the kick drum's placement, particularly around beats 1 and 2, to differentiate between straight subdivisions and potential syncopation.\n\n**Differentiating Drum Sounds**\n\nI'm now actively distinguishing the kick drum from the synth bass. I'm scrutinizing the initial kick hit at 0.000 and comparing it to a potential kick around 0.643, considering the hi-hat and snare placements to confirm the true kick drum occurrences and their rhythmic subdivisions.\n\n**Mapping Drum Accents**\n\nI am now meticulously analyzing the precise placement of each kick drum hit against the established 140 BPM grid. My current focus is on differentiating between quarter notes and syncopated hits, particularly the rhythmic pattern occurring around beats 2 and 4 in the first bar, to confirm if the initial kick at 0.000 is an outlier or part of a consistent pattern.\n\n**Confirming Snare Placement**\n\nI'm now confirming the consistent placement of the snare drum on beat 3 across multiple bars. My analysis of recorded snare hit timings strongly suggests a repeating pattern, which I am cross-referencing with perceived hi-hat subdivisions and potential open hi-hat occurrences.\n\n**Analyzing Hi-Hat and Kick**\n\nI'm now focusing on the hi-hat pattern, confirming it consistently plays eighth notes with no discernible open hats in the first four bars. My analysis of the kick drum reveals a variation in Bar 2, with the first beat seemingly absent, prompting a re-evaluation of the expected rhythmic placement.\n\n**Re-evaluating Bar Rhythms**\n\nI'm currently re-evaluating the kick drum placements in Bar 2, specifically questioning whether hits at 2.143 and 2.786 are indeed kick drums or potential synth bass notes. I'm comparing these timings against the established 140 BPM grid and the snare placement on beat 3 to confirm the rhythmic accuracy.\n\n**Confirming Bar Rhythms**\n\nI'm confirming that Bar 3's kick pattern mirrors Bar 1, with the first beat absent and a syncopated hit at 2&. However, Bar 4 exhibits a \"kick-kick-snare\" pattern on beats 2 and 3, differentiating it from Bar 2's \"kick-kick-snare\" on beats 2, 2&, and 3. This variation requires further investigation.\n\n**Analyzing Bar Patterns**\n\nI'm now meticulously dissecting the kick drum patterns across bars 3 and 4, noting Bar 3\u2019s absent beat 1 kick but syncopated 2& hit, contrasting with Bar 4\u2019s absent beat 1 and syncopated 2, 2& hits before the snare. I'm currently investigating the fill occurring from beat 3 of Bar 5.\n\n**Analyzing Fill's Rhythm**\n\nI'm meticulously dissecting the fill occurring from beat 3 of Bar 5. I've confirmed it's a series of eight 16th notes, culminating in a crash cymbal. The specific hits are a snare followed by a descending tom pattern, precisely filling beats 3 and 4 with continuous 16th-note subdivisions.\n\n**Dissecting Fill and Transition**\n\nI'm now thoroughly examining the fill starting at beat 3 of Bar 5, confirming it comprises eight 16th notes. My focus has shifted to the transition into Bar 6, where a crash cymbal marks the beginning. I'm actively discerning whether the subsequent cymbal sound is a ride or a sustained crash, as it appears to be played on every beat.\n\n**Distinguishing Cymbal Types**\n\nI'm now differentiating between ride and crash cymbals in bars 6-10. While initially identifying a ride, closer listening to the sustain and metallic ping suggests it's a combination, possibly a crash on the beat and ride on the eighths. All occurrences are now classified as \"cymbal\" for clarity.\n\n**Confirming Cymbal Patterns**\n\nI've confirmed that the cymbal pattern from Bar 6 onwards consistently consists of eighth notes. My current analysis focuses on distinguishing between ride and crash cymbals, and I'm now mapping the kick and snare placements in Bars 6-10 to identify any recurring or novel rhythmic variations.\n\n**Mapping Bar 7 and 8 Rhythms**\n\nI'm mapping the kick and snare placements in bars 7 and 8. Bar 7 mirrors Bar 2's syncopated kick pattern on beats 2 and 4, while Bar 8 reverts to a pattern similar to Bar 1 and 6, with kicks on beats 1, 2&, 4, and 4&.\n\n**Analyzing Bar 10's Endings**\n\nI'm now meticulously scrutinizing the final beats of Bar 10. My current focus is to differentiate between a continuous groove and a potential fill leading into the final hit at the start of Bar 11. I'm listening closely to distinguish snare, kick, and cymbal placements around beats 3 and 4.\n\n**Confirming Final Bar's Groove**\n\nI'm confirming the groove in the final bar before the transition, ensuring no fills are present. My analysis shows it mirrors Bar 1's pattern, ending cleanly on the downbeat of the next bar without any additional rhythmic complexities.\n\n**Mapping Hi-Hat and Kick**\n\nI'm now mapping the hi-hat pattern, confirming it plays eighth notes, and reviewing kick drum placements. My detailed transcription reveals Bar 2's kick pattern differs from the expected, with hits at 2.143 and 2.357. I'm also noting no crash cymbal at the track's start.\n\n**Refining Fill and Bar Rhythms**\n\nI'm currently re-examining the drum fill in Bar 5, confirming it's eight 16th notes from snare to toms, with the hi-hat stopping. I'm also detailing Bar 6's kick and cymbal placements and noting Bar 7's syncopated kick pattern, while mapping subsequent bar variations.\n\n**Continuing Cymbal Analysis**\n\nI'm now differentiating between ride and crash cymbals from Bar 6 onwards. My current focus is mapping the kick and snare patterns to identify any subtle rhythmic variations before the end of the analyzed section.\n\n**Clarifying Hi-Hat Openness**\n\nI'm now focusing on the hi-hat in bars 1-5. My analysis confirms that regardless of whether it's open or closed, the label \"hihat\" is applied. Therefore, I've concluded there are no open hi-hats within these bars, and I'm proceeding with precise timing validations based on the 140 BPM.\n\n**Mapping Bar 5 Fill**\n\nI'm detailing the fill in Bar 5, specifically the eight 16th notes from beat 3 to the end of the bar, comprising a snare followed by a descending tom pattern. I'm also transcribing the kick and cymbal hits in Bar 6, noting a kick on beats 1 and 2&, with eighth-note cymbals.\n\n**Analyzing Bar 7 and 8 Patterns**\n\nI'm meticulously mapping the kick and snare hits for Bars 7 and 8. Bar 7 shows syncopated kicks on beats 2 and 4, mirroring Bar 2, with the snare on beat 3. Bar 8 features a kick on beat 1, followed by kicks on 2& and 4, and 4&, with the snare on beat 3.\n\n**Detailing Bar 9 and 10 Rhythms**\n\nI'm analyzing the kick and snare patterns for Bars 9 and 10. Bar 9 repeats the pattern from Bar 1, with a kick on beat 1, followed by kicks on 2& and 4, and 4&, and the snare on beat 3. Bar 10 exhibits the same pattern for the kick, but the snare placement is on beat 2.5.\n\n**Confirming Bar 10 Snare Placement**\n\nI'm revisiting the snare placement in Bar 10. My analysis indicates the snare falls on beat 2.5, which is a syncopated off-beat. This is different from previous bars where the snare consistently landed on beat 3. I'm double-checking this against the 140 BPM grid.\n\n**Analyzing Final Bars' Grooves**\n\nI'm confirming the groove in Bars 9 and 10. Bar 9 mirrors Bar 1's pattern. Bar 10's snare lands on beat 2.5, creating a slightly different feel before the final hit. I am continuing to map the final moments for any concluding rhythmic variations.\n\n**Refining Timestamps**\n\nI am now meticulously verifying and refining all recorded timestamps, focusing on precise rounding to three decimal places. I'm recalculating 8th and 16th note intervals based on the established 140 BPM to ensure absolute accuracy across the entire track.\n\n"
+ },
+ "passage_id": "p01_44_basic",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p01_44_basic/full_mix.wav",
+ "audio_sha256": "22625f7f7125f9575aff4913fa63aedc49161e93389124cbe83db3f5029bfd40",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:41:08.000136+00:00",
+ "error": null
+}

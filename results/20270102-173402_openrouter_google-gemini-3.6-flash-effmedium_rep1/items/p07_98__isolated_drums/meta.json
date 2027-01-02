@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904253-eQ6JG1PriC4ZimpKBTPz",
+  "created": 1798904253,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 911,
+   "completion_tokens": 6979,
+   "total_tokens": 7890,
+   "cost": 0.053709,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 488,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.053709,
+    "upstream_inference_prompt_cost": 0.0013665,
+    "upstream_inference_completions_cost": 0.0523425
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4704,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.053709,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 25.419
+   }
+  ],
+  "latency_s": 25.419,
+  "reasoning": "**Analyzing Drum Passage**\n\nI'm currently focused on transcribing a drum passage. My initial steps involve determining the tempo and meter of the provided audio, which is approximately 19 seconds long. I'm listening closely to identify the first beat and establish a rhythmic foundation for the transcription.\n\n**Refining Tempo**\n\nI'm now more confident that the tempo is around 140 BPM. I've identified repeating rhythmic figures and established a potential bar length, allowing me to better subdivide the beats and refine the transcription accuracy.\n\n**Revising Meter**\n\nI'm reconsidering the meter. My initial assumption of 4/4 might be incorrect. I'm meticulously aligning hits to beats and suspecting a different subdivision, especially around the snare placements, which don't consistently fall on traditional 2 and 4. Further analysis of bar lengths and hit timings is underway.\n\n**Confirming Tempo**\n\nMy analysis confirms the tempo is precisely 140 BPM. I've identified the second crash cymbal at 8.571 seconds, and precisely calculating the duration between it and the first crash at 0.000 seconds, divided by 20 quarter notes, confirms this exact BPM. This also aligns with a 10-bar phrase in 4/4 time.\n\n**Distinguishing Cymbals**\n\nI've been meticulously analyzing the sound at 8.571 seconds and beyond. I've confirmed the presence of a crash and kick, followed by eighth-note hits on the ride cymbal, distinguishing it from closed hi-hats as per the established nomenclature.\n\n**Revising Notation**\n\nI'm now distinguishing the hi-hat hits in the first section, noting them as such based on their placement. I'm meticulously verifying each eighth-note position within the bars, re-evaluating the initial beat's instrumentation, and focusing on the kick drum's precise placement.\n\n**Analyzing Kick Patterns**\n\nI am now intently scrutinizing the kick drum's placement within the first bar. My previous assumptions about the pattern are being challenged by the subtle timing variations, particularly around beats three and four, as I attempt to map its precise occurrences.\n\n**Mapping Kick Placements**\n\nI'm now meticulously mapping the kick drum's precise placements against the confirmed 140 BPM and 4/4 meter. The initial \"Boom-Boom\" transition between bars is crucial, and I'm verifying the subsequent kick occurrences within each bar, noting subtle variations.\n\n**Verifying Kick Patterns**\n\nI'm now meticulously verifying the kick drum's exact placement across bars. I've identified consistent patterns of kick on beats 1, 3, and 4.5, with snare on 2 and 4. The hi-hats consistently play on every eighth note, confirming the established rhythmic framework.\n\n"
+ },
+ "passage_id": "p07_98",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p07_98/isolated_drums.wav",
+ "audio_sha256": "60f2bf5ec1fe74beecb7273df0379537de4fac6a59054544ea8c1045ade33899",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:37:33.578734+00:00",
+ "error": null
+}

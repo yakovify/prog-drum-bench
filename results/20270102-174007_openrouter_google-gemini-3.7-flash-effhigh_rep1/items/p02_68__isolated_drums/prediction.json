@@ -1,0 +1,400 @@
+{
+ "tempo_bpm": 112.5,
+ "bars": [
+  {
+   "start": 0.0,
+   "time_signature": "4/4",
+   "grouping": null
+  }
+ ],
+ "events": [
+  {
+   "time": 0.0,
+   "instrument": "cymbal"
+  },
+  {
+   "time": 0.0,
+   "instrument": "kick"
+  },
+  {
+   "time": 0.267,
+   "instrument": "hihat"
+  },
+  {
+   "time": 0.533,
+   "instrument": "hihat"
+  },
+  {
+   "time": 0.533,
+   "instrument": "snare"
+  },
+  {
+   "time": 0.8,
+   "instrument": "hihat"
+  },
+  {
+   "time": 1.067,
+   "instrument": "hihat"
+  },
+  {
+   "time": 1.067,
+   "instrument": "kick"
+  },
+  {
+   "time": 1.333,
+   "instrument": "hihat"
+  },
+  {
+   "time": 1.333,
+   "instrument": "kick"
+  },
+  {
+   "time": 1.6,
+   "instrument": "hihat"
+  },
+  {
+   "time": 1.6,
+   "instrument": "snare"
+  },
+  {
+   "time": 1.867,
+   "instrument": "hihat"
+  },
+  {
+   "time": 2.133,
+   "instrument": "hihat"
+  },
+  {
+   "time": 2.133,
+   "instrument": "kick"
+  },
+  {
+   "time": 2.4,
+   "instrument": "hihat"
+  },
+  {
+   "time": 2.667,
+   "instrument": "hihat"
+  },
+  {
+   "time": 2.667,
+   "instrument": "snare"
+  },
+  {
+   "time": 2.933,
+   "instrument": "hihat"
+  },
+  {
+   "time": 3.2,
+   "instrument": "hihat"
+  },
+  {
+   "time": 3.2,
+   "instrument": "kick"
+  },
+  {
+   "time": 3.467,
+   "instrument": "hihat"
+  },
+  {
+   "time": 3.467,
+   "instrument": "kick"
+  },
+  {
+   "time": 3.733,
+   "instrument": "hihat"
+  },
+  {
+   "time": 3.733,
+   "instrument": "snare"
+  },
+  {
+   "time": 4.0,
+   "instrument": "hihat"
+  },
+  {
+   "time": 4.267,
+   "instrument": "hihat"
+  },
+  {
+   "time": 4.267,
+   "instrument": "kick"
+  },
+  {
+   "time": 4.533,
+   "instrument": "hihat"
+  },
+  {
+   "time": 4.8,
+   "instrument": "hihat"
+  },
+  {
+   "time": 4.8,
+   "instrument": "snare"
+  },
+  {
+   "time": 5.067,
+   "instrument": "hihat"
+  },
+  {
+   "time": 5.333,
+   "instrument": "hihat"
+  },
+  {
+   "time": 5.333,
+   "instrument": "kick"
+  },
+  {
+   "time": 5.6,
+   "instrument": "hihat"
+  },
+  {
+   "time": 5.6,
+   "instrument": "kick"
+  },
+  {
+   "time": 5.867,
+   "instrument": "hihat"
+  },
+  {
+   "time": 5.867,
+   "instrument": "snare"
+  },
+  {
+   "time": 6.133,
+   "instrument": "hihat"
+  },
+  {
+   "time": 6.4,
+   "instrument": "hihat"
+  },
+  {
+   "time": 6.4,
+   "instrument": "kick"
+  },
+  {
+   "time": 6.667,
+   "instrument": "hihat"
+  },
+  {
+   "time": 6.933,
+   "instrument": "hihat"
+  },
+  {
+   "time": 6.933,
+   "instrument": "snare"
+  },
+  {
+   "time": 7.2,
+   "instrument": "hihat"
+  },
+  {
+   "time": 7.467,
+   "instrument": "hihat"
+  },
+  {
+   "time": 7.467,
+   "instrument": "kick"
+  },
+  {
+   "time": 7.733,
+   "instrument": "hihat"
+  },
+  {
+   "time": 7.733,
+   "instrument": "kick"
+  },
+  {
+   "time": 8.0,
+   "instrument": "hihat"
+  },
+  {
+   "time": 8.0,
+   "instrument": "snare"
+  },
+  {
+   "time": 8.267,
+   "instrument": "hihat"
+  },
+  {
+   "time": 8.533,
+   "instrument": "cymbal"
+  },
+  {
+   "time": 8.533,
+   "instrument": "kick"
+  },
+  {
+   "time": 8.8,
+   "instrument": "hihat"
+  },
+  {
+   "time": 9.067,
+   "instrument": "hihat"
+  },
+  {
+   "time": 9.067,
+   "instrument": "snare"
+  },
+  {
+   "time": 9.333,
+   "instrument": "hihat"
+  },
+  {
+   "time": 9.6,
+   "instrument": "hihat"
+  },
+  {
+   "time": 9.6,
+   "instrument": "kick"
+  },
+  {
+   "time": 9.867,
+   "instrument": "hihat"
+  },
+  {
+   "time": 9.867,
+   "instrument": "kick"
+  },
+  {
+   "time": 10.133,
+   "instrument": "hihat"
+  },
+  {
+   "time": 10.133,
+   "instrument": "snare"
+  },
+  {
+   "time": 10.4,
+   "instrument": "hihat"
+  },
+  {
+   "time": 10.667,
+   "instrument": "hihat"
+  },
+  {
+   "time": 10.667,
+   "instrument": "kick"
+  },
+  {
+   "time": 10.933,
+   "instrument": "hihat"
+  },
+  {
+   "time": 11.2,
+   "instrument": "hihat"
+  },
+  {
+   "time": 11.2,
+   "instrument": "snare"
+  },
+  {
+   "time": 11.467,
+   "instrument": "hihat"
+  },
+  {
+   "time": 11.733,
+   "instrument": "hihat"
+  },
+  {
+   "time": 11.733,
+   "instrument": "kick"
+  },
+  {
+   "time": 12.0,
+   "instrument": "hihat"
+  },
+  {
+   "time": 12.0,
+   "instrument": "kick"
+  },
+  {
+   "time": 12.267,
+   "instrument": "hihat"
+  },
+  {
+   "time": 12.267,
+   "instrument": "snare"
+  },
+  {
+   "time": 12.533,
+   "instrument": "hihat"
+  },
+  {
+   "time": 12.8,
+   "instrument": "hihat"
+  },
+  {
+   "time": 12.8,
+   "instrument": "kick"
+  },
+  {
+   "time": 13.067,
+   "instrument": "hihat"
+  },
+  {
+   "time": 13.333,
+   "instrument": "hihat"
+  },
+  {
+   "time": 13.333,
+   "instrument": "snare"
+  },
+  {
+   "time": 13.6,
+   "instrument": "hihat"
+  },
+  {
+   "time": 13.867,
+   "instrument": "hihat"
+  },
+  {
+   "time": 13.867,
+   "instrument": "kick"
+  },
+  {
+   "time": 14.133,
+   "instrument": "hihat"
+  },
+  {
+   "time": 14.133,
+   "instrument": "kick"
+  },
+  {
+   "time": 14.4,
+   "instrument": "hihat"
+  },
+  {
+   "time": 14.4,
+   "instrument": "snare"
+  },
+  {
+   "time": 14.667,
+   "instrument": "hihat"
+  },
+  {
+   "time": 14.933,
+   "instrument": "hihat"
+  },
+  {
+   "time": 14.933,
+   "instrument": "kick"
+  },
+  {
+   "time": 15.2,
+   "instrument": "hihat"
+  },
+  {
+   "time": 15.467,
+   "instrument": "hihat"
+  },
+  {
+   "time": 15.467,
+   "instrument": "snare"
+  },
+  {
+   "time": 15.733,
+   "instrument": "hihat"
+  }
+ ]
+}

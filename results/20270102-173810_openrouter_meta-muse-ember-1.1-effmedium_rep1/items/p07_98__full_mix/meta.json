@@ -1,0 +1,69 @@
+{
+ "model_id": "meta/muse-ember-1.1",
+ "model_version": "meta/muse-ember-1.1",
+ "request": {
+  "model": "meta/muse-ember-1.1",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904412-eYaivUZKauTHIU9qxlbm",
+  "created": 1798904412,
+  "provider": "Meta",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "completed",
+  "usage": {
+   "prompt_tokens": 665,
+   "completion_tokens": 2405,
+   "total_tokens": 3070,
+   "cost": 0.000863004,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 372,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000863004,
+    "upstream_inference_prompt_cost": 2.1254e-05,
+    "upstream_inference_completions_cost": 0.00084175
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1514,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.000863004,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 7.878
+   }
+  ],
+  "latency_s": 7.879,
+  "reasoning": "Analyzing an audio drum passage to transcribe tempo, bar structure, and pulse grouping.Defining the JSON schema and handling missing audio input for transcription."
+ },
+ "passage_id": "p07_98",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p07_98/full_mix.wav",
+ "audio_sha256": "6eceda6a9fd278f8fb39e11174df6b0b7d1da783e292c644032feb2786a4f41e",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:40:12.418377+00:00",
+ "error": null
+}

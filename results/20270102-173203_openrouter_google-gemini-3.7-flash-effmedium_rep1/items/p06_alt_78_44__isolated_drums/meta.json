@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.7-flash",
+ "model_version": "google/gemini-3.7-flash",
+ "request": {
+  "model": "google/gemini-3.7-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904074-t3xGBlJ0khIHDvu6bBBm",
+  "created": 1798904074,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 930,
+   "completion_tokens": 3383,
+   "total_tokens": 4313,
+   "cost": 0.0267675,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 507,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0267675,
+    "upstream_inference_prompt_cost": 0.001395,
+    "upstream_inference_completions_cost": 0.0253725
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1511,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0267675,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 21.622
+   }
+  ],
+  "latency_s": 21.622,
+  "reasoning": "**Determining the Tempo**\n\nI'm currently analyzing the audio clip to establish its tempo. Initial measurements suggest a steady beat, with approximately 0.60 seconds between quarter notes, pointing towards a consistent rhythm for the drum transcription.\n\n**Confirming the Rhythm**\n\nI've precisely calculated the tempo at 100 bpm, confirming a 4/4 meter. My analysis now focuses on the intricate 8th-note hi-hat pattern and the precise placement of kick and snare drums within each bar, noting the rhythmic interplay.\n\n**Refining the Beat**\n\nI'm zeroing in on the precise kick drum placements, particularly around the third beat of the first bar. My current understanding suggests an eighth-note subdivision on the 'and' of beat three, creating a syncopated feel before the snare.\n\n"
+ },
+ "passage_id": "p06_alt_78_44",
+ "condition": "isolated_drums",
+ "audio": "dataset/passages/p06_alt_78_44/isolated_drums.wav",
+ "audio_sha256": "d25ce884098a2de3a837c05b9ff5b6bfeb7eb68b0d7928fdf6359783ec9495ca",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:34:34.773676+00:00",
+ "error": null
+}

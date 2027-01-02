@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.7-flash",
+ "model_version": "google/gemini-3.7-flash",
+ "request": {
+  "model": "google/gemini-3.7-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "high"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904632-rEnPQhtOWaDle5QUlzUA",
+  "created": 1798904632,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 821,
+   "completion_tokens": 5970,
+   "total_tokens": 6791,
+   "cost": 0.0460065,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 398,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0460065,
+    "upstream_inference_prompt_cost": 0.0012315,
+    "upstream_inference_completions_cost": 0.044775
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4132,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.0460065,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 22.933
+   }
+  ],
+  "latency_s": 22.933,
+  "reasoning": "**Processing Audio Data**\n\nI am currently focused on extracting drum patterns from the audio. My progress involves identifying individual hits for kick, snare, hihat, cymbal, and tom drums, aiming to represent these as precise temporal events within the JSON structure. This initial transcription phase is crucial for building the complete rhythmic representation.\n\n**Determining Tempo and Meter**\n\nI've been listening closely and have confirmed a steady tempo of approximately 128 BPM. My analysis indicates a standard 4/4 meter, with the snare clearly marking beats 2 and 4, establishing a strong backbeat. I'm now focusing on accurately pinpointing the precise start times for each beat.\n\n**Refining Beat Timings**\n\nI've precisely mapped out the bar structure, calculating beat start times based on the 128 BPM tempo. My current focus is meticulously verifying the placement of each drum hit, particularly the hi-hats and snares, against this established grid, ensuring rhythmic accuracy within each bar.\n\n**Refining Hit Placement**\n\nI am now meticulously scrutinizing the placement of each detected drum hit within the established rhythmic grid. My focus is on verifying the precise timing of kick and snare occurrences, especially around subdivisions like the '&' of beat 3, ensuring absolute accuracy in the transcription.\n\n**Investigating Bar 4 Fill**\n\nI'm focusing on bar 4, specifically a potential fill at the 4&. I'm scrutinizing hits between 6.5s and 7.5s, attempting to distinguish between a snare or tom at 7.266s, before the bar 5 crash.\n\n**Clarifying Bar 4 Pattern**\n\nI'm re-evaluating bar 4. Upon closer listening, the hits at 7.031s and 7.266s appear to be standard snare and hi-hat, respectively, not a fill. It sounds like a regular groove, and I'm now focusing on bar 8 for any potential fills.\n\n**Verifying Bar Structure**\n\nI've confirmed the overall duration aligns perfectly with 8 bars at 128 BPM, indicating a precise 15-second length for the musical content. My attention is now on the final hit at 15.000 seconds, which seems to be a combined kick and crash to conclude the piece.\n\n**Confirming Kick and Crash**\n\nI've now confirmed the standard rock beat for kick and snare, with 8th note hi-hats throughout. My latest focus has been on the opening crash at 0.0s and the crash at bar 5, beat 1, often accompanying the kick drum.\n\n**Verifying Every Hit**\n\nI've now meticulously checked every single drum hit against the established grid. My focus was on ensuring perfect alignment for kick, snare, and hi-hats, particularly noting the opening crash at 0.0s and the concluding kick and cymbal at 15.000s.\n\n**Confirming Final Beats**\n\nI've just verified the remaining 8th note hi-hat patterns in bars 6, 7, and 8. My analysis confirms the standard 8th note hi-hat pattern continues throughout these bars, concluding the transcription.\n\n"
+ },
+ "passage_id": "p02_68",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p02_68/full_mix.wav",
+ "audio_sha256": "acd8f7ce7dab069b63a536e5a6e15e1323bb8d98988819aa7b616e071388491e",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:43:52.485443+00:00",
+ "error": null
+}

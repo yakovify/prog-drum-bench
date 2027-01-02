@@ -1,0 +1,69 @@
+{
+ "model_id": "google/gemini-3.6-flash",
+ "model_version": "google/gemini-3.6-flash",
+ "request": {
+  "model": "google/gemini-3.6-flash",
+  "max_tokens": 32000,
+  "usage": {
+   "include": true
+  },
+  "temperature": 0.0,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "messages": "[text prompt + input_audio wav base64 omitted]",
+  "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions"
+ },
+ "response_meta": {
+  "response_id": "gen-1798904328-8h4ul6xYVFrRhZPJTMPy",
+  "created": 1798904328,
+  "provider": "Google",
+  "system_fingerprint": null,
+  "finish_reason": "stop",
+  "native_finish_reason": "STOP",
+  "usage": {
+   "prompt_tokens": 925,
+   "completion_tokens": 2605,
+   "total_tokens": 3530,
+   "cost": 0.020925,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 502,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.020925,
+    "upstream_inference_prompt_cost": 0.0013875,
+    "upstream_inference_completions_cost": 0.0195375
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1738,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  },
+  "cost_usd": 0.020925,
+  "attempts": [
+   {
+    "attempt": 1,
+    "http_status": 200,
+    "error_code": null,
+    "latency_s": 10.734
+   }
+  ],
+  "latency_s": 10.734,
+  "reasoning": "**Analyzing Drum Tempo**\n\nI'm currently focused on dissecting the audio for tempo information. My current approach involves a close listening to identify rhythmic patterns and then counting beats to establish the BPM. I'll then proceed to map out the bars and individual drum events.\n\n**Confirming Drum Tempo**\n\nI've refined my tempo analysis, confirming a precise 137 BPM. This rhythm appears consistent with a 4/4 time signature, and I've mapped out approximately ten bars across the initial 18.5 seconds of audio, now focusing on granular drum event identification within this framework.\n\n**Detailing Drum Hits**\n\nI'm now meticulously identifying each drum hit. For Bar 1, I've pinpointed the kick and cymbal at 0.000s, the snare at 0.438s, another kick at 0.876s, and the snare again at 1.314s. This granular analysis is progressing through subsequent bars.\n\n"
+ },
+ "passage_id": "p08_118",
+ "condition": "full_mix",
+ "audio": "dataset/passages/p08_118/full_mix.wav",
+ "audio_sha256": "0f5c6593295def9eadec0d59260e27d2f87ab3ec8c34e788c4b25745b725c95c",
+ "bench_version": "v0",
+ "prompt_id": "progdrumbench.prompt.v0.1",
+ "prompt_sha256": "4a5b66fa7d569c46ac716925ea6efc2ab131621732aac99f53734dca8c8ddfcf",
+ "date_utc": "2027-01-02T15:38:48.927530+00:00",
+ "error": null
+}
