@@ -121,6 +121,15 @@ form input{width:120px}
 .k{display:inline-block;width:4px;height:14px;margin-right:7px;vertical-align:-2px;background:var(--ink)}
 .k.no{background:none;border:1.5px solid var(--wrong);width:5px}
 
+.run h1{font-size:clamp(1.7rem,4vw,2.5rem)}
+.run #about{margin:12px 0 18px}
+.run section:first-child{padding-bottom:12px}
+.run .lanes{margin-top:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 36px;margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.thinking{margin-top:12px;max-height:440px;overflow-y:auto;background:var(--paper);border-radius:6px;padding:14px 18px;font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.thinking p{margin:0 0 12px}.thinking p:last-child{margin:0}
+#compared td{white-space:normal}
+
 .prose p{margin:0 0 14px}
 .defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0 0 18px}
 .defs dt{font-weight:650}.defs dd{margin:0}
@@ -142,7 +151,7 @@ footer{padding-block:28px 48px;color:var(--muted);font-size:.9rem}
   .passages button{padding-inline:0}
   .passages small{font-size:.7rem}
   .player{padding:16px}
-  .verdict{grid-template-columns:1fr;gap:12px}
+  .verdict,.pair{grid-template-columns:minmax(0,1fr)}.verdict{gap:12px}
   .defs{grid-template-columns:1fr;gap:2px}.defs dd{margin-bottom:8px}
   .seg button{padding:8px 12px}
   th,td{padding-inline:9px}

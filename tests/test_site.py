@@ -10,6 +10,7 @@ import pytest
 import soundfile as sf
 
 from benchmark.paths import DATASET_DIR, RESULTS_DIR
+from benchmark.recorded import check_run
 from benchmark.repeats import collect
 from benchmark.charts import collect_chart_data, readable_name
 
@@ -188,3 +189,50 @@ def test_a_model_name_that_looks_like_a_placeholder_is_left_alone(tmp_path, monk
 
     out = _build_one_run(tmp_path, monkeypatch, rename)
     assert _page_data(out)["models"][0]["label"] == "x/{{RUN_NOTES}}"
+
+
+def test_every_run_has_its_thinking_and_scores(site):
+    page = (site / "run.html").read_text(encoding="utf-8")
+    assert "{{" not in page
+    for name in re.findall(r'(?:href|src)="([^":#?]+\.[a-z0-9]+)(?:\?[^"]*)?"', page):
+        assert (site / name).is_file(), f"{name} is linked but was not built"
+    answers = json.loads((site / "answers" / "4.json").read_text(encoding="utf-8"))["answers"]
+    passage_id = json.loads((DATASET_DIR / "manifest.json").read_text())["passages"][3]["passage_id"]
+    for model in _page_data(site)["models"]:
+        for index, run in enumerate(model["runs"]):
+            clips = json.loads((site / "runs" / f"{run['id']}.json").read_text(encoding="utf-8"))["clips"]
+            assert len(clips) == 20
+            for condition in ("full_mix", "isolated_drums"):
+                clip = clips[f"4-{condition}"]
+                assert clip["score"] == answers[condition][model["label"]][index]["scores"]["v0_score"]
+                meta = json.loads((RESULTS_DIR / run["id"] / "items" / f"{passage_id}__{condition}" / "meta.json").read_text())
+                assert clip["thinking"] == ((meta["response_meta"].get("reasoning") or "").strip() or None)
+
+
+@pytest.mark.parametrize("adapter, kind", [
+    ({"adapter": "openrouter", "model": "google/gemini-5"}, "summary"), ({"adapter": "openai", "model": "gpt-7"}, "summary"),
+    ({"adapter": "openrouter", "model": "google/gemma-5"}, "unknown"), ({"adapter": "local", "model": "gemma4:e4b"}, "full"),
+    ({"adapter": "file"}, "unknown")])
+def test_thinking_is_called_a_summary_only_when_the_provider_says_so(adapter, kind):
+    assert build_site._thinking_kind(adapter) == kind
+
+
+def _set_thinking(value):
+    def change(run_dir):
+        path = run_dir / "items" / "p01_44_basic__full_mix" / "meta.json"
+        meta = json.loads(path.read_text())
+        meta["response_meta"]["reasoning"] = value
+        path.write_text(json.dumps(meta))
+    return change
+
+
+def test_half_a_character_in_the_thinking_does_not_stop_the_build(tmp_path, monkeypatch):
+    out = _build_one_run(tmp_path, monkeypatch, _set_thinking("tempo \ud83e"))
+    run = json.loads((out / "runs" / "20270101-000000_a.json").read_text(encoding="utf-8"))
+    assert run["clips"]["1-full_mix"]["thinking"] == "tempo ?"
+
+
+def test_thinking_that_is_not_text_is_refused(tmp_path):
+    shutil.copytree(RESULTS_DIR / "20261212-203930_openrouter_openai-gpt-6.3-astra", tmp_path / "run")
+    _set_thinking({"html": "<b>"})(tmp_path / "run")
+    assert "reasoning" in check_run(tmp_path / "run")[0]

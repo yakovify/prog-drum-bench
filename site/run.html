@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One run, clip by clip | ProgDrumBench</title>
+<meta name="description" content="Follow one model through the benchmark: play each clip, read what the model wrote while thinking and compare its answer with the truth.">
+<meta property="og:title" content="One model, clip by clip">
+<meta property="og:description" content="Play each clip, read what the model wrote while thinking and compare its answer with the truth.">
+<meta property="og:image" content="{{URL}}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v={{V}}">
+</head>
+<body data-version="{{V}}">
+<a class="skip" href="#clip">Skip to the clip</a>
+<header class="top wrap">
+  <a class="brand" href="./">ProgDrumBench <span>v0</span></a>
+  <nav aria-label="Main">
+    <a href="./#results">Results</a>
+    <a href="./#listen">Listen</a>
+    <a href="./#method">Method</a>
+    <a href="https://github.com/yakovify/prog-drum-bench">GitHub</a>
+  </nav>
+</header>
+
+<main class="wrap run">
+  <section aria-labelledby="name">
+    <h1 id="name">One run, clip by clip</h1>
+    <p id="about"></p>
+    <div class="controls">
+      <label class="field">Model <select id="model"></select></label>
+      <label class="field">Run <select id="run"></select></label>
+    </div>
+    <p id="status" class="note" role="status"></p>
+  </section>
+
+  <section id="clip" aria-labelledby="clip-h" hidden>
+    <div class="head">
+      <h2 id="clip-h">Pick a clip</h2>
+      <div class="seg" id="clips" role="group" aria-label="Audio">
+        <button type="button" data-value="full_mix">Full mix</button><button type="button" data-value="isolated_drums">Drums only</button>
+      </div>
+    </div>
+    <p class="lede">The correct answers are shown here. To guess first, go to <a href="./#listen">Listen and guess</a>.</p>
+    <div class="passages" id="passages" role="group" aria-label="Passage, with this run's score"></div>
+    <div class="player">
+      <h3 id="p-title"></h3>
+      <p id="p-desc" class="note"></p>
+      <audio id="audio" controls preload="none"></audio>
+      <p id="audio-error" class="note" role="alert" hidden>The audio did not load. Check your connection and press play again.</p>
+      <div class="pair">
+        <div>
+          <h3 id="think-h">Thinking</h3>
+          <p class="note" id="think-note"></p>
+          <div class="thinking" id="thinking" tabindex="0" role="region" aria-labelledby="think-h"></div>
+        </div>
+        <div>
+          <h3>Answer</h3>
+          <p class="note" id="answer-note"></p>
+          <div class="scroll" tabindex="0" role="region" aria-label="The answer next to the truth"><table id="compared"></table></div>
+          <p class="note"><a id="raw">The full answer and its files on GitHub</a></p>
+        </div>
+      </div>
+      <h3 class="gap">Drum hits</h3>
+      <div class="lanes" id="lanes"></div>
+      <p class="note lane-key"><span><i class="k ok"></i>matches a true hit within 50 ms</span> <span><i class="k no"></i>does not</span> <span>Click the timeline to jump there.</span></p>
+      <p class="note" id="late" hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Scored with grader {{GRADER}}. Code, audio and results are <a href="https://github.com/yakovify/prog-drum-bench/blob/main/LICENSE">MIT licensed</a>.</footer>
+<noscript><p class="wrap">This page needs JavaScript. The raw files of every run are in <a href="https://github.com/yakovify/prog-drum-bench/tree/main/results">results/</a>.</p></noscript>
+<script type="application/json" id="data">{{DATA}}</script>
+<script src="common.js?v={{V}}"></script>
+<script src="run.js?v={{V}}"></script>
+</body>
+</html>
