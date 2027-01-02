@@ -13,6 +13,7 @@ DEFAULT_BASE_URL = "http://localhost:11434/v1"  # Ollama
 
 class LocalAdapter(OpenRouterAdapter):
     name = "local"
+    free = True
     key_env = None  # local servers need no key
 
     def __init__(self, model: str, base_url: str | None = None, timeout_s: float = 900.0,

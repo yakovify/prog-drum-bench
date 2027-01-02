@@ -22,12 +22,13 @@ from pathlib import Path
 
 from .generate import sha256_file
 from .paths import DATASET_DIR, MANIFEST_PATH, SCHEMA_DIR
+from .safe_read import UnsafeFile, check_regular_file, read_bytes
 from .versions import DEFAULT_VERSION, VERSIONS
 
 DEFAULT_SEED = 20261224
 VALID_MODALITIES = ("pure_dsp", "audio_plus_dsp")
 
-FORBIDDEN_DIRS = {".git", "benchmark", "graders", "results", "dataset", "tests", "viewer", "models"}
+FORBIDDEN_DIRS = {".git", "benchmark", "graders", "results", "dataset", "tests", "models"}
 FORBIDDEN_FILES = {
     "manifest.json", "SPEC.md", "README.md", "AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md", "mapping.json",
 }
@@ -331,6 +332,9 @@ def audit_bundle(
         parts = rel.parts
         if parts[0] == ".venv":
             continue
+        if path.is_symlink():
+            violations.append(f"symbolic link present: {rel}")
+            continue
         if parts[0] == "predictions" and allow_predictions:
             continue
 
@@ -369,9 +373,17 @@ def import_predictions(
     *,
     meta: dict | None = None,
 ) -> dict:
-    """Demap blind `<clip>.json` predictions into `<passage_id>__<condition>.json` for `--model file`."""
+    """Demap blind `<clip>.json` predictions into `<passage_id>__<condition>.json` for `--model file`.
+
+    The agent could write in `predictions_dir`, so a symbolic link there is refused (UnsafeFile) before anything
+    is copied: following it would copy a file from outside the agent's sandbox into the results.
+    """
+    if Path(predictions_dir).is_symlink():
+        raise UnsafeFile(f"{predictions_dir} is a symbolic link, which is not allowed here")
     predictions_dir = Path(predictions_dir).resolve()
     mapping = json.loads(Path(mapping_path).read_text())
+    for clip in mapping["clips"]:
+        check_regular_file(predictions_dir / f"{clip['clip']}.json")
     out_dir = Path(out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -382,7 +394,7 @@ def import_predictions(
         dest_name = f"{clip['passage_id']}__{clip['condition']}.json"
         dest = out_dir / dest_name
         if src.exists():
-            shutil.copy2(src, dest)
+            dest.write_bytes(read_bytes(src))
             present += 1
         else:
             missing.append(f"{clip['clip']} ({dest_name})")

@@ -22,6 +22,13 @@ There are two tracks, scored separately:
 
 The correct answers are exact and the graders are deterministic, with no AI judge.
 
+## Inspiration
+
+The idea came from [Counting Dance of Eternity](https://www.youtube.com/watch?v=vswDu3IlUbg), a three-minute
+clip in which drummer Mike Portnoy counts through Dream Theater's "The Dance of Eternity" from a handwritten
+chart of its meter changes. This benchmark asks whether a model can follow rhythms like that by ear. Its passages
+are original and contain no Dream Theater music.
+
 ## Quick start
 
 Needs Python 3.12+. The audio is committed, so nothing else has to be installed and no API key is needed.
@@ -78,7 +85,7 @@ More in [SPEC.md §10](SPEC.md).
 | read this | for |
 |---|---|
 | [docs/RUN_NOTES.md](docs/RUN_NOTES.md) | how the recorded runs were made and what we saw in them |
-| [docs/USAGE.md](docs/USAGE.md) | running models, scoring your own, viewer and website, benchmark versions, re-rendering the audio |
+| [docs/USAGE.md](docs/USAGE.md) | running models, scoring your own, the website, benchmark versions, re-rendering the audio |
 | [docs/CODE_TOUR.md](docs/CODE_TOUR.md) | repository layout, reading order, vocabulary |
 | [SPEC.md](SPEC.md) | the full definition: tasks, schemas, scoring rules |
 | [dataset/README.md](dataset/README.md) | dataset card |

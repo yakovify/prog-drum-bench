@@ -6,6 +6,8 @@ reports, per condition and metric, the mean ± standard deviation across those r
 
     python -m benchmark.repeats      -> writes results/REPEATS.md and results/repeats.json
 
+Scores are calculated from each run's raw answers, so edited score files have no effect.
+
 One run contributes one number per metric (its average over all passages), so the "n" behind
 every mean is the number of runs of that configuration.
 """
@@ -17,8 +19,10 @@ from collections import defaultdict
 from pathlib import Path
 
 from graders.config import GRADER_VERSION
+from graders.score import aggregate
 
 from .paths import RESULTS_DIR
+from .recorded import BadRun, check_run, item_names, read_json, score_run
 from .versions import DEFAULT_VERSION, VERSIONS
 
 METRICS = ("parse_ok_rate", "tempo_acc1", "tempo_acc2", "meter_time_acc", "meter_change_f1", "meter_false_change",
@@ -64,20 +68,30 @@ def config_label(run: dict) -> str:
 
 
 def collect(results_dir: Path = RESULTS_DIR) -> dict[str, list[Path]]:
-    """Group the run directories in `results_dir` by configuration label."""
+    """Group the run directories in `results_dir` by configuration label.
+
+    Unfinished runs are left out. A run with broken files or symbolic links raises BadRun.
+    """
     # defaultdict(list): asking for a label that is not there yet creates an empty list for it.
     groups: dict[str, list[Path]] = defaultdict(list)
+    problems = []
     for run_dir in sorted(results_dir.iterdir()):
-        if not (run_dir / "summary.json").exists():
+        if not run_dir.is_symlink() and not (run_dir / "summary.json").exists():
             continue
-        run = json.loads((run_dir / "run.json").read_text())
+        run_problems = check_run(run_dir)
+        if run_problems:
+            problems += [f"{run_dir.name}: {problem}" for problem in run_problems]
+            continue
+        run = read_json(run_dir / "run.json")
         n_completed = run.get("n_items_completed", run.get("n_items"))
         full_run_items = N_PASSAGES * len(VERSIONS[run.get("bench_version", DEFAULT_VERSION)].conditions)
-        if run_track(run) != "baseline" and n_completed != full_run_items:
+        if run_track(run) != "baseline" and not n_completed == len(item_names(run_dir)) == full_run_items:
             continue  # partial runs (cost-capped, --limit, --passages) are excluded
         if any((run_dir / "items").glob("*/error.txt")):
             continue  # an adapter call crashed (network, out of credits): not a measurement of the model
         groups[config_label(run)].append(run_dir)
+    if problems:
+        raise BadRun("these run folders cannot be used:\n- " + "\n- ".join(problems))
     return groups
 
 
@@ -96,8 +110,8 @@ def summarize(groups: dict[str, list[Path]]) -> dict:
         track = "native_audio"
         harness_meta = None
         for run_dir in run_dirs:
-            run_summary = json.loads((run_dir / "summary.json").read_text())
-            run_meta = run_summary["run"]
+            averages = aggregate(score_run(run_dir))
+            run_meta = read_json(run_dir / "run.json")
             track = run_track(run_meta)
             adapter_meta = run_meta.get("adapter") or {}
             if adapter_meta.get("harness"):
@@ -106,7 +120,7 @@ def summarize(groups: dict[str, list[Path]]) -> dict:
             version = run_meta.get("bench_version", DEFAULT_VERSION)  # same for every run of a label
             for condition in VERSIONS[version].conditions:
                 for metric in METRICS:
-                    value = run_summary["aggregate"][f"{condition}/all"].get(metric)
+                    value = averages.get(f"{condition}/all", {}).get(metric)
                     if value is not None:
                         # setdefault(key, x): return the entry for `key`, creating it as x if missing.
                         values.setdefault(condition, {}).setdefault(metric, []).append(value)
@@ -163,7 +177,10 @@ def to_markdown(summary: dict) -> str:
 
 
 def main() -> None:
-    summary = summarize(collect())
+    try:
+        summary = summarize(collect())
+    except BadRun as error:
+        raise SystemExit(f"ERROR: {error}")
     (RESULTS_DIR / "repeats.json").write_text(json.dumps(summary, indent=1))
     markdown = to_markdown(summary)
     (RESULTS_DIR / "REPEATS.md").write_text(markdown)

@@ -12,6 +12,7 @@ import librosa
 import numpy as np
 
 from benchmark.paths import PASSAGES_DIR
+from benchmark.safe_read import UnsafeFile, check_regular_file, read_text
 
 from .base import Adapter, AdapterResult, Item
 
@@ -23,6 +24,7 @@ class ConstantAdapter(Adapter):
     """Floor baseline: ignores the audio. 120 BPM, 4/4, basic rock beat for the whole clip."""
     name = "constant"
     VERSION = "constant.v1"
+    free = True
 
     def predict(self, item: Item) -> AdapterResult:
         bpm = 120.0
@@ -47,6 +49,7 @@ class HihatSpamAdapter(Adapter):
     """
     name = "hihat_spam"
     VERSION = "hihat_spam.v1"
+    free = True
     STEP = 0.1  # seconds between hi-hats
 
     def predict(self, item: Item) -> AdapterResult:
@@ -66,6 +69,7 @@ class OnsetBaseline(Adapter):
     """
     name = "onset"
     VERSION = "onset.v1"
+    free = True
     SR = 22050   # sample rate the audio is loaded at (samples per second)
     HOP = 128    # analysis step in samples (about 6 ms)
     BANDS = {"kick": (30, 150), "snare": (150, 2500), "hihat": (6000, 11000)}  # Hz ranges
@@ -108,6 +112,7 @@ class OracleAdapter(Adapter):
     """Returns the correct answers. Only a pipeline check (it must score 1.0); never a 'model'."""
     name = "oracle"
     VERSION = "oracle.v1"
+    free = True
     is_model = False
 
     def predict(self, item: Item) -> AdapterResult:
@@ -121,14 +126,20 @@ class FileAdapter(Adapter):
     """Reads answers prepared in advance: <pred_dir>/<passage_id>__<condition>.json.
 
     Used for a human baseline or for answers produced outside this code.
-    A missing file counts as an empty (failed) answer.
+    A missing file counts as an empty (failed) answer. A symbolic link is refused, because the run folder would
+    then hold a copy of whatever file it points to.
     """
     name = "file"
     VERSION = "file.v1"
+    free = True
 
     def __init__(self, pred_dir: str | Path, label: str | None = None, meta_path: str | Path | None = None):
         self.pred_dir = Path(pred_dir)
+        if self.pred_dir.is_symlink():
+            raise UnsafeFile(f"{self.pred_dir} is a symbolic link, which is not allowed here")
         self.label = label or f"file:{self.pred_dir.name}"
+        for path in sorted(self.pred_dir.glob("*.json")):
+            check_regular_file(path)
         candidate = Path(meta_path) if meta_path else (self.pred_dir / "harness_meta.json")
         self.harness_meta = json.loads(candidate.read_text()) if candidate.exists() else None
 
@@ -143,5 +154,5 @@ class FileAdapter(Adapter):
 
     def predict(self, item: Item) -> AdapterResult:
         path = self.pred_dir / f"{item.passage_id}__{item.condition}.json"
-        raw = path.read_text() if path.exists() else ""
+        raw = read_text(path) if path.exists() else ""
         return AdapterResult(raw, self.label, self.VERSION, {"source_file": str(path), "exists": path.exists()})

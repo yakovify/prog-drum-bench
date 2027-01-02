@@ -121,7 +121,8 @@ Deterministic transformation from raw text: parse whole text as JSON → else fi
 outermost `{…}`. Key aliases (`bpm`/`tempo`, `start_s`, `meter`, `onset`, `drum`…), numeric strings, and
 instrument synonyms (`bass drum`→kick, `hi-hat`→hihat, `crash`/`ride`/`china`/`splash`→cymbal, `floor tom`→tom…;
 see `benchmark/normalize.py`) are accepted. Grouping strings like `"3+2+2"` are parsed; a grouping that does
-not sum to the numerator is set to null with a warning. Events with unknown instruments are dropped and counted.
+not sum to the numerator is set to null with a warning. `NaN` and `Infinity` are not numbers. Events with unknown
+instruments or an unusable time are dropped and counted.
 Result must validate against the schema, otherwise the item is a **parse failure**: every task scores 0
 (grouping 0 where scored) and `parse_ok=false`. No repair round-trip to the model in v0.
 
@@ -241,3 +242,5 @@ Linux toolchain from `scripts/install_deps.sh`. Next: humanised timing, a second
 - grader v0.3 (2026-11-10): headline hits metric is macro F1 (micro kept as diagnostic); `hihat_spam` floor baseline;
   `render` refuses to silently re-pin WAV hashes (`--repin`).
 - 2026-11-21: public release under the MIT license; dataset, ground truth and results are public (§4.6).
+- 2027-01-01: tables and website calculate scores from the raw answers; the normalizer no longer accepts `NaN` and
+  `Infinity` (no recorded score changes); `--max-cost` is refused for adapters that report no cost; static viewer removed.

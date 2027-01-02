@@ -8,7 +8,7 @@ passages, rendered to WAV in two conditions (20 items), scored by deterministic 
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.12+
-.venv/bin/python -m pytest                                # 75 tests, about 10 s, no network, no API keys
+.venv/bin/python -m pytest                                # 147 tests, about 25 s, no network, no API keys
 .venv/bin/python -m benchmark.cli doctor                  # what is installed, which keys are set
 .venv/bin/python -m benchmark.cli run --model onset       # run a baseline -> results/<timestamp>_onset/
 .venv/bin/python -m benchmark.cli run --model oracle --out /tmp/oracle   # sanity check: must score 1.0
@@ -18,12 +18,13 @@ python3 scripts/find_new_models.py                        # new models worth a r
 ```
 
 The WAVs are committed, so none of this needs FluidSynth. Real models need `OPENAI_API_KEY` or
-`OPENROUTER_API_KEY` in the environment and cost money: always pass `--limit 2` first and `--max-cost`.
+`OPENROUTER_API_KEY` in the environment and cost money: always pass `--limit 2` first and `--max-cost`
+(`--model openai` refuses `--max-cost`, because OpenAI does not report costs: use `--limit`).
 
 ## Where things are
 
 - `benchmark/`: `cli.py` (one `cmd_<name>` per command), `runner.py` (run + score), `normalize.py` (raw text ->
-  JSON), `prompt.py`, `versions.py`, `passages.py` -> `generate.py` -> `render.py` -> `verify.py` (dataset build)
+  JSON), `prompt.py`, `versions.py`, `recorded.py` (check a recorded run, score it from its raw answers), `charts.py`, `passages.py` -> `generate.py` -> `render.py` -> `verify.py` (dataset build)
 - `graders/`: `score.py` is the entry point; tolerances are in `config.py`
 - `models/`: `base.py` (adapter interface), `registry.py` (name -> adapter), one file per adapter
 - `dataset/`: `manifest.json` + `passages/<id>/{gt.json, *.mid, *.wav}`
@@ -53,5 +54,6 @@ and `scripts/export_harness_bundle.py`.
 - **The dataset is pinned.** Every file in `dataset/` has its sha256 in `manifest.json`. Do not run `build`,
   `generate` or `render --repin` unless the task is to release a new dataset version.
 - **Recorded runs are history.** Never edit or delete files under `results/<run>/`. `grade` may rescore them.
+  Published scores are calculated from `raw_response.txt`, never read from the saved score files.
 - **Grader changes need a version bump** (`GRADER_VERSION` in `graders/config.py`) and a line in the SPEC §11 changelog.
 - **Never print, log or commit API keys.** Keys are read from the environment only; `.env` is git-ignored.

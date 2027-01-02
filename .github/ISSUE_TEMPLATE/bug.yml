@@ -1,5 +1,5 @@
 name: Bug
-description: Something in the code, graders, dataset, charts or viewer is wrong
+description: Something in the code, graders, dataset, charts or website is wrong
 labels: [bug]
 body:
   - type: markdown
