@@ -8,12 +8,13 @@ passages, rendered to WAV in two conditions (20 items), scored by deterministic 
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.12+
-.venv/bin/python -m pytest                                # 143 tests, about 25 s, no network, no API keys
+.venv/bin/python -m pytest                                # 147 tests, about 25 s, no network, no API keys
 .venv/bin/python -m benchmark.cli doctor                  # what is installed, which keys are set
 .venv/bin/python -m benchmark.cli run --model onset       # run a baseline -> results/<timestamp>_onset/
 .venv/bin/python -m benchmark.cli run --model oracle --out /tmp/oracle   # sanity check: must score 1.0
 .venv/bin/python -m benchmark.cli grade results/<run_dir> # re-score saved answers, no API calls
 .venv/bin/python -m benchmark.repeats                     # rebuild results/REPEATS.md (mean ± sd)
+python3 scripts/find_new_models.py                        # new models worth a run (needs network, no key)
 ```
 
 The WAVs are committed, so none of this needs FluidSynth. Real models need `OPENAI_API_KEY` or
@@ -30,6 +31,8 @@ The WAVs are committed, so none of this needs FluidSynth. Real models need `OPEN
 - `results/<run>/`: `run.json`, `summary.json`, `items/<passage>__<condition>/`
 - `site/`: the results website. `build_site.py` writes `_site/` (git-ignored); `app.js` draws the page. Rebuild and
   open it in a browser after changing either
+- `.agents/skills/find-new-models/SKILL.md`: how to check for new models and report them. Read and follow it when
+  asked which models are new or what to benchmark next, even if your skill list does not show it
 - `schema/`: JSON Schemas for model output and ground truth
 
 ## Add a model adapter
