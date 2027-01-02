@@ -76,7 +76,8 @@ function drawClip({model, index}, run, a) {
   $('compared').innerHTML = '<thead><tr><th scope="col" class="l">Part</th><th scope="col" class="l">Truth</th><th scope="col" class="l">Model</th><th scope="col">Score</th></tr></thead><tbody>'
     + PARTS.filter(([key]) => answer.scores[key] != null).map(([key, name]) => `<tr><th scope="row" class="l">${name}</th><td class="l">${esc(rows[key][0])}</td><td class="l">${esc(rows[key][1] || '–')}</td><td class="main">${pct(answer.scores[key])}</td></tr>`).join('') + '</tbody>';
   $('raw').href = `${RUNS_URL}${encodeURIComponent(state.run)}/items/${a.id}__${state.clip}`;
-  drawLanes(a, answer, fullName(model), passage.duration);
+  drawTimeline = () => drawLanes(a, answer, fullName(model), passage.duration);
+  drawTimeline();
 }
 const groupings = bars => [...new Set(bars.filter(b => b[2]).map(b => b[2].join('+')))].slice(0, 6).join(', ') || 'None';
 const changes = bars => { const n = sections(bars.map(([t, ts]) => [t, ts])).length - 1; return `${n} ${n === 1 ? 'change' : 'changes'}`; };
@@ -117,7 +118,12 @@ async function show(changes = {}) {
     if (focused) $('passages').querySelector(`[data-passage="${focused}"]`).focus({preventScroll: true});
     $('status').textContent = '';
   } catch {
-    if (turn === latest) $('status').innerHTML = 'This did not load. Check your connection. <button type="button" id="retry">Try again</button>';
+    if (turn !== latest) return;
+    $('clip').hidden = true;  // what is on the page belongs to the previous choice, not to the one in the pickers
+    audio.pause();
+    $('about').textContent = '';
+    $('name').textContent = fullName(entry.model);
+    $('status').innerHTML = 'This did not load. Check your connection. <button type="button" id="retry">Try again</button>';
   } finally {
     clearTimeout(slow);
   }
@@ -128,6 +134,6 @@ $('run').addEventListener('change', e => show({run: e.target.value}));
 $('status').addEventListener('click', e => { if (e.target.id === 'retry') show(); });
 $('clips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show({clip: b.dataset.value}); });
 $('passages').addEventListener('click', e => { const b = e.target.closest('[data-passage]'); if (b) show({passage: b.dataset.passage}); });
-let width = 0;
-new ResizeObserver(() => { if (lane && $('lanes').clientWidth !== width) { width = $('lanes').clientWidth; show(); } }).observe($('lanes'));
+let width = 0, drawTimeline = () => {};
+new ResizeObserver(() => { const now = $('lanes').clientWidth; if (now && now !== width) { width = now; drawTimeline(); } }).observe($('lanes'));
 show();
