@@ -13,8 +13,17 @@ What the scores alone do not show: how the recorded runs were made and what we s
   returned nothing. At `medium`, `high` or default reasoning, Gemini 4 Carbon spends all output tokens reasoning (or
   exceeds the 300 s request timeout) and ignores `--reasoning-max-tokens`.
 - **Grids, not transcriptions:** the drum hits that models list are mostly evenly spaced.
-- **Settings:** a level next to a model's name was passed as `--reasoning-effort`. Gemini Helium at `medium` and
-  `high` also used `--max-tokens 32000`, so that reasoning does not truncate the JSON. Gemini 2.5 Pro ignores the
+- **Muse Ember 1.1 answers as if it heard nothing:** over its eight runs, 140 of 160 answers start with 120 BPM and 4/4,
+  and its reasoning summaries mention missing audio. Every 7/8 answer has the 3+2+2 grouping of the example in the
+  prompt, and its best score (`max`, full mix) got a lift from one that landed on the 3+2+2 passage. Some audio does
+  arrive: in a small side test at `low` it repeated a spoken sentence in 6 of 6 tries as MP3 but 1 of 6 as WAV, the
+  format used here, and counted seven beeps in 3 of 3 tries as MP3 but 0 of 3 as WAV (three beeps worked in both). Four drum clips sent as MP3
+  still got 120 BPM and 4/4. Read its scores as a fixed guess, not as hearing.
+- **Refusals:** GPT-Audio Mini gave no usable answer on 40 of 60 items, mostly "I'm sorry, but I can't listen to or
+  analyze audio". The other 20 all start with 120 BPM and 4/4.
+- **Settings:** a level next to a model's name was passed as `--reasoning-effort`. Gemini Helium, Gemini 3.6
+  Flash, Gemini 3.7 Flash and Muse Ember 1.1 at `medium` and above also used `--max-tokens 32000`, so that reasoning
+  does not truncate the JSON. Gemini 2.5 Pro ignores the
   effort level and used `--reasoning-max-tokens 1024`. The others used defaults. All ran through OpenRouter at
   temperature 0, except Gemma 4 E4B (Ollama).
 
