@@ -1,12 +1,6 @@
-// The results website. Scores are in the page (#data); a passage's answers and audio are fetched when needed.
+// The front page. Scores are in the page (#data); a passage's answers and audio are fetched when needed.
 // `state` is everything a shared link keeps. Every change goes through `set`, which redraws and updates the URL.
 'use strict';
-const DATA = JSON.parse(document.getElementById('data').textContent);
-const VERSION = document.body.dataset.version;
-const RUNS_URL = 'https://github.com/yakovify/prog-drum-bench/tree/main/results/';
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-
 const native = DATA.models.filter(m => m.track === 'native_audio');
 const baselines = DATA.models.filter(m => m.track === 'baseline');
 const agents = DATA.models.filter(m => m.track === 'agent_harness');
@@ -18,12 +12,8 @@ const AXES = {
   tokens: {title: 'Output tokens per clip, fewer to the right', fmt: v => Math.round(v).toLocaleString('en-US')},
   latency: {title: 'Seconds per clip, faster to the right', fmt: v => `${v.toFixed(v < 10 ? 1 : 0)} s`},
 };
-const PARTS = [['tempo_acc1', 'Tempo'], ['meter_time_acc', 'Meter'], ['grouping_exact', 'Grouping'],
-               ['meter_change_f1', 'Changes'], ['hits_macro_f1', 'Hits']];
-const pct = (v, d = 0) => v == null ? '–' : `${(v * 100).toFixed(d)}%`;
 const score = (m, metric = 'v0_score', cond = state.condition) => (m.scores[cond][metric] || [null])[0];
 const color = m => `var(--${{Google: 'google', OpenAI: 'openai'}[m.maker] || 'other'})`;
-const fullName = m => m.effort ? `${m.name} (${m.effort})` : m.name;
 
 // ---------- state and URL ----------
 // `condition` is the audio the scores are for; `clip` is the audio played and compared under "Listen and guess".
@@ -48,7 +38,7 @@ function set(changes) {
   for (const k in DEFAULTS) if (state[k] !== DEFAULTS[k]) params.set(k, state[k]);
   const query = params.toString();
   history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
-  if ('passage' in changes || 'clip' in changes) loadPassage();
+  if ('passage' in changes || 'clip' in changes) loadClip(state.passage, state.clip);
   draw();
 }
 
@@ -145,7 +135,7 @@ const nameCell = m => `<th scope="row" class="l"><button type="button" data-mode
   + (m.maker ? `<span class="dot" style="background:${color(m)}"></span>` : '') + `<span>${esc(m.name)}${m.effort ? `<small>${esc(m.effort)}</small>` : ''}${m.track === 'baseline' ? '<small>baseline</small>' : ''}</span></button></th>`;
 const scoreCell = m => { const [v, sd] = m.scores[state.condition].v0_score; return `<td class="main">${pct(v, 1)}${m.runs.length > 1 ? ` <span class="sd">± ${(sd * 100).toFixed(1)}</span>` : ''}</td>`; };
 const partCells = m => PARTS.map(([k]) => `<td>${pct(score(m, k))}</td>`).join('');
-const runCell = m => `<td class="l">${m.runs.map((r, i) => `<a href="${RUNS_URL}${encodeURIComponent(r.id)}" aria-label="${esc(fullName(m))}, run ${i + 1}, raw files on GitHub">${i + 1}</a>`).join('')}</td>`;
+const runCell = m => `<td class="l">${m.runs.map((r, i) => `<a href="${esc(runUrl(r.id))}" aria-label="${esc(fullName(m))}, run ${i + 1}, clip by clip">${i + 1}</a>`).join('')}</td>`;
 const rowClass = m => `${m.track === 'baseline' ? 'base' : ''}${state.model === m.label ? ' on' : ''}`;
 
 function sorted(models) {
@@ -193,29 +183,14 @@ function drawFinding() {
 }
 
 // ---------- passage explorer ----------
-const audio = $('audio'), revealed = new Set(), answers = new Map(), guesses = new Map();
-let loadedSrc = '', lane = null, pendingSeek = null;
+const revealed = new Set(), answers = new Map(), guesses = new Map();
 const passage = () => DATA.passages.find(p => String(p.n) === state.passage);
-
-function loadPassage() {
-  const src = `audio/${state.passage}-${state.clip}.mp3?v=${VERSION}`;
-  if (src === loadedSrc) return;
-  loadedSrc = src;
-  pendingSeek = null;
-  audio.pause();
-  audio.src = src;  // preload="none": nothing is downloaded until play is pressed
-  $('audio-error').hidden = true;
-}
 
 async function reveal(n) {
   guesses.set(n, {bpm: parseFloat($('g-bpm').value.replace(',', '.')), ts: $('g-ts').value.replace(/\s/g, ''), gr: $('g-gr').value.replace(/\s/g, '')});
   $('answer-status').textContent = 'Loading the answer…';
   try {
-    if (!answers.has(n)) {
-      const response = await fetch(`answers/${n}.json?v=${VERSION}`);
-      if (!response.ok) throw new Error(response.status);
-      answers.set(n, await response.json());
-    }
+    if (!answers.has(n)) answers.set(n, await fetchJson(`answers/${n}.json`));
     revealed.add(n);
   } catch {
     if (state.passage === n && !revealed.has(n)) $('answer-status').textContent = 'The answer did not load. Check your connection and try again.';
@@ -227,20 +202,6 @@ async function reveal(n) {
   $('p-title').focus({preventScroll: true});
 }
 
-// Consecutive bars with the same meter become one section: [start, "7/8", [3,2,2]].
-function sections(bars) {
-  const out = [];
-  for (const bar of [...bars].sort((a, b) => a[0] - b[0])) {
-    const last = out.at(-1);
-    if (!last || last[1] !== bar[1] || String(last[2]) !== String(bar[2])) out.push(bar);
-  }
-  return out;
-}
-const meterText = (bars, limit = 4) => {
-  const names = [...new Set(sections(bars).map(([, ts, g]) => ts + (g ? ` (${g.join('+')})` : '')))];
-  return names.slice(0, limit).join(', ') + (names.length > limit ? ` and ${names.length - limit} more` : '');
-};
-
 function drawPassage() {
   const n = state.passage, open = revealed.has(n), a = answers.get(n);
   $('passages').innerHTML = DATA.passages.map(p => `<button type="button" data-passage="${p.n}" aria-pressed="${String(p.n) === n}" aria-label="Passage ${p.n}, ${p.difficulty}">${p.n}<small>${p.difficulty}</small></button>`).join('');
@@ -248,7 +209,7 @@ function drawPassage() {
   $('p-desc').textContent = open ? a.description.replace(/\bp0?(\d+)\b/g, 'passage $1') : `${Math.round(passage().duration)} seconds, ${passage().difficulty} difficulty`;
   $('guess').hidden = open;
   $('answer').hidden = !open;
-  if (!open) { lane = null; return; }
+  if (!open) { clearLanes(); return; }
 
   const {bpm, ts, gr} = guesses.get(n);
   const said = (text, ok) => `<dd>${text ? `You said ${esc(text)}: ${ok ? 'right' : '<span class="bad">not this time</span>'}` : ''}</dd>`;
@@ -266,7 +227,8 @@ function drawPassage() {
   $('compare').innerHTML = `<optgroup label="Models">${byScore(native)}</optgroup><optgroup label="Baselines">${byScore(baselines)}</optgroup><optgroup label="Coding agents">${byScore(agents)}</optgroup>`;
   $('run').innerHTML = runs.map((_, i) => `<option value="${i + 1}"${i === r ? ' selected' : ''}>${i + 1} of ${runs.length}</option>`).join('');
   $('run').disabled = runs.length < 2;
-  drawLanes(a, runs[r], m);
+  $('run-link').href = runUrl(m.runs[r].id, n, state.clip);
+  drawLanes(a, runs[r], fullName(m), passage().duration);
 
   // One answer per model: the run chosen above for the selected model, run 1 for the others.
   const shown = list => list.map(o => [o, a.answers[state.clip][o.label][o === m ? r : 0]]).sort((x, y) => y[1].scores.v0_score - x[1].scores.v0_score);
@@ -280,53 +242,6 @@ function drawPassage() {
     + shown([...native, ...baselines]).map(row).join('') + '</tbody>'
     + (agents.length ? `<tbody><tr><th scope="rowgroup" class="l group">Coding agents</th><td colspan="4"></td></tr>${shown(agents).map(row).join('')}</tbody>` : '');
 }
-
-function drawLanes(a, answer, m) {
-  const dur = passage().duration, names = ['Kick', 'Snare', 'Cymbal'], rowH = 20, top = 24, gap = 46;
-  const y0 = [top, top + 3 * rowH + gap], H = y0[1] + 3 * rowH + 8, box = $('lanes'), keep = box.querySelector('.lane-scroll')?.scrollLeft || 0;
-  const nameW = 66, W = Math.max(box.clientWidth - nameW - 2, Math.round(dur * 58)), x = t => 10 + t / dur * (W - 20);
-  let s = '';
-  const draw = (hits, bars, y, truth) => {
-    hits.forEach((_, i) => { s += `<line x1="0" x2="${W}" y1="${y + (i + .5) * rowH}" y2="${y + (i + .5) * rowH}" stroke="var(--grid)"/>`; });
-    let lastLabel = -99;
-    for (const [t] of bars) if (t <= dur) s += `<line x1="${x(t)}" x2="${x(t)}" y1="${y - 4}" y2="${y + 3 * rowH}" stroke="var(--edge)" stroke-opacity=".6"/>`;
-    for (const [t, ts] of sections(bars)) if (t <= dur && x(t) - lastLabel > 38) { s += `<text x="${x(t)}" y="${y - 9}">${esc(ts)}</text>`; lastLabel = x(t); }
-    hits.forEach((row, i) => { for (const [t, ok] of row) if (t <= dur) s += ok || truth
-      ? `<rect x="${x(t) - 1.75}" y="${y + i * rowH + 2}" width="3.5" height="${rowH - 4}" fill="var(--ink)"/>`
-      : `<rect x="${x(t) - 1.75}" y="${y + i * rowH + 3}" width="3.5" height="${rowH - 6}" fill="var(--surface)" stroke="var(--wrong)" stroke-width="1.4"/>`; });
-  };
-  draw(a.hits, a.bars, y0[0], true);
-  if (answer.hits) draw(answer.hits, answer.bars, y0[1], false);
-  else s += `<text x="10" y="${y0[1] + 34}">This run gave no readable answer.</text>`;
-  let side = '';
-  y0.forEach((y, k) => { side += `<text class="who" x="8" y="${y - 9}">${k ? 'Model' : 'Truth'}</text>` + names.map((n, i) => `<text x="8" y="${y + (i + .5) * rowH + 4}">${n}</text>`).join(''); });
-  box.innerHTML = `<svg class="lane-names" width="${nameW}" height="${H}" aria-hidden="true">${side}</svg><div class="lane-scroll" tabindex="0" role="region" aria-label="Drum hits over time, the truth above ${esc(fullName(m))}">`
-    + `<svg width="${W}" height="${H}" role="img" aria-label="${answer.hits ? `${answer.hits.flat().filter(h => h[1]).length} of ${a.hits.flat().length} true hits found, ${answer.hits.flat().filter(h => !h[1]).length} wrong` : 'No readable answer'}">${s}<line class="head-line" y1="0" y2="${H}" stroke="var(--brass)" stroke-width="2"/></svg></div>`;
-  const scroller = box.querySelector('.lane-scroll');
-  scroller.scrollLeft = keep;
-  scroller.addEventListener('click', e => {
-    const t = (e.clientX - scroller.firstChild.getBoundingClientRect().left - 10) / (W - 20) * dur;
-    seek(Math.max(0, Math.min(dur, t)));
-  });
-  const late = (answer.hits || []).flat().filter(([t]) => t > dur).length;
-  $('late').hidden = !late;
-  $('late').textContent = `${late} more ${late === 1 ? 'hit falls' : 'hits fall'} after the clip ends. ${late === 1 ? 'It is not drawn, but counts' : 'They are not drawn, but count'} as wrong.`;
-  lane = {line: box.querySelector('.head-line'), scroller, x};
-  movePlayhead();
-}
-
-function seek(t) {
-  if (audio.readyState > 0) audio.currentTime = t;
-  else pendingSeek = t;  // applied once this clip has loaded; dropped if another clip is chosen first
-  audio.play().catch(() => {});  // a failed download is reported by the "error" listener
-}
-function movePlayhead() {
-  if (!lane) return;
-  const px = lane.x(audio.currentTime || 0), {scroller, line} = lane;
-  line.setAttribute('x1', px); line.setAttribute('x2', px);
-  if (!audio.paused && (px < scroller.scrollLeft || px > scroller.scrollLeft + scroller.clientWidth * .85)) scroller.scrollLeft = px - scroller.clientWidth * .15;
-}
-function follow() { movePlayhead(); if (!audio.paused) requestAnimationFrame(follow); }
 
 // ---------- wiring ----------
 function draw() {
@@ -363,11 +278,6 @@ $('run').addEventListener('change', e => set({run: e.target.value}));
 $('q').addEventListener('input', e => set({q: e.target.value}));
 $('maker').addEventListener('change', e => set({maker: e.target.value}));
 $('baselines').addEventListener('change', e => set({baselines: e.target.checked ? '1' : '0'}));
-audio.addEventListener('loadedmetadata', () => { if (pendingSeek != null) audio.currentTime = pendingSeek; pendingSeek = null; });
-audio.addEventListener('play', follow);
-audio.addEventListener('seeked', movePlayhead);
-audio.addEventListener('error', () => { $('audio-error').hidden = false; });
-audio.addEventListener('playing', () => { $('audio-error').hidden = true; });
 
 $('maker').innerHTML = '<option value="">All</option>' + makers.map(m => `<option>${esc(m)}</option>`).join('');
 $('maker').value = state.maker; $('q').value = state.q; $('baselines').checked = state.baselines === '1';
@@ -377,5 +287,5 @@ for (const maker of makers) legend.set(color({maker}), [...(legend.get(color({ma
 $('legend').innerHTML = [...legend].map(([c, names]) => `<span><span class="dot" style="background:${c}"></span>${esc(names.join(', '))}</span>`).join('') + '<span><span class="dash"></span>Baselines</span>';
 let width = 0;
 new ResizeObserver(() => { if ($('chart').clientWidth !== width) { width = $('chart').clientWidth; drawChart(); if (revealed.has(state.passage)) drawPassage(); } }).observe($('chart'));
-loadPassage();
+loadClip(state.passage, state.clip);
 draw();

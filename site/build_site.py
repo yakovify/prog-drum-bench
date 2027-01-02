@@ -9,6 +9,8 @@ broken files stops the build, so the page that is online stays as it was. The pa
 its audio are separate files that the browser downloads when a visitor asks for them:
 
     index.html            the page + scores (from site/index.html)
+    run.html              one recorded run, clip by clip: run.html?run=<run folder> (from site/run.html)
+    runs/<run folder>.json  the thinking text and the score of every clip in that run
     chart.svg             the chart in the README, drums only
     answers/<n>.json      passage n: the true drum hits and every model's answer
     audio/<n>-<cond>.mp3  passage n in one condition
@@ -46,7 +48,7 @@ from graders.matching import match_events  # noqa: E402
 SITE_DIR = ROOT / "site"
 SITE_URL = "https://yakovify.github.io/prog-drum-bench/"
 REPO_URL = "https://github.com/yakovify/prog-drum-bench/blob/main/"
-STATIC_FILES = ("style.css", "app.js", "favicon.svg", "og.png")
+STATIC_FILES = ("style.css", "common.js", "app.js", "run.js", "favicon.svg", "og.png")
 METRICS = ("v0_score", "tempo_acc1", "meter_time_acc", "grouping_exact", "meter_change_f1", "hits_macro_f1")
 MARKER = ".progdrumbench-site"  # a file that says "this folder was written by this script and may be replaced"
 # Providers whose name is not just the capitalised first part of the label ("mistral/..." needs no entry).
@@ -157,6 +159,38 @@ def build_answers(entry: dict, groups: dict[str, list[Path]]) -> dict:
     }
 
 
+def _thinking_kind(adapter: dict) -> str:
+    """What the saved thinking text is. Google and OpenAI return only a summary that they write; a local model's
+    own text is saved whole. For other providers we do not know.
+    https://ai.google.dev/gemini-api/docs/generate-content/thinking
+    https://developers.openai.com/api/docs/guides/reasoning
+    """
+    if adapter["adapter"] == "local":
+        return "full"
+    if adapter["adapter"] == "openai" or (adapter.get("model") or "").startswith(("google/gemini", "openai/")):
+        return "summary"
+    return "unknown"
+
+
+def build_run(run_dir: Path, entries: list[dict]) -> dict:
+    """What the page of one run needs besides answers/<n>.json. Clips are keyed "<n>-<condition>"."""
+    clips = {}
+    for number, entry in enumerate(entries, 1):
+        for condition in CONDITIONS:
+            item_dir = run_dir / "items" / f"{entry['passage_id']}__{condition}"
+            meta_path = item_dir / "meta.json"
+            meta = (read_json(meta_path).get("response_meta") or {}) if meta_path.exists() else {}
+            details = (meta.get("usage") or {}).get("completion_tokens_details") or {}
+            _, scores = score_answer(entry["passage_id"], read_text(item_dir / "raw_response.txt"))
+            # JSON can hold half a character (a lone surrogate), which cannot be written to a file.
+            thinking = (meta.get("reasoning") or "").encode("utf-8", "replace").decode("utf-8").strip()
+            clips[f"{number}-{condition}"] = {
+                "score": round(scores["headline"]["v0_score"], 4), "thinking": thinking or None,
+                "tokens": details.get("reasoning_tokens"), "cut_off": meta.get("finish_reason") == "length",
+            }
+    return {"thinking_kind": _thinking_kind(read_json(run_dir / "run.json")["adapter"]), "clips": clips}
+
+
 def spec_changelog(spec: str) -> list[str]:
     """The bullet points of the SPEC "Changelog" section, as plain Markdown strings."""
     section = re.split(r"^## \d+\. Changelog$", spec, flags=re.M)[1].split("\n## ")[0]
@@ -228,7 +262,7 @@ def build(out: Path, audio: bool = True) -> None:
         if not (out / MARKER).is_file():
             raise SystemExit(f"{out} exists and is not an earlier build of the site; choose another --out")
         shutil.rmtree(out)
-    for folder in ("answers", "audio", "fonts"):
+    for folder in ("answers", "audio", "fonts", "runs"):
         (out / folder).mkdir(parents=True)
     (out / MARKER).touch()
 
@@ -248,6 +282,9 @@ def build(out: Path, audio: bool = True) -> None:
             for condition in CONDITIONS:
                 write_mp3(DATASET_DIR / entry["conditions"][condition]["wav"], out / "audio" / f"{number}-{condition}.mp3")
 
+    for run_dir in (run_dir for run_dirs in groups.values() for run_dir in run_dirs):
+        (out / "runs" / f"{run_dir.name}.json").write_text(_json(build_run(run_dir, entries)), encoding="utf-8")
+
     for name in STATIC_FILES:
         shutil.copy(SITE_DIR / name, out / name)
     for font in (SITE_DIR / "fonts").iterdir():
@@ -260,7 +297,6 @@ def build(out: Path, audio: bool = True) -> None:
     for path in sorted(path for path in out.rglob("*") if path.is_file()):
         version.update(path.read_bytes())
     spec_log, results = _changelog_html(models)
-    page = (SITE_DIR / "index.html").read_text(encoding="utf-8")
     values = {
         "{{DATA}}": _json({"models": models, "passages": passages}).replace("<", "\\u003c"),
         "{{RUN_NOTES}}": run_notes_html((ROOT / "docs" / "RUN_NOTES.md").read_text(encoding="utf-8")),
@@ -268,8 +304,10 @@ def build(out: Path, audio: bool = True) -> None:
         "{{GRADER}}": GRADER_VERSION.rsplit("grader.", 1)[-1], "{{V}}": version.hexdigest()[:10],
     }
     # All in one pass, so a model name that looks like a placeholder is not filled in.
-    page = re.sub("|".join(map(re.escape, values)), lambda match: values[match[0]], page)
-    (out / "index.html").write_text(page, encoding="utf-8")
+    for name in ("index.html", "run.html"):
+        page = (SITE_DIR / name).read_text(encoding="utf-8")
+        page = re.sub("|".join(map(re.escape, values)), lambda match: values[match[0]], page)
+        (out / name).write_text(page, encoding="utf-8")
 
 
 def main() -> None:

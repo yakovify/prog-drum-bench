@@ -81,7 +81,9 @@ To add your run to this repository, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 **Website:** [yakovify.github.io/prog-drum-bench](https://yakovify.github.io/prog-drum-bench/) is built from
 `results/`, `dataset/`, the SPEC changelog and [RUN_NOTES.md](RUN_NOTES.md) by `site/build_site.py`, and redeployed on every merge to `main`
 ([.github/workflows/site.yml](../.github/workflows/site.yml)). To see it locally, build it and run
-`.venv/bin/python -m http.server -d _site`. The build also writes `chart.svg`, the chart in the README.
+`.venv/bin/python -m http.server -d _site`. The build also writes `chart.svg`, the chart in the README. Each run
+has its own page, `run.html?run=<run folder>`, with the thinking text that the provider returned (`reasoning` in
+`meta.json`) next to the answer and the truth.
 
 **Benchmark versions:** a version ([benchmark/versions.py](../benchmark/versions.py)) pins the prompt and the
 conditions a run uses; `v0` is the default. To try a new prompt or condition, add a new entry (never edit an

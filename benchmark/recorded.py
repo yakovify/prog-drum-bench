@@ -48,7 +48,11 @@ _RUN_FIELDS = jsonschema.Draft202012Validator(_object({
     },
 }, required=("run_id", "adapter"), null=False))
 _META_FIELDS = jsonschema.Draft202012Validator(_object({
-    "response_meta": _object({"usage": _object({"completion_tokens": _NUMBER}), "latency_s": _NUMBER}),
+    "response_meta": _object({
+        "usage": _object({"completion_tokens": _NUMBER,
+                          "completion_tokens_details": _object({"reasoning_tokens": _NUMBER})}),
+        "latency_s": _NUMBER, "finish_reason": _TEXT, "reasoning": _TEXT,
+    }),
 }, null=False))
 
 
